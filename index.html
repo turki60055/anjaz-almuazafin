@@ -894,7 +894,7 @@
 
       <div class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
         <!-- Add / Edit Category Form -->
-        <form onsubmit="saveCategoryForm(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+        <form id="category-form" onsubmit="saveCategoryForm(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
           <input type="hidden" id="cat-edit-id" />
           <div class="flex items-center justify-between">
             <h3 id="cat-form-heading" class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
@@ -908,6 +908,7 @@
           <div>
             <label class="block text-[11px] font-bold text-slate-700 mb-1">اسم المجال *</label>
             <input type="text" id="cat-name-input" required placeholder="مثال: العلاقات العامة والإعلام المدرسي"
+              onkeydown="if(event.key==='Enter'){event.preventDefault();saveCategoryForm(event);}"
               class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
           </div>
 
@@ -923,7 +924,7 @@
           </div>
 
           <div class="pt-1 flex justify-end">
-            <button type="submit" id="cat-submit-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl emerald-gradient text-white text-xs font-extrabold shadow-2xs hover:opacity-95 transition cursor-pointer">
+            <button type="submit" id="cat-submit-btn" onclick="saveCategoryForm(event)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl emerald-gradient text-white text-xs font-extrabold shadow-2xs hover:opacity-95 transition cursor-pointer">
               <i class="fa-solid fa-check"></i> <span>إضافة المجال للقائمة</span>
             </button>
           </div>
@@ -1451,11 +1452,22 @@
         </button>
       `;
 
-      appState.categories.forEach(cat => {
+      const uniqueCategories = [];
+      const seenNames = new Set();
+      (appState.categories || []).forEach(c => {
+        if (!c || !c.name) return;
+        const clean = String(c.name).trim();
+        if (!clean || seenNames.has(clean)) return;
+        seenNames.add(clean);
+        uniqueCategories.push({ ...c, name: clean });
+      });
+
+      uniqueCategories.forEach(cat => {
         const count = appState.achievements.filter(a => a.category === cat.name).length;
         const active = appState.selectedCategory === cat.name;
+        const safeName = cat.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         html += `
-          <button type="button" onclick="selectCategoryFilter('${cat.name.replace(/'/g, "\\'")}')"
+          <button type="button" onclick="selectCategoryFilter('${safeName}')"
             class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer ${
               active
                 ? 'emerald-gradient text-white shadow-2xs'
@@ -1785,143 +1797,82 @@
     }
 
     async function saveCategoryForm(event) {
-      event.preventDefault();
-      event.stopPropagation();
-      const editId = (document.getElementById('cat-edit-id')?.value || '').trim();
-      const rawName = (document.getElementById('cat-name-input')?.value || '').trim();
-      if (!rawName) {
-        showToast('يرجى إدخال اسم المجال أولاً', 'error');
-        return;
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
       }
+      if (window.__savingCategoryLock) return;
+      window.__savingCategoryLock = true;
 
-      const name = rawName.replace(/\s+/g, ' ');
-      updateSaveIndicator('saving');
+      try {
+        const editId = (document.getElementById('cat-edit-id')?.value || '').trim();
+        const inputEl = document.getElementById('cat-name-input');
+        const rawName = (inputEl?.value || '').trim();
+        if (!rawName) {
+          showToast('يرجى إدخال اسم المجال أولاً', 'error');
+          if (inputEl) inputEl.focus();
+          return;
+        }
 
-      if (editId) {
-        const idx = appState.categories.findIndex(c => String(c.id) === String(editId));
-        if (idx !== -1) {
-          const oldName = appState.categories[idx].name;
-          appState.categories[idx] = {
-            ...appState.categories[idx],
+        const name = rawName.replace(/\s+/g, ' ');
+        updateSaveIndicator('saving');
+
+        if (!Array.isArray(appState.categories)) {
+          appState.categories = getDefaultCategories();
+        }
+
+        if (editId) {
+          const idx = appState.categories.findIndex(c => String(c.id) === String(editId));
+          if (idx !== -1) {
+            const oldName = appState.categories[idx].name;
+            appState.categories[idx] = {
+              ...appState.categories[idx],
+              name,
+              icon: appState.selectedCatIcon || 'fa-folder-tree',
+              color: appState.selectedCatColor || 'emerald'
+            };
+            if (oldName !== name) {
+              appState.achievements.forEach(a => {
+                if (a.category === oldName) a.category = name;
+              });
+              if (appState.selectedCategory === oldName) {
+                appState.selectedCategory = name;
+              }
+              await HybridStorage.set('achievements', appState.achievements);
+            }
+            showToast('تم تعديل المجال وتحديث السجلات المرتبطة', 'success');
+          }
+        } else {
+          const duplicate = appState.categories.some(c => c.name.trim().toLowerCase() === name.toLowerCase());
+          if (duplicate) {
+            updateSaveIndicator('saved');
+            showToast('هذا المجال مضاف مسبقاً في القائمة', 'error');
+            return;
+          }
+          const newCat = {
+            id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
             name,
             icon: appState.selectedCatIcon || 'fa-folder-tree',
             color: appState.selectedCatColor || 'emerald'
           };
-          if (oldName !== name) {
-            appState.achievements.forEach(a => {
-              if (a.category === oldName) a.category = name;
-            });
-            if (appState.selectedCategory === oldName) {
-              appState.selectedCategory = name;
-            }
-            await HybridStorage.set('achievements', appState.achievements);
-          }
-          showToast('تم تعديل المجال وتحديث السجلات المرتبطة', 'success');
+          appState.categories = [...appState.categories, newCat];
+          showToast(`تمت إضافة مجال "${name}" بنجاح`, 'success');
         }
-      } else {
-        const duplicate = appState.categories.some(c => c.name.trim().toLowerCase() === name.toLowerCase());
-        if (duplicate) {
-          updateSaveIndicator('saved');
-          showToast('هذا المجال مضاف مسبقاً في القائمة', 'error');
-          return;
-        }
-        const newCat = {
-          id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-          name,
-          icon: appState.selectedCatIcon || 'fa-folder-tree',
-          color: appState.selectedCatColor || 'emerald'
-        };
-        appState.categories = [...appState.categories, newCat];
-        showToast(`تمت إضافة مجال "${name}" بنجاح`, 'success');
-      }
 
-      // Flush synchronously to localStorage first so reload/navigation never loses it
-      try {
-        localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
-      } catch (e) {}
+        try {
+          localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
+        } catch (e) {}
 
-      await HybridStorage.set('categories', appState.categories);
-      updateSaveIndicator('saved');
+        await HybridStorage.set('categories', appState.categories);
+        updateSaveIndicator('saved');
 
-      resetCategoryForm();
-      renderCategoriesManageList();
-      populateAchievementCategoryDropdown(name);
-      renderCategoryFilters();
-      renderAchievements();
-    }
-
-    async function deleteCategoryItem(catId) {
-      if (appState.categories.length <= 1) {
-        showToast('يجب الإبقاء على مجال واحد على الأقل', 'error');
-        return;
-      }
-      const idx = appState.categories.findIndex(c => c.id === catId);
-      if (idx === -1) return;
-      const removed = appState.categories[idx];
-      appState.categories.splice(idx, 1);
-      const fallbackCat = appState.categories[0].name;
-      appState.achievements.forEach(a => {
-        if (a.category === removed.name) a.category = fallbackCat;
-      });
-      if (appState.selectedCategory === removed.name) {
-        appState.selectedCategory = 'ALL';
-      }
-      await HybridStorage.set('categories', appState.categories);
-      await HybridStorage.set('achievements', appState.achievements);
-      renderCategoriesManageList();
-      renderAll();
-      showToast('تم حذف المجال ونقل سجلاته بأمان', 'info');
-    }
-
-    function renderCategoriesManageList() {
-      const listEl = document.getElementById('categories-manage-list');
-      const badgeEl = document.getElementById('cat-total-badge');
-      if (badgeEl) badgeEl.textContent = appState.categories.length;
-      if (!listEl) return;
-
-      listEl.innerHTML = appState.categories.map(cat => {
-        const style = CATEGORY_COLORS[cat.color] || CATEGORY_COLORS.emerald;
-        const count = appState.achievements.filter(a => a.category === cat.name).length;
-        return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border"
-                style="background:${style.bg}; color:${style.text}; border-color:${style.border};">
-                <i class="fa-solid ${cat.icon || 'fa-folder'} text-xs"></i>
-              </span>
-              <div class="min-w-0">
-                <p class="text-xs font-extrabold text-slate-800 truncate">${cat.name}</p>
-                <p class="text-[10px] text-slate-500">${count} إنجازات مرتبطة</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="editCategoryItem('${cat.id}')" class="w-7 h-7 rounded-lg bg-white hover:bg-moe-soft text-slate-600 hover:text-moe-primary border border-slate-200 flex items-center justify-center transition cursor-pointer" title="تعديل">
-                <i class="fa-solid fa-pen text-[11px]"></i>
-              </button>
-              <button type="button" onclick="deleteCategoryItem('${cat.id}')" class="w-7 h-7 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 flex items-center justify-center transition cursor-pointer" title="حذف">
-                <i class="fa-solid fa-trash-can text-[11px]"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    /*************************************************************************
-     * 7. ADD / EDIT / DELETE ACHIEVEMENTS & EVIDENCE UPLOAD
-     *************************************************************************/
-    function populateAchievementCategoryDropdown(selectedVal = '') {
-      const sel = document.getElementById('ach-category');
-      if (!sel) return;
-      sel.innerHTML = appState.categories.map(c =>
-        `<option value="${c.name}" ${c.name === selectedVal ? 'selected' : ''}>${c.name}</option>`
-      ).join('') + `<option value="__NEW_CAT__">+ إضافة مجال جديد...</option>`;
-    }
-
-    function handleAchCategorySelectChange(selectEl) {
-      if (selectEl.value === '__NEW_CAT__') {
-        selectEl.value = appState.categories[0]?.name || '';
-        openCategoriesModal(true);
+        resetCategoryForm();
+        renderCategoriesManageList();
+        populateAchievementCategoryDropdown(name);
+        renderCategoryFilters();
+        renderAchievements();
+      } finally {
+        setTimeout(() => { window.__savingCategoryLock = false; }, 120);
       }
     }
 
