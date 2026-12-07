@@ -555,11 +555,18 @@
           <div id="category-filters" class="flex items-center flex-wrap gap-2 flex-1">
             <!-- Populated dynamically -->
           </div>
-          <button type="button" onclick="openCategoriesModal(false)"
-            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-moe-goldLight hover:bg-moe-gold/25 text-moe-goldDark border border-moe-gold/40 text-xs font-extrabold whitespace-nowrap transition shrink-0 shadow-2xs cursor-pointer">
-            <i class="fa-solid fa-folder-plus"></i>
-            <span>+ إدارة المجالات</span>
-          </button>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" id="quick-add-in-cat-btn" onclick="openAchievementModal()"
+              class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl emerald-gradient hover:opacity-95 text-white text-xs font-extrabold whitespace-nowrap transition shadow-2xs cursor-pointer">
+              <i class="fa-solid fa-plus"></i>
+              <span id="quick-add-in-cat-label">إضافة في هذا المجال</span>
+            </button>
+            <button type="button" onclick="openCategoriesModal(false)"
+              class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-moe-goldLight hover:bg-moe-gold/25 text-moe-goldDark border border-moe-gold/40 text-xs font-extrabold whitespace-nowrap transition shadow-2xs cursor-pointer">
+              <i class="fa-solid fa-folder-plus"></i>
+              <span>+ إدارة المجالات</span>
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1318,6 +1325,7 @@
       categories: getDefaultCategories(),
       achievements: getDefaultDemoAchievements(),
       selectedCategory: 'ALL',
+      lastActiveCategoryName: '',
       tempEvidenceList: [],
       selectedCatIcon: 'fa-folder-tree',
       selectedCatColor: 'emerald',
@@ -1533,6 +1541,19 @@
 
     function selectCategoryFilter(catName) {
       appState.selectedCategory = catName;
+      if (catName && catName !== 'ALL') {
+        appState.lastActiveCategoryName = catName;
+      }
+      const quickBtn = document.getElementById('quick-add-in-cat-btn');
+      const quickLbl = document.getElementById('quick-add-in-cat-label');
+      if (quickBtn && quickLbl) {
+        if (catName && catName !== 'ALL') {
+          quickBtn.classList.remove('hidden');
+          quickLbl.textContent = `+ إضافة في: ${catName}`;
+        } else {
+          quickBtn.classList.add('hidden');
+        }
+      }
       renderCategoryFilters();
       renderAchievements();
     }
@@ -1800,7 +1821,8 @@
     function closeCategoriesModal() {
       if (appState.returnToAchievementModal) {
         appState.returnToAchievementModal = false;
-        populateAchievementCategoryDropdown();
+        const preferredCat = appState.lastActiveCategoryName || (appState.selectedCategory !== 'ALL' ? appState.selectedCategory : '');
+        populateAchievementCategoryDropdown(preferredCat);
         showModal('achievement-modal');
       } else {
         closeAllModals();
@@ -1978,6 +2000,7 @@
         const style = CATEGORY_COLORS[cat.color] || CATEGORY_COLORS.emerald;
         const count = (appState.achievements || []).filter(a => a.category === cat.name).length;
         const safeId = String(cat.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        const safeName = String(cat.name).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         return `
           <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
             <div class="flex items-center gap-2.5 min-w-0">
@@ -1991,6 +2014,10 @@
               </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="openAchievementInCategory('${safeName}')" class="px-2.5 h-8 rounded-xl emerald-gradient hover:opacity-95 text-white text-[11px] font-extrabold flex items-center justify-center gap-1 transition shadow-2xs cursor-pointer" title="تعبئة إنجاز جديد في هذا المجال مباشرة">
+                <i class="fa-solid fa-plus text-[10px]"></i>
+                <span>تعبئة</span>
+              </button>
               <button type="button" onclick="editCategoryItem('${safeId}')" class="w-8 h-8 rounded-xl bg-white hover:bg-moe-soft text-slate-600 hover:text-moe-primary border border-slate-200 flex items-center justify-center transition cursor-pointer" title="تعديل المجال">
                 <i class="fa-solid fa-pen text-xs"></i>
               </button>
@@ -2001,6 +2028,17 @@
           </div>
         `;
       }).join('');
+    }
+
+    function openAchievementInCategory(catName) {
+      if (catName) {
+        appState.lastActiveCategoryName = catName;
+        appState.selectedCategory = catName;
+      }
+      appState.returnToAchievementModal = false;
+      renderCategoryFilters();
+      renderAchievements();
+      openAchievementModal(null, catName);
     }
 
     async function deleteCategoryItem(catId) {
@@ -2045,18 +2083,22 @@
       const cats = Array.isArray(appState.categories) && appState.categories.length > 0
         ? appState.categories
         : getDefaultCategories();
+      const targetName = selectedName || appState.lastActiveCategoryName || (appState.selectedCategory !== 'ALL' ? appState.selectedCategory : '');
       selectEl.innerHTML = cats.map(c => {
         const val = String(c.name || '').trim();
         const esc = val.replace(/"/g, '&quot;');
-        return `<option value="${esc}" ${val === selectedName ? 'selected' : ''}>${val}</option>`;
+        return `<option value="${esc}" ${val === targetName ? 'selected' : ''}>${val}</option>`;
       }).join('');
+      if (targetName && cats.some(c => String(c.name || '').trim() === targetName)) {
+        selectEl.value = targetName;
+      }
     }
 
     function handleAchCategorySelectChange(selectEl) {
       if (selectEl && selectEl.value === '__MANAGE__') {
         openCategoriesModal(true);
-      } else {
-        renderCategoryFilters();
+      } else if (selectEl && selectEl.value) {
+        appState.lastActiveCategoryName = selectEl.value;
       }
     }
 
@@ -2120,9 +2162,12 @@
           color: appState.selectedCatColor || 'emerald'
         };
         appState.categories = [...appState.categories, newCat];
-        showToast(`تمت إضافة مجال "${rawName}" بنجاح`, 'success');
+        appState.lastActiveCategoryName = rawName;
+        appState.selectedCategory = rawName;
+        showToast(`تمت إضافة مجال "${rawName}" وتحديده للتعبئة مباشرة`, 'success');
       }
 
+      appState.lastActiveCategoryName = savedCategoryName;
       try {
         localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
       } catch (e) {}
@@ -2139,7 +2184,7 @@
     /*************************************************************************
      * 7. ACHIEVEMENTS CRUD & EVIDENCE COMPRESSION
      *************************************************************************/
-    function openAchievementModal(achId = null) {
+    function openAchievementModal(achId = null, presetCategory = '') {
       const form = document.getElementById('achievement-form');
       if (form) form.reset();
 
@@ -2158,9 +2203,16 @@
         document.getElementById('ach-desc').value = ach.description;
         appState.tempEvidenceList = JSON.parse(JSON.stringify(ach.evidence || []));
       } else {
-        document.getElementById('ach-modal-title').textContent = 'إضافة إنجاز إداري جديد';
+        const activeCat = presetCategory
+          || (appState.selectedCategory && appState.selectedCategory !== 'ALL' ? appState.selectedCategory : '')
+          || appState.lastActiveCategoryName
+          || appState.categories[0]?.name
+          || '';
+        document.getElementById('ach-modal-title').textContent = activeCat
+          ? `إضافة إنجاز في مجال: ${activeCat}`
+          : 'إضافة إنجاز إداري جديد';
         document.getElementById('ach-id').value = '';
-        populateAchievementCategoryDropdown(appState.categories[0]?.name || '');
+        populateAchievementCategoryDropdown(activeCat);
         document.getElementById('ach-date').value = new Date().toISOString().slice(0, 10);
         document.getElementById('ach-hours').value = 5;
         appState.tempEvidenceList = [];
@@ -2272,10 +2324,12 @@
       updateSaveIndicator('saving');
 
       const id = document.getElementById('ach-id').value;
+      const chosenCategory = document.getElementById('ach-category').value;
+      appState.lastActiveCategoryName = chosenCategory;
       const achObj = {
         id: id || ('ach_' + Date.now()),
         title: document.getElementById('ach-title').value.trim(),
-        category: document.getElementById('ach-category').value,
+        category: chosenCategory,
         date: document.getElementById('ach-date').value,
         target: document.getElementById('ach-target').value.trim(),
         hours: Number(document.getElementById('ach-hours').value) || 0,
