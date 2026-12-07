@@ -1343,6 +1343,32 @@
       }
     }
 
+    function formatHijriNumericDate(isoDateStr) {
+      if (!isoDateStr) return '';
+      try {
+        const d = new Date(isoDateStr + 'T12:00:00');
+        if (isNaN(d.getTime())) return isoDateStr;
+        const parts = new Intl.DateTimeFormat('en-u-ca-islamic-umalqura', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).formatToParts(d);
+        const y = parts.find(p => p.type === 'year')?.value || '';
+        const m = parts.find(p => p.type === 'month')?.value || '';
+        const day = parts.find(p => p.type === 'day')?.value || '';
+        if (y && m && day) {
+          return `<span dir="rtl" style="unicode-bidi: isolate;"><span dir="ltr" style="display:inline-block;">${y}/${m}/${day}</span> <span>هـ</span></span>`;
+        }
+        return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+          year: 'numeric',
+          month: '2-digit',
+          day: '2-digit'
+        }).format(d);
+      } catch (e) {
+        return isoDateStr;
+      }
+    }
+
     function updateHijriPreview() {
       const val = document.getElementById('ach-date')?.value;
       const el = document.getElementById('ach-hijri-preview');
@@ -2811,30 +2837,28 @@
                     </tr>
                   </table>
 
-                  <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11.5px; margin-bottom: 10px; border: 1px solid #CBD5E1;">
+                  <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; font-size: 11px; border: 1px solid #CBD5E1; background: #F8FAFC;">
                     <tr>
-                      <td style="width: 50%; border: 1px solid #CBD5E1; padding: 6px 10px; background: #F8FAFC; text-align: right;">
-                        <strong style="color: #06382B;">تاريخ التنفيذ:</strong> ${formatHijriDate(ach.date)} (${ach.date})
+                      <td style="width: 50%; border-bottom: 1px solid #CBD5E1; border-left: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
+                        <strong style="color: #06382B;">تاريخ التنفيذ /</strong> ${formatHijriNumericDate(ach.date)} (${formatHijriDate(ach.date)})
                       </td>
-                      <td style="width: 50%; border: 1px solid #CBD5E1; padding: 6px 10px; background: #F8FAFC; text-align: right;">
-                        <strong style="color: #06382B;">الفئة المستهدفة:</strong> ${ach.target}
+                      <td style="width: 50%; border-bottom: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
+                        <strong style="color: #06382B;">الفئة المستهدفة /</strong> ${ach.target}
                       </td>
                     </tr>
                     <tr>
-                      <td style="width: 50%; border: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
-                        <strong style="color: #06382B;">ساعات التنفيذ:</strong> ${ach.hours || 0} ساعات
+                      <td style="width: 50%; border-left: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
+                        <strong style="color: #06382B;">الساعات والجهد /</strong> ${ach.hours || 0} ساعات عمل
                       </td>
-                      <td style="width: 50%; border: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
-                        <strong style="color: #06382B;">نوع التوثيق:</strong> ${ach.isInitiative ? 'مبادرة نوعية' : 'مهمة إدارية أساسية'} ${ach.isThanks ? '• مرفق خطاب شكر' : ''}
+                      <td style="width: 50%; padding: 6px 10px; text-align: right;">
+                        <strong style="color: #06382B;">التصنيف والتكريم /</strong> ${ach.isInitiative ? 'مبادرة نوعية' : 'مهمة إدارية أساسية'}${ach.isThanks ? ' + خطاب شكر' : ''}
                       </td>
                     </tr>
                   </table>
 
-                  <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-right: 4px solid #0B4F3E; border-radius: 8px; padding: 9px 12px; margin-bottom: 8px;">
-                    <div style="font-size: 11.5px; font-weight: 800; color: #0B4F3E; margin-bottom: 4px; text-align: right;">الوصف التفصيلي ومؤشرات الأداء المتحققة:</div>
-                    <p style="font-size: 12.5px; color: #1E293B; line-height: 1.65; margin: 0; text-align: right;">
-                      ${ach.description}
-                    </p>
+                  <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-right: 4px solid #0B4F3E; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #1E293B; line-height: 1.75; text-align: justify;">
+                    <div style="font-weight: 800; color: #0B4F3E; margin-bottom: 3px;">الوصف التفصيلي ومؤشرات الأداء المتحققة /</div>
+                    <div>${ach.description}</div>
                   </div>
                 </div>
 
@@ -2845,8 +2869,8 @@
               <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
                 <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 10.5px; color: #64748B; font-weight: 700;">
                   <tr>
-                    <td style="text-align: right;">الموظف: ${p.name}</td>
-                    <td style="text-align: left;">بطاقة إنجاز (${idx + 1}) — ملف الإنجاز الوظيفي المعتمد</td>
+                    <td style="text-align: right;">الموظف / ${p.name}</td>
+                    <td style="text-align: left;">صفحة ${idx + 1} - ملف الإنجاز الوظيفي المعتمد</td>
                   </tr>
                 </table>
               </div>
@@ -2856,62 +2880,110 @@
         }).join('');
       };
 
-      // Summary Table Page (Ruled official table + Signatures)
+      // Summary Table Page (Ruled official table + Signatures, paginated cleanly with continuation header)
       const buildSummaryPage = (forceNewPage = false) => {
-        const rowsHtml = appState.achievements.map((ach, i) => `
-          <tr style="background: ${i % 2 === 0 ? '#FFFFFF' : '#F8FAFC'};">
-            <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 800; color: #0F172A;">${i + 1}</td>
-            <td style="border: 1px solid #94A3B8; padding: 7px 8px; text-align: right; font-weight: 800; color: #0F172A; line-height: 1.45;">${ach.title}</td>
-            <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 700; color: #0B4F3E; line-height: 1.4;">${ach.category}</td>
-            <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 700; color: #334155; white-space: nowrap;">${formatHijriDate(ach.date)}</td>
-            <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 700; color: #334155; line-height: 1.4;">${ach.target}</td>
-            <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 800; color: #0F172A; white-space: nowrap;">${ach.evidence?.length || 0} شواهد</td>
-          </tr>
-        `).join('');
+        const rowsPerPage = 8;
+        const list = Array.isArray(appState.achievements) ? appState.achievements : [];
+        const chunks = [];
+        if (list.length === 0) {
+          chunks.push([]);
+        } else {
+          for (let i = 0; i < list.length; i += rowsPerPage) {
+            chunks.push(list.slice(i, i + rowsPerPage));
+          }
+        }
 
-        return `
-          <div class="pdf-page-unit ${forceNewPage ? 'print-page-break' : ''}" style="width: 100%; background: #FFFFFF; ${forceNewPage ? 'margin-top: 24px; padding-top: 18px; border-top: 2px dashed #CBD5E1;' : ''}">
-            <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
-              ${buildCompactPageHeaderHTML('بيان حصر ملخص الإنجازات الإدارية')}
-              ${!forceNewPage ? empInfoTableHtml : ''}
-            </div>
+        const renderTableRowsHtml = (chunkList, startIndex) => {
+          if (!chunkList || chunkList.length === 0) {
+            return `<tr><td colspan="6" style="border: 1px solid #94A3B8; padding: 14px; text-align: center; color: #64748B;">لا توجد بيانات مسجلة</td></tr>`;
+          }
+          return chunkList.map((ach, idxInChunk) => {
+            const globalIndex = startIndex + idxInChunk;
+            const numericHijri = formatHijriNumericDate(ach.date);
+            return `
+              <tr style="background: ${globalIndex % 2 === 0 ? '#FFFFFF' : '#F8FAFC'};">
+                <td style="border: 1px solid #94A3B8; padding: 7px 5px; text-align: center; font-weight: 800; color: #0F172A;">${globalIndex + 1}</td>
+                <td style="border: 1px solid #94A3B8; padding: 7px 7px; text-align: right; font-weight: 800; color: #0F172A; line-height: 1.45; word-break: break-word;">${ach.title}</td>
+                <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 700; color: #0B4F3E; line-height: 1.4; word-break: break-word;">${ach.category}</td>
+                <td style="border: 1px solid #94A3B8; padding: 7px 5px; text-align: center; font-weight: 800; color: #1E293B; white-space: nowrap; direction: rtl;">${numericHijri}</td>
+                <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 700; color: #334155; line-height: 1.4; word-break: break-word;">${ach.target}</td>
+                <td style="border: 1px solid #94A3B8; padding: 7px 5px; text-align: center; font-weight: 800; color: #0F172A; white-space: nowrap;">${ach.evidence?.length || 0} شواهد</td>
+              </tr>
+            `;
+          }).join('');
+        };
 
-            <div class="print-avoid-break" style="margin: 6px 0 10px 0; border-right: 4px solid #C59B27; padding-right: 8px; display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 13px; font-weight: 900; color: #0B4F3E;">بيان حصر الإنجازات الوظيفية للكادر الإداري</span>
-              <span style="font-size: 11px; font-weight: 700; color: #475569;">عدد السجلات / ${appState.achievements.length}</span>
-            </div>
+        return chunks.map((chunk, chunkIdx) => {
+          const isContinuation = chunkIdx > 0;
+          const needPageBreak = forceNewPage || isContinuation;
+          const isLastChunk = chunkIdx === chunks.length - 1;
+          const startIdx = chunkIdx * rowsPerPage;
+          const fromRecord = startIdx + 1;
+          const toRecord = startIdx + chunk.length;
 
-            <div style="width: 100%; overflow-x: auto;">
-              <table class="print-table" style="width: 100%; table-layout: fixed; border-collapse: collapse; border: 1.5px solid #0B4F3E; font-size: 10.5px; background: #FFFFFF;">
-                <thead>
-                  <tr>
-                    <th style="width: 6%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">م</th>
-                    <th style="width: 32%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: right; font-weight: 800;">عنوان الإنجاز / المهمة</th>
-                    <th style="width: 21%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: center; font-weight: 800;">المجال</th>
-                    <th style="width: 17%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">تاريخ التنفيذ</th>
-                    <th style="width: 15%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: center; font-weight: 800;">الفئة المستهدفة</th>
-                    <th style="width: 9%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">الشواهد</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  ${rowsHtml || `<tr><td colspan="6" style="border: 1px solid #94A3B8; padding: 14px; text-align: center; color: #64748B;">لا توجد بيانات مسجلة</td></tr>`}
-                </tbody>
-                <tfoot>
-                  <tr>
-                    <td colspan="5" style="background: #EBF5F2; color: #06382B; border: 1px solid #94A3B8; border-top: 1.5px solid #0B4F3E; padding: 7px 10px; text-align: right; font-weight: 800;">
-                      الإجمالي الكلي للإنجازات الموثقة (${appState.achievements.length} إنجازات)
-                    </td>
-                    <td style="background: #EBF5F2; color: #06382B; border: 1px solid #94A3B8; border-top: 1.5px solid #0B4F3E; padding: 7px 6px; text-align: center; font-weight: 900;">
-                      ${totalEvidence}
-                    </td>
-                  </tr>
-                </tfoot>
+          const continuationBanner = isContinuation ? `
+            <div class="print-avoid-break" style="background: #EBF5F2; border: 1.5px solid #0B4F3E; border-right: 5px solid #C59B27; border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; page-break-inside: avoid; break-inside: avoid;">
+              <table style="width: 100%; border-collapse: collapse;">
+                <tr>
+                  <td style="text-align: right; vertical-align: middle; font-size: 12px; font-weight: 900; color: #0B4F3E;">
+                    تابع لبيان حصر الإنجازات الإدارية (صفحة ${chunkIdx + 1} من ${chunks.length}) — السجلات (${fromRecord} إلى ${toRecord} من ${list.length})
+                  </td>
+                  <td style="text-align: left; vertical-align: middle; font-size: 11px; font-weight: 800; color: #967214;">
+                    القسم: ملخص الإنجازات الموثقة
+                  </td>
+                </tr>
               </table>
             </div>
+          ` : `
+            <div class="print-avoid-break" style="margin: 6px 0 10px 0; border-right: 4px solid #C59B27; padding-right: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 13px; font-weight: 900; color: #0B4F3E;">بيان حصر الإنجازات الوظيفية للكادر الإداري</span>
+              <span style="font-size: 11px; font-weight: 700; color: #475569;">عدد السجلات / ${list.length}${chunks.length > 1 ? ` (صفحة 1 من ${chunks.length})` : ''}</span>
+            </div>
+          `;
 
-            ${signFooterHtml}
-          </div>
-        `;
+          return `
+            <div class="pdf-page-unit ${needPageBreak ? 'print-page-break' : ''}" style="width: 100%; background: #FFFFFF; ${needPageBreak ? 'margin-top: 24px; padding-top: 18px; border-top: 2px dashed #CBD5E1;' : ''}">
+              <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
+                ${buildCompactPageHeaderHTML(isContinuation ? `تابع بيان حصر ملخص الإنجازات — صفحة (${chunkIdx + 1})` : 'بيان حصر ملخص الإنجازات الإدارية')}
+                ${(!forceNewPage && !isContinuation) ? empInfoTableHtml : ''}
+              </div>
+
+              ${continuationBanner}
+
+              <div style="width: 100%; overflow-x: auto;">
+                <table class="print-table" style="width: 100%; table-layout: fixed; border-collapse: collapse; border: 1.5px solid #0B4F3E; font-size: 10.5px; background: #FFFFFF;">
+                  <thead>
+                    <tr>
+                      <th style="width: 6%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">م</th>
+                      <th style="width: 31%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: right; font-weight: 800;">عنوان الإنجاز / المهمة</th>
+                      <th style="width: 20%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: center; font-weight: 800;">المجال</th>
+                      <th style="width: 14%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">تاريخ التنفيذ</th>
+                      <th style="width: 19%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: center; font-weight: 800;">الفئة المستهدفة</th>
+                      <th style="width: 10%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">الشواهد</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${renderTableRowsHtml(chunk, startIdx)}
+                  </tbody>
+                  ${isLastChunk ? `
+                    <tfoot>
+                      <tr>
+                        <td colspan="5" style="background: #EBF5F2; color: #06382B; border: 1px solid #94A3B8; border-top: 1.5px solid #0B4F3E; padding: 7px 10px; text-align: right; font-weight: 800;">
+                          الإجمالي الكلي للإنجازات الموثقة (${list.length} إنجازات)
+                        </td>
+                        <td style="background: #EBF5F2; color: #06382B; border: 1px solid #94A3B8; border-top: 1.5px solid #0B4F3E; padding: 7px 6px; text-align: center; font-weight: 900;">
+                          ${totalEvidence}
+                        </td>
+                      </tr>
+                    </tfoot>
+                  ` : ''}
+                </table>
+              </div>
+
+              ${isLastChunk ? signFooterHtml : ''}
+            </div>
+          `;
+        }).join('');
       };
 
       if (mode === 'table') {
