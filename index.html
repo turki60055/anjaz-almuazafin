@@ -551,8 +551,8 @@
         </div>
 
         <!-- Category Filter Pills & Manage Categories Button -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1 border-t border-slate-100">
-          <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar flex-1">
+        <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2.5 pt-2 border-t border-slate-100">
+          <div id="category-filters" class="flex items-center flex-wrap gap-2 flex-1">
             <!-- Populated dynamically -->
           </div>
           <button type="button" onclick="openCategoriesModal(false)"
@@ -924,7 +924,7 @@
           </div>
 
           <div class="pt-1 flex justify-end">
-            <button type="submit" id="cat-submit-btn" onclick="saveCategoryForm(event)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl emerald-gradient text-white text-xs font-extrabold shadow-2xs hover:opacity-95 transition cursor-pointer">
+            <button type="button" id="cat-submit-btn" onclick="saveCategoryForm(event)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl emerald-gradient text-white text-xs font-extrabold shadow-2xs hover:opacity-95 transition cursor-pointer">
               <i class="fa-solid fa-check"></i> <span>إضافة المجال للقائمة</span>
             </button>
           </div>
@@ -1134,7 +1134,8 @@
         { id: 'cat_3', name: 'الأمن والسلامة المدرسية', icon: 'fa-shield-halved', color: 'rose' },
         { id: 'cat_4', name: 'شؤون الطلاب ومنصة مدرستي', icon: 'fa-graduation-cap', color: 'purple' },
         { id: 'cat_5', name: 'المبادرات والتطوير المهني', icon: 'fa-lightbulb', color: 'gold' },
-        { id: 'cat_6', name: 'التقنية والتحول الرقمي', icon: 'fa-laptop-file', color: 'amber' }
+        { id: 'cat_6', name: 'التقنية والتحول الرقمي', icon: 'fa-laptop-file', color: 'amber' },
+        { id: 'cat_7', name: 'العلاقات العامة والشراكة المجتمعية', icon: 'fa-handshake', color: 'emerald' }
       ];
     }
 
@@ -1436,7 +1437,8 @@
       const container = document.getElementById('category-filters');
       if (!container) return;
 
-      const allCount = appState.achievements.length;
+      const achievementsList = Array.isArray(appState.achievements) ? appState.achievements : [];
+      const allCount = achievementsList.length;
       const isAll = appState.selectedCategory === 'ALL';
 
       let html = `
@@ -1452,9 +1454,13 @@
         </button>
       `;
 
+      const cats = Array.isArray(appState.categories) && appState.categories.length > 0
+        ? appState.categories
+        : getDefaultCategories();
+
       const uniqueCategories = [];
       const seenNames = new Set();
-      (appState.categories || []).forEach(c => {
+      cats.forEach(c => {
         if (!c || !c.name) return;
         const clean = String(c.name).trim();
         if (!clean || seenNames.has(clean)) return;
@@ -1462,20 +1468,36 @@
         uniqueCategories.push({ ...c, name: clean });
       });
 
+      // Also include any category used in achievements if not in categories list
+      achievementsList.forEach(ach => {
+        if (!ach || !ach.category) return;
+        const clean = String(ach.category).trim();
+        if (clean && !seenNames.has(clean)) {
+          seenNames.add(clean);
+          uniqueCategories.push({
+            id: 'cat_auto_' + seenNames.size,
+            name: clean,
+            icon: 'fa-folder',
+            color: 'gold'
+          });
+        }
+      });
+
       uniqueCategories.forEach(cat => {
-        const count = appState.achievements.filter(a => a.category === cat.name).length;
+        const count = achievementsList.filter(a => a && String(a.category || '').trim() === cat.name).length;
         const active = appState.selectedCategory === cat.name;
+        const style = CATEGORY_COLORS[cat.color] || CATEGORY_COLORS.emerald;
         const safeName = cat.name.replace(/\\/g, '\\\\').replace(/'/g, "\\'");
         html += `
           <button type="button" onclick="selectCategoryFilter('${safeName}')"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer ${
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer border ${
               active
-                ? 'emerald-gradient text-white shadow-2xs'
-                : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+                ? 'emerald-gradient text-white shadow-2xs border-moe-primary'
+                : 'bg-white hover:bg-slate-50 text-slate-700 border-slate-200'
             }">
-            <i class="fa-solid ${cat.icon || 'fa-folder'}"></i>
+            <i class="fa-solid ${cat.icon || 'fa-folder'}" style="color: ${active ? '#FFFFFF' : style.dot};"></i>
             <span>${cat.name}</span>
-            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-white text-slate-700'}">${count}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] font-black ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-700'}">${count}</span>
           </button>
         `;
       });
@@ -1717,6 +1739,30 @@
     /*************************************************************************
      * 6. UNLIMITED CATEGORIES MANAGEMENT
      *************************************************************************/
+    function resetCategoryForm() {
+      const editIdEl = document.getElementById('cat-edit-id');
+      const nameInputEl = document.getElementById('cat-name-input');
+      const headingEl = document.getElementById('cat-form-heading');
+      const submitBtnEl = document.getElementById('cat-submit-btn');
+      const cancelBtnEl = document.getElementById('cat-cancel-edit-btn');
+
+      if (editIdEl) editIdEl.value = '';
+      if (nameInputEl) nameInputEl.value = '';
+      if (headingEl) {
+        headingEl.innerHTML = '<i class="fa-solid fa-plus-circle text-moe-primary"></i> إضافة مجال جديد';
+      }
+      if (submitBtnEl) {
+        submitBtnEl.innerHTML = '<i class="fa-solid fa-check"></i> <span>إضافة المجال للقائمة</span>';
+      }
+      if (cancelBtnEl) {
+        cancelBtnEl.classList.add('hidden');
+      }
+
+      appState.selectedCatIcon = 'fa-folder-tree';
+      appState.selectedCatColor = 'emerald';
+      renderCategoryIconAndColorPickers();
+    }
+
     function openCategoriesModal(fromAchModal = false) {
       appState.returnToAchievementModal = fromAchModal;
       resetCategoryForm();
@@ -1772,19 +1818,113 @@
       renderCategoryIconAndColorPickers();
     }
 
-    function resetCategoryForm() {
-      document.getElementById('cat-edit-id').value = '';
-      document.getElementById('cat-name-input').value = '';
-      document.getElementById('cat-form-heading').innerHTML = '<i class="fa-solid fa-plus-circle text-moe-primary"></i> إضافة مجال جديد';
-      document.getElementById('cat-submit-btn').innerHTML = '<i class="fa-solid fa-check"></i> <span>إضافة المجال للقائمة</span>';
-      document.getElementById('cat-cancel-edit-btn').classList.add('hidden');
-      appState.selectedCatIcon = 'fa-folder-tree';
-      appState.selectedCatColor = 'emerald';
-      renderCategoryIconAndColorPickers();
+    function renderCategoriesManageList() {
+      const box = document.getElementById('categories-manage-list');
+      const badge = document.getElementById('cat-total-badge');
+      const cats = Array.isArray(appState.categories) ? appState.categories : [];
+      if (badge) badge.textContent = cats.length;
+      if (!box) return;
+
+      if (cats.length === 0) {
+        box.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">لا توجد مجالات مضافة حالياً</div>`;
+        return;
+      }
+
+      box.innerHTML = cats.map(cat => {
+        const meta = CATEGORY_COLORS[cat.color] || CATEGORY_COLORS.emerald;
+        const count = appState.achievements.filter(a => a.category === cat.name).length;
+        const safeId = String(cat.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border border-slate-200 bg-white shadow-2xs">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs shrink-0 border"
+                style="background:${meta.bg}; color:${meta.text}; border-color:${meta.border};">
+                <i class="fa-solid ${cat.icon || 'fa-folder'}"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-extrabold text-slate-800 truncate">${cat.name}</p>
+                <p class="text-[10px] text-slate-400 font-bold">${count} إنجازات مرتبطة</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editCategoryItem('${safeId}')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-moe-goldLight text-slate-600 hover:text-moe-goldDark flex items-center justify-center transition cursor-pointer" title="تعديل المجال">
+                <i class="fa-solid fa-pen text-xs"></i>
+              </button>
+              <button type="button" onclick="deleteCategoryItem('${safeId}')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 flex items-center justify-center transition cursor-pointer" title="حذف المجال">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function deleteCategoryItem(catId) {
+      const idx = appState.categories.findIndex(c => String(c.id) === String(catId));
+      if (idx === -1) return;
+      const removed = appState.categories[idx];
+      const fallbackName = 'مجال عام / غير مصنف';
+
+      const hasLinked = appState.achievements.some(a => a.category === removed.name);
+      if (hasLinked) {
+        appState.achievements.forEach(a => {
+          if (a.category === removed.name) a.category = fallbackName;
+        });
+        if (!appState.categories.some(c => c.name === fallbackName)) {
+          appState.categories.push({
+            id: 'cat_general_' + Date.now(),
+            name: fallbackName,
+            icon: 'fa-folder-open',
+            color: 'gold'
+          });
+        }
+        await HybridStorage.set('achievements', appState.achievements);
+      }
+
+      appState.categories = appState.categories.filter(c => String(c.id) !== String(catId));
+      if (appState.selectedCategory === removed.name) {
+        appState.selectedCategory = 'ALL';
+      }
+
+      try {
+        localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
+      } catch (e) {}
+
+      await HybridStorage.set('categories', appState.categories);
+      renderCategoriesManageList();
+      populateAchievementCategoryDropdown();
+      renderCategoryFilters();
+      renderAchievements();
+      showToast('تم حذف المجال بنجاح', 'info');
+    }
+
+    function populateAchievementCategoryDropdown(selectedVal = '') {
+      const select = document.getElementById('ach-category');
+      if (!select) return;
+      const cats = Array.isArray(appState.categories) ? appState.categories : [];
+
+      let optionsHtml = cats.map(c =>
+        `<option value="${c.name.replace(/"/g, '&quot;')}">${c.name}</option>`
+      ).join('');
+
+      optionsHtml += `<option value="__ADD_NEW_CAT__">+ إضافة مجال جديد...</option>`;
+      select.innerHTML = optionsHtml;
+
+      if (selectedVal && cats.some(c => c.name === selectedVal)) {
+        select.value = selectedVal;
+      } else if (cats.length > 0) {
+        select.value = cats[0].name;
+      }
+    }
+
+    function handleAchCategorySelectChange(selectEl) {
+      if (selectEl && selectEl.value === '__ADD_NEW_CAT__') {
+        openCategoriesModal(true);
+      }
     }
 
     function editCategoryItem(catId) {
-      const cat = appState.categories.find(c => c.id === catId);
+      const cat = appState.categories.find(c => String(c.id) === String(catId));
       if (!cat) return;
       document.getElementById('cat-edit-id').value = cat.id;
       document.getElementById('cat-name-input').value = cat.name;
@@ -1796,86 +1936,183 @@
       renderCategoryIconAndColorPickers();
     }
 
+    function renderCategoriesManageList() {
+      const listBox = document.getElementById('categories-manage-list');
+      const badge = document.getElementById('cat-total-badge');
+      const cats = Array.isArray(appState.categories) ? appState.categories : [];
+      if (badge) badge.textContent = cats.length;
+      if (!listBox) return;
+
+      if (cats.length === 0) {
+        listBox.innerHTML = `<div class="text-center py-4 text-xs text-slate-400 bg-white rounded-xl border border-slate-200">لا توجد مجالات مضافة حالياً</div>`;
+        return;
+      }
+
+      listBox.innerHTML = cats.map(cat => {
+        const style = CATEGORY_COLORS[cat.color] || CATEGORY_COLORS.emerald;
+        const count = (appState.achievements || []).filter(a => a.category === cat.name).length;
+        const safeId = String(cat.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+        return `
+          <div class="flex items-center justify-between gap-2 p-3 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-9 h-9 rounded-xl flex items-center justify-center text-sm shrink-0 border"
+                style="background:${style.bg}; color:${style.text}; border-color:${style.border};">
+                <i class="fa-solid ${cat.icon || 'fa-folder'}"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="text-xs sm:text-sm font-extrabold text-slate-800 truncate">${cat.name}</p>
+                <p class="text-[11px] text-slate-500 font-bold">${count} إنجازات مسجلة</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="editCategoryItem('${safeId}')" class="w-8 h-8 rounded-xl bg-white hover:bg-moe-soft text-slate-600 hover:text-moe-primary border border-slate-200 flex items-center justify-center transition cursor-pointer" title="تعديل المجال">
+                <i class="fa-solid fa-pen text-xs"></i>
+              </button>
+              <button type="button" onclick="deleteCategoryItem('${safeId}')" class="w-8 h-8 rounded-xl bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 flex items-center justify-center transition cursor-pointer" title="حذف المجال">
+                <i class="fa-solid fa-trash-can text-xs"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function deleteCategoryItem(catId) {
+      const cat = appState.categories.find(c => String(c.id) === String(catId));
+      if (!cat) return;
+
+      if (appState.categories.length <= 1) {
+        showToast('يجب الإبقاء على مجال واحد على الأقل في القائمة', 'error');
+        return;
+      }
+
+      const fallbackCat = appState.categories.find(c => String(c.id) !== String(catId));
+      const fallbackName = fallbackCat ? fallbackCat.name : 'مجال عام';
+
+      appState.achievements.forEach(a => {
+        if (a.category === cat.name) {
+          a.category = fallbackName;
+        }
+      });
+
+      if (appState.selectedCategory === cat.name) {
+        appState.selectedCategory = 'ALL';
+      }
+
+      appState.categories = appState.categories.filter(c => String(c.id) !== String(catId));
+      try {
+        localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
+        localStorage.setItem('MOE_PORTFOLIO_achievements', JSON.stringify(appState.achievements));
+      } catch (e) {}
+      await HybridStorage.set('categories', appState.categories);
+      await HybridStorage.set('achievements', appState.achievements);
+
+      renderCategoriesManageList();
+      populateAchievementCategoryDropdown(fallbackName);
+      renderAll();
+      showToast(`تم حذف مجال "${cat.name}"`, 'info');
+    }
+
+    function populateAchievementCategoryDropdown(selectedName = '') {
+      const selectEl = document.getElementById('ach-category');
+      if (!selectEl) return;
+      const cats = Array.isArray(appState.categories) && appState.categories.length > 0
+        ? appState.categories
+        : getDefaultCategories();
+      selectEl.innerHTML = cats.map(c => {
+        const val = String(c.name || '').trim();
+        const esc = val.replace(/"/g, '&quot;');
+        return `<option value="${esc}" ${val === selectedName ? 'selected' : ''}>${val}</option>`;
+      }).join('');
+    }
+
+    function handleAchCategorySelectChange(selectEl) {
+      if (selectEl && selectEl.value === '__MANAGE__') {
+        openCategoriesModal(true);
+      } else {
+        renderCategoryFilters();
+      }
+    }
+
     async function saveCategoryForm(event) {
       if (event) {
         event.preventDefault();
         event.stopPropagation();
       }
-      if (window.__savingCategoryLock) return;
-      window.__savingCategoryLock = true;
+      const inputEl = document.getElementById('cat-name-input');
+      const editIdEl = document.getElementById('cat-edit-id');
+      const rawName = (inputEl ? inputEl.value : '').trim().replace(/\s+/g, ' ');
+      if (!rawName) {
+        showToast('يرجى كتابة اسم المجال أولاً', 'error');
+        if (inputEl) inputEl.focus();
+        return;
+      }
 
-      try {
-        const editId = (document.getElementById('cat-edit-id')?.value || '').trim();
-        const inputEl = document.getElementById('cat-name-input');
-        const rawName = (inputEl?.value || '').trim();
-        if (!rawName) {
-          showToast('يرجى إدخال اسم المجال أولاً', 'error');
-          if (inputEl) inputEl.focus();
-          return;
-        }
+      if (!Array.isArray(appState.categories) || appState.categories.length === 0) {
+        appState.categories = getDefaultCategories();
+      }
 
-        const name = rawName.replace(/\s+/g, ' ');
-        updateSaveIndicator('saving');
+      updateSaveIndicator('saving');
+      const editId = (editIdEl ? editIdEl.value : '').trim();
+      let savedCategoryName = rawName;
 
-        if (!Array.isArray(appState.categories)) {
-          appState.categories = getDefaultCategories();
-        }
-
-        if (editId) {
-          const idx = appState.categories.findIndex(c => String(c.id) === String(editId));
-          if (idx !== -1) {
-            const oldName = appState.categories[idx].name;
-            appState.categories[idx] = {
-              ...appState.categories[idx],
-              name,
-              icon: appState.selectedCatIcon || 'fa-folder-tree',
-              color: appState.selectedCatColor || 'emerald'
-            };
-            if (oldName !== name) {
-              appState.achievements.forEach(a => {
-                if (a.category === oldName) a.category = name;
-              });
-              if (appState.selectedCategory === oldName) {
-                appState.selectedCategory = name;
-              }
-              await HybridStorage.set('achievements', appState.achievements);
-            }
-            showToast('تم تعديل المجال وتحديث السجلات المرتبطة', 'success');
-          }
-        } else {
-          const duplicate = appState.categories.some(c => c.name.trim().toLowerCase() === name.toLowerCase());
-          if (duplicate) {
-            updateSaveIndicator('saved');
-            showToast('هذا المجال مضاف مسبقاً في القائمة', 'error');
-            return;
-          }
-          const newCat = {
-            id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            name,
+      if (editId) {
+        const idx = appState.categories.findIndex(c => String(c.id) === String(editId));
+        if (idx !== -1) {
+          const oldName = appState.categories[idx].name;
+          appState.categories[idx] = {
+            ...appState.categories[idx],
+            name: rawName,
             icon: appState.selectedCatIcon || 'fa-folder-tree',
             color: appState.selectedCatColor || 'emerald'
           };
-          appState.categories = [...appState.categories, newCat];
-          showToast(`تمت إضافة مجال "${name}" بنجاح`, 'success');
+          if (oldName !== rawName) {
+            appState.achievements.forEach(a => {
+              if (a.category === oldName) a.category = rawName;
+            });
+            if (appState.selectedCategory === oldName) {
+              appState.selectedCategory = rawName;
+            }
+            try {
+              localStorage.setItem('MOE_PORTFOLIO_achievements', JSON.stringify(appState.achievements));
+            } catch (e) {}
+            await HybridStorage.set('achievements', appState.achievements);
+          }
+          showToast('تم تعديل المجال بنجاح', 'success');
         }
-
-        try {
-          localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
-        } catch (e) {}
-
-        await HybridStorage.set('categories', appState.categories);
-        updateSaveIndicator('saved');
-
-        resetCategoryForm();
-        renderCategoriesManageList();
-        populateAchievementCategoryDropdown(name);
-        renderCategoryFilters();
-        renderAchievements();
-      } finally {
-        setTimeout(() => { window.__savingCategoryLock = false; }, 120);
+      } else {
+        const exists = appState.categories.some(c => String(c.name || '').trim().toLowerCase() === rawName.toLowerCase());
+        if (exists) {
+          updateSaveIndicator('saved');
+          showToast('هذا المجال موجود مسبقاً', 'error');
+          return;
+        }
+        const newCat = {
+          id: 'cat_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          name: rawName,
+          icon: appState.selectedCatIcon || 'fa-folder-tree',
+          color: appState.selectedCatColor || 'emerald'
+        };
+        appState.categories = [...appState.categories, newCat];
+        showToast(`تمت إضافة مجال "${rawName}" بنجاح`, 'success');
       }
+
+      try {
+        localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
+      } catch (e) {}
+      await HybridStorage.set('categories', appState.categories);
+      updateSaveIndicator('saved');
+
+      resetCategoryForm();
+      renderCategoriesManageList();
+      populateAchievementCategoryDropdown(savedCategoryName);
+      renderCategoryFilters();
+      renderAchievements();
     }
 
+    /*************************************************************************
+     * 7. ACHIEVEMENTS CRUD & EVIDENCE COMPRESSION
+     *************************************************************************/
     function openAchievementModal(achId = null) {
       const form = document.getElementById('achievement-form');
       if (form) form.reset();
@@ -2811,14 +3048,8 @@
         const lsCats = localStorage.getItem('MOE_PORTFOLIO_categories');
         if (lsCats) {
           const parsedC = JSON.parse(lsCats);
-          if (Array.isArray(parsedC) && parsedC.length > 0) appState.categories = parsedC;
-        }
-        const lsAch = localStorage.getItem('MOE_PORTFOLIO_achievements');
-        const lsCleared = localStorage.getItem('MOE_PORTFOLIO_user_explicitly_cleared');
-        if (lsAch) {
-          const parsedA = JSON.parse(lsAch);
-          if (Array.isArray(parsedA) && (parsedA.length > 0 || lsCleared === 'true')) {
-            appState.achievements = parsedA;
+          if (Array.isArray(parsedC) && parsedC.length > 0) {
+            appState.categories = parsedC;
           }
         }
       } catch (e) {}
@@ -2885,19 +3116,6 @@
           renderAll();
         }
       }, 15);
-
-      // Instant local persistence flush on page reload or exit
-      const flushLocalPersistence = () => {
-        try {
-          localStorage.setItem('MOE_PORTFOLIO_profile', JSON.stringify(appState.profile));
-          localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
-          localStorage.setItem('MOE_PORTFOLIO_achievements', JSON.stringify(appState.achievements));
-        } catch (e) {}
-      };
-      window.addEventListener('beforeunload', flushLocalPersistence);
-      document.addEventListener('visibilitychange', () => {
-        if (document.visibilityState === 'hidden') flushLocalPersistence();
-      });
     })();
   </script>
 </body>
