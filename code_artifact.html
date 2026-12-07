@@ -1,0 +1,2929 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>بوابة الإنجاز الإداري | ملف الإنجاز الوظيفي - وزارة التعليم</title>
+
+  <!-- Google Fonts: Amiri, Cairo & Tajawal (No Arial) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            moe: {
+              dark: '#06382B',
+              primary: '#0B4F3E',
+              light: '#136F58',
+              soft: '#EBF5F2',
+              gold: '#C59B27',
+              goldLight: '#F8F1DC',
+              goldDark: '#967214',
+              bg: '#F4F7F6'
+            }
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'Tajawal', 'sans-serif'],
+            tajawal: ['Tajawal', 'Cairo', 'sans-serif'],
+            amiri: ['Amiri', 'Cairo', 'serif'],
+          },
+          boxShadow: {
+            'soft': '0 4px 20px -2px rgba(11, 79, 62, 0.08)',
+            'card': '0 10px 30px -5px rgba(15, 23, 42, 0.06)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      font-family: 'Cairo', 'Tajawal', sans-serif;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #F4F7F6;
+      color: #1E293B;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .official-hdr-font {
+      font-family: 'Tajawal', 'Amiri', 'Cairo', sans-serif;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    /* Three-column balanced header: Text right, Logo exact center, empty left spacer */
+    .moe-tri-header {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+    }
+
+    @media (max-width: 640px) {
+      .moe-tri-header {
+        grid-template-columns: 1fr auto 0.25fr;
+        gap: 6px;
+      }
+      .a4-sheet {
+        padding: 12px 10px !important;
+      }
+    }
+
+    /* Mobile responsive print table & header wrapping */
+    .a4-preview-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #E2E8F0;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94A3B8;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #0B4F3E;
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .gold-gradient {
+      background: linear-gradient(135deg, #C59B27 0%, #DFBC58 50%, #A98119 100%);
+    }
+
+    .emerald-gradient {
+      background: linear-gradient(135deg, #0B4F3E 0%, #136F58 100%);
+    }
+
+    @keyframes fadeInScale {
+      from { opacity: 0; transform: translateY(6px) scale(0.99); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .animate-card {
+      animation: fadeInScale 0.2s ease-out forwards;
+    }
+
+    .official-header-box {
+      border: 2px solid #0B4F3E;
+      position: relative;
+      background: #FFFFFF;
+    }
+    .official-header-box::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border: 1px solid #C59B27;
+      pointer-events: none;
+      border-radius: 13px;
+    }
+
+    /* =================================================================
+       DEDICATED A4 PRINT ENGINE (RELIABLE ON ALL BROWSERS & MOBILE)
+       ================================================================= */
+    #print-area {
+      display: none;
+    }
+
+    .a4-sheet {
+      width: 210mm;
+      max-width: 100%;
+      margin: 0 auto;
+      padding: 12mm 13mm;
+      background: #FFFFFF;
+      box-sizing: border-box;
+      display: block;
+    }
+
+    .a4-sheet * {
+      box-sizing: border-box;
+    }
+
+    @media print {
+      @page {
+        size: A4 portrait;
+        margin: 10mm 10mm 11mm 10mm;
+      }
+
+      html, body {
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #FFFFFF !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        overflow: visible !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      #app-shell,
+      .no-print,
+      #toast-container,
+      #modal-backdrop {
+        display: none !important;
+      }
+
+      #print-area {
+        display: block !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        background: #FFFFFF !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .a4-sheet {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+
+      .print-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .print-page-break {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+
+      .print-evidence-card {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .print-evidence-img {
+        max-height: 210px !important;
+        width: 100% !important;
+        object-fit: contain !important;
+        border: 1px solid #CBD5E1 !important;
+        border-radius: 8px !important;
+      }
+
+      table.print-table {
+        width: 100% !important;
+        table-layout: fixed !important;
+        border-collapse: collapse !important;
+        border: 1.5px solid #0B4F3E !important;
+        font-size: 10pt !important;
+      }
+      table.print-table th,
+      table.print-table td {
+        border: 1px solid #94A3B8 !important;
+        padding: 7px 6px !important;
+        vertical-align: middle !important;
+        word-wrap: break-word !important;
+        overflow-wrap: break-word !important;
+      }
+      table.print-table th {
+        background-color: #0B4F3E !important;
+        color: #FFFFFF !important;
+        font-weight: 800 !important;
+        border-color: #06382B !important;
+      }
+      table.print-table tbody tr:nth-child(even) td {
+        background-color: #F8FAFC !important;
+      }
+      table.print-table tfoot td {
+        background-color: #EBF5F2 !important;
+        color: #06382B !important;
+        font-weight: 800 !important;
+        border-top: 1.5px solid #0B4F3E !important;
+      }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-moe-primary selection:text-white pb-24 md:pb-10">
+
+  <!-- =================================================================
+       INTERACTIVE APPLICATION SHELL
+       ================================================================= -->
+  <div id="app-shell">
+
+    <!-- Top Sticky Navigation Bar -->
+    <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/90 shadow-2xs no-print">
+      <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16 sm:h-20 gap-2">
+
+          <!-- Brand & Portal Name -->
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl emerald-gradient flex items-center justify-center text-white shadow-soft shrink-0 border border-moe-gold/50">
+              <i class="fa-solid fa-folder-open text-base sm:text-lg text-moe-goldLight"></i>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2">
+                <h1 class="text-sm sm:text-lg font-extrabold text-moe-dark truncate">بوابة الإنجاز الإداري</h1>
+                <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-moe-goldLight text-moe-goldDark border border-moe-gold/40">
+                  وزارة التعليم
+                </span>
+              </div>
+              <p class="text-[11px] text-slate-500 truncate font-medium">ملف الإنجاز الوظيفي للكادر الإداري</p>
+            </div>
+          </div>
+
+          <!-- Action Toolbar -->
+          <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <!-- Storage Status Indicator -->
+            <div id="save-status" class="hidden md:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold transition-all" title="حالة الحفظ التلقائي">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span id="save-status-text">محفوظ محلياً</span>
+            </div>
+
+            <!-- Edit Header & Profile -->
+            <button type="button" onclick="openProfileModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition shadow-2xs cursor-pointer">
+              <i class="fa-solid fa-id-card-clip text-moe-primary"></i>
+              <span>البيانات والترويسة</span>
+            </button>
+
+            <!-- Export Word (.doc) -->
+            <button type="button" onclick="exportToWordDoc()" class="hidden lg:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-extrabold transition shadow-2xs cursor-pointer" title="تصدير ملف وورد منسق">
+              <i class="fa-solid fa-file-word text-sky-600"></i>
+              <span>تصدير Word</span>
+            </button>
+
+            <!-- Print / Preview A4 Button -->
+            <button type="button" onclick="openPrintPreviewModal('full')" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl bg-moe-goldLight hover:bg-moe-gold/25 text-moe-goldDark border border-moe-gold/50 text-[11px] sm:text-sm font-extrabold transition shadow-2xs cursor-pointer">
+              <i class="fa-solid fa-print"></i>
+              <span>طباعة / A4</span>
+            </button>
+
+            <!-- Add New Achievement -->
+            <button type="button" onclick="openAchievementModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl emerald-gradient hover:opacity-95 text-white text-xs sm:text-sm font-extrabold transition shadow-soft cursor-pointer">
+              <i class="fa-solid fa-plus"></i>
+              <span>إضافة</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-5 sm:pt-6 space-y-5">
+
+      <!-- =================================================================
+           1. OFFICIAL 3-COLUMN HEADER (TEXT FAR RIGHT, LOGO EXACT CENTER)
+           ================================================================= -->
+      <section class="official-header-box rounded-2xl p-4 sm:p-6 shadow-card overflow-hidden">
+        <!-- Decorative Top Gold Strip -->
+        <div class="h-1.5 w-full gold-gradient rounded-full mb-4"></div>
+
+        <!-- 3-Column Balanced Header: [1fr Right Text] [auto Center Logo] [1fr Empty Left] -->
+        <div class="moe-tri-header py-1">
+
+          <!-- RIGHT COLUMN: 4-Line Official Text Block (Centered within its right-aligned block) -->
+          <div class="flex justify-start">
+            <div class="text-center official-hdr-font text-slate-900 space-y-0.5 sm:space-y-1 leading-snug select-none">
+              <p id="hdr-line-1" class="text-xs sm:text-base md:text-lg text-slate-950">المملكة العربية السعودية</p>
+              <p id="hdr-line-2" class="text-xs sm:text-base md:text-lg text-slate-950">وزارة التعليم</p>
+              <p id="hdr-line-3" class="text-xs sm:text-base md:text-lg text-slate-950">الإدارة العامة للتعليم بمنطقة نجران</p>
+              <p id="hdr-line-4" class="text-xs sm:text-base md:text-lg text-slate-950">مجمع المغيرة بن شعبة</p>
+            </div>
+          </div>
+
+          <!-- CENTER COLUMN: Official Emblem / Custom Logo (Exact Middle of Header) -->
+          <div class="flex justify-center items-center">
+            <div class="relative group cursor-pointer" onclick="openProfileModal()" title="انقر لتغيير الشعار أو تعديل نصوص الترويسة">
+              <div id="hdr-logo-container" class="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl bg-slate-50/90 border-2 border-dashed border-moe-gold/70 flex items-center justify-center p-1.5 sm:p-2 overflow-hidden shadow-2xs group-hover:border-moe-primary transition">
+                <!-- Default MOE Vector Emblem -->
+                <svg id="default-moe-svg" viewBox="0 0 120 120" class="w-full h-full">
+                  <defs>
+                    <linearGradient id="moeG1" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#0B4F3E"/>
+                      <stop offset="100%" stop-color="#136F58"/>
+                    </linearGradient>
+                    <linearGradient id="moeG2" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#C59B27"/>
+                      <stop offset="100%" stop-color="#967214"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="60" cy="60" r="54" fill="none" stroke="url(#moeG2)" stroke-width="2.5" stroke-dasharray="4 3"/>
+                  <circle cx="60" cy="60" r="47" fill="#EBF5F2" stroke="url(#moeG1)" stroke-width="2"/>
+                  <path d="M60 22 L60 65 M60 30 C48 24 38 28 34 34 M60 30 C72 24 82 28 86 34 M60 37 C46 33 38 39 35 45 M60 37 C74 33 82 39 85 45" stroke="url(#moeG1)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                  <path d="M36 76 Q60 62 84 76" stroke="url(#moeG2)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                  <path d="M84 76 Q60 62 36 76" stroke="url(#moeG2)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+                  <path d="M34 85 Q47 81 60 87 Q73 81 86 85 L86 93 Q73 89 60 94 Q47 89 34 93 Z" fill="url(#moeG1)"/>
+                </svg>
+                <img id="hdr-custom-logo" src="" alt="شعار الجهة" class="hidden w-full h-full object-contain" />
+              </div>
+            </div>
+          </div>
+
+          <!-- LEFT COLUMN: Intentional Empty Spacer to Balance Logo in Exact Center -->
+          <div class="hidden sm:flex justify-end items-start">
+            <button type="button" onclick="openProfileModal()" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-moe-goldDark bg-moe-goldLight hover:bg-moe-gold/25 px-3 py-1.5 rounded-xl border border-moe-gold/40 transition cursor-pointer">
+              <i class="fa-solid fa-pen-to-square"></i>
+              <span>تخصيص الترويسة والشعار</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Document Sub-header Strip -->
+        <div class="mt-4 pt-3 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-extrabold bg-moe-soft text-moe-dark border border-moe-primary/25">
+              <i class="fa-solid fa-folder-open text-moe-primary"></i>
+              ملف الإنجاز الإداري والمؤسسي
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-700 border border-slate-200">
+              العام الدراسي: <strong id="hdr-academic-year" class="text-moe-primary">1447 - 1448 هـ</strong>
+            </span>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full font-bold bg-slate-100 text-slate-600 border border-slate-200">
+              تاريخ التحديث: <strong id="hdr-today-date" class="text-slate-800"></strong>
+            </span>
+            <button type="button" onclick="openProfileModal()" class="sm:hidden inline-flex items-center gap-1 text-[11px] font-extrabold text-moe-goldDark bg-moe-goldLight px-2.5 py-1 rounded-full border border-moe-gold/40">
+              <i class="fa-solid fa-pen"></i> تعديل
+            </button>
+          </div>
+        </div>
+
+        <!-- Employee Official Info Grid -->
+        <div class="mt-4 pt-3.5 border-t border-slate-200/90 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+            <span class="text-slate-400 block text-[11px]">اسم الموظف/ـة</span>
+            <strong id="emp-display-name" class="text-slate-900 font-extrabold text-xs sm:text-sm block truncate mt-0.5">أ. تركي محمد بالحارث</strong>
+          </div>
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+            <span class="text-slate-400 block text-[11px]">المسمى الوظيفي</span>
+            <strong id="emp-display-role" class="text-moe-primary font-extrabold text-xs sm:text-sm block truncate mt-0.5">مساعد إداري</strong>
+          </div>
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+            <span class="text-slate-400 block text-[11px]">جهة العمل / المدرسة</span>
+            <strong id="emp-display-workplace" class="text-slate-800 font-bold text-xs sm:text-sm block truncate mt-0.5">مجمع المغيرة بن شعبة</strong>
+          </div>
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+            <span class="text-slate-400 block text-[11px]">الإدارة التعليمية</span>
+            <strong id="emp-display-dept" class="text-slate-800 font-bold text-xs sm:text-sm block truncate mt-0.5">تعليم نجران</strong>
+          </div>
+          <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
+            <span class="text-slate-400 block text-[11px]">مدير المدرسة / القائد التربوي</span>
+            <strong id="emp-display-manager" class="text-slate-800 font-bold text-xs sm:text-sm block truncate mt-0.5">أ. جمال عبدالله عسيري</strong>
+          </div>
+          <div class="bg-moe-soft/90 p-2.5 rounded-xl border border-moe-primary/25 flex items-center justify-between">
+            <div>
+              <span class="text-moe-dark/70 block text-[11px] font-bold">إجمالي الإنجازات</span>
+              <strong id="stat-total-achievements" class="text-moe-primary font-black text-base sm:text-lg block leading-tight">0</strong>
+            </div>
+            <div class="w-8 h-8 rounded-lg bg-moe-primary/10 text-moe-primary flex items-center justify-center">
+              <i class="fa-solid fa-award"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           2. ANALYTICS DASHBOARD & BACKUP/EXPORT TOOLBAR
+           ================================================================= -->
+      <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
+        <!-- Stat 1: Total Evidence -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-soft flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-moe-primary flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-images"></i>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-500 font-bold">إجمالي الشواهد</p>
+            <p id="stat-total-evidence" class="text-2xl font-black text-slate-900">0</p>
+          </div>
+        </div>
+
+        <!-- Stat 2: Hours -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-soft flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-500 font-bold">الساعات / الجهد</p>
+            <p id="stat-total-hours" class="text-2xl font-black text-slate-900">0</p>
+          </div>
+        </div>
+
+        <!-- Stat 3: Initiatives -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-soft flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-moe-goldLight text-moe-goldDark flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-lightbulb"></i>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-500 font-bold">المبادرات النوعية</p>
+            <p id="stat-total-initiatives" class="text-2xl font-black text-slate-900">0</p>
+          </div>
+        </div>
+
+        <!-- Stat 4: Appreciation Letters -->
+        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-soft flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shrink-0">
+            <i class="fa-solid fa-certificate"></i>
+          </div>
+          <div>
+            <p class="text-[11px] text-slate-500 font-bold">خطابات الشكر</p>
+            <p id="stat-total-thanks" class="text-2xl font-black text-slate-900">0</p>
+          </div>
+        </div>
+
+        <!-- Stat 5: Backup, Restore & Word Export -->
+        <div class="col-span-2 lg:col-span-1 bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-soft flex flex-col justify-between">
+          <div class="flex items-center justify-between mb-1.5 gap-1">
+            <span class="text-xs font-extrabold text-slate-700 flex items-center gap-1">
+              <i class="fa-solid fa-database text-moe-primary"></i> النسخ والتصدير
+            </span>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="loadDemoData()" class="text-[10px] text-moe-primary hover:underline font-extrabold cursor-pointer" title="إعادة تعبئة البيانات النموذجية">
+                إعادة تعبئة
+              </button>
+              <button type="button" onclick="confirmClearDemoData()" class="text-[10px] text-rose-600 hover:underline font-bold cursor-pointer" title="مسح البيانات للبدء من جديد">
+                مسح الكل
+              </button>
+            </div>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <button type="button" onclick="exportBackupJSON()" class="py-1.5 px-1.5 rounded-xl bg-slate-100 hover:bg-moe-soft text-slate-700 hover:text-moe-primary text-[10px] font-extrabold flex items-center justify-center gap-1 transition border border-slate-200/80 cursor-pointer" title="تصدير نسخة احتياطية JSON">
+              <i class="fa-solid fa-download"></i> JSON
+            </button>
+            <label class="py-1.5 px-1.5 rounded-xl bg-slate-100 hover:bg-moe-goldLight text-slate-700 hover:text-moe-goldDark text-[10px] font-extrabold flex items-center justify-center gap-1 transition border border-slate-200/80 cursor-pointer" title="استعادة نسخة احتياطية JSON">
+              <i class="fa-solid fa-upload"></i> استعادة
+              <input type="file" id="restore-file-input" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
+            </label>
+            <button type="button" onclick="exportToWordDoc()" class="py-1.5 px-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-[10px] font-extrabold flex items-center justify-center gap-1 transition border border-sky-200/90 cursor-pointer" title="تصدير ملف Word منسق">
+              <i class="fa-solid fa-file-word text-sky-600"></i> Word
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           3. SEARCH, SORT & UNLIMITED CATEGORIES FILTER BAR
+           ================================================================= -->
+      <section class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-soft space-y-3.5">
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center justify-between">
+          <!-- Search Box -->
+          <div class="relative flex-1">
+            <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+            <input type="text" id="search-input" oninput="renderAchievements()" placeholder="ابحث في عنوان الإنجاز، الوصف، أو الفئة المستهدفة..."
+              class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 focus:border-moe-primary focus:bg-white focus:ring-2 focus:ring-moe-primary/15 outline-none text-sm transition" />
+          </div>
+
+          <!-- Sort Selector -->
+          <div class="flex items-center gap-2 shrink-0">
+            <label for="sort-select" class="text-xs font-bold text-slate-500 whitespace-nowrap">ترتيب حسب:</label>
+            <select id="sort-select" onchange="renderAchievements()" class="py-2.5 px-3 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-bold text-slate-700 outline-none focus:border-moe-primary">
+              <option value="newest">الأحدث تاريخاً</option>
+              <option value="oldest">الأقدم تاريخاً</option>
+              <option value="most_evidence">الأكثر شواهد</option>
+              <option value="most_hours">الأعلى ساعات / جهد</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Category Filter Pills & Manage Categories Button -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pt-1 border-t border-slate-100">
+          <div id="category-filters" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar flex-1">
+            <!-- Populated dynamically -->
+          </div>
+          <button type="button" onclick="openCategoriesModal(false)"
+            class="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-moe-goldLight hover:bg-moe-gold/25 text-moe-goldDark border border-moe-gold/40 text-xs font-extrabold whitespace-nowrap transition shrink-0 shadow-2xs cursor-pointer">
+            <i class="fa-solid fa-folder-plus"></i>
+            <span>+ إدارة المجالات</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- =================================================================
+           4. ACHIEVEMENTS FEED GRID (PROMINENT EVIDENCE CARDS)
+           ================================================================= -->
+      <section id="achievements-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+        <!-- Rendered dynamically -->
+      </section>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden bg-white rounded-3xl p-10 text-center border border-dashed border-slate-300 shadow-2xs">
+        <div class="w-20 h-20 rounded-full bg-moe-soft text-moe-primary flex items-center justify-center text-3xl mx-auto mb-4">
+          <i class="fa-solid fa-folder-plus"></i>
+        </div>
+        <h3 class="text-lg font-extrabold text-slate-800 mb-1">لا توجد إنجازات مسجلة حالياً</h3>
+        <p class="text-sm text-slate-500 max-w-md mx-auto mb-5">ابدأ بتوثيق أعمالك الإدارية ومبادراتك وإرفاق الشواهد المصورة وملفات PDF لبناء ملف إنجازك الوظيفي الاحترافي.</p>
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button type="button" onclick="openAchievementModal()" class="px-5 py-2.5 rounded-xl emerald-gradient text-white text-sm font-bold shadow-soft hover:opacity-95 transition cursor-pointer">
+            <i class="fa-solid fa-plus ml-1.5"></i> إضافة إنجاز جديد
+          </button>
+          <button type="button" onclick="loadDemoData()" class="px-5 py-2.5 rounded-xl bg-moe-goldLight text-moe-goldDark border border-moe-gold/40 text-sm font-bold hover:bg-moe-gold/20 transition cursor-pointer">
+            <i class="fa-solid fa-wand-magic-sparkles ml-1.5"></i> تحميل البيانات النموذجية
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- =================================================================
+         MOBILE BOTTOM NAVIGATION BAR
+         ================================================================= -->
+    <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 glass-nav border-t border-slate-200 px-1.5 py-1.5 shadow-lg no-print">
+      <div class="grid grid-cols-5 gap-1 text-center">
+        <button type="button" onclick="window.scrollTo({top:0, behavior:'smooth'})" class="flex flex-col items-center justify-center py-1 text-moe-primary font-bold">
+          <i class="fa-solid fa-house text-sm mb-0.5"></i>
+          <span class="text-[10px]">الرئيسية</span>
+        </button>
+        <button type="button" onclick="openProfileModal()" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-moe-primary font-bold">
+          <i class="fa-solid fa-id-card text-sm mb-0.5"></i>
+          <span class="text-[10px]">الترويسة</span>
+        </button>
+        <button type="button" onclick="openAchievementModal()" class="flex flex-col items-center justify-center py-1 text-moe-goldDark font-extrabold">
+          <i class="fa-solid fa-circle-plus text-base mb-0.5"></i>
+          <span class="text-[10px]">إضافة</span>
+        </button>
+        <button type="button" onclick="exportToWordDoc()" class="flex flex-col items-center justify-center py-1 text-sky-700 font-bold">
+          <i class="fa-solid fa-file-word text-sm mb-0.5"></i>
+          <span class="text-[10px]">Word</span>
+        </button>
+        <button type="button" onclick="openPrintPreviewModal('full')" class="flex flex-col items-center justify-center py-1 text-slate-600 hover:text-moe-primary font-bold">
+          <i class="fa-solid fa-print text-sm mb-0.5"></i>
+          <span class="text-[10px]">طباعة</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- =================================================================
+       MODALS BACKDROP & DIALOGS
+       ================================================================= -->
+  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 overflow-y-auto no-print">
+
+    <!-- 1. EMPLOYEE PROFILE & 4-LINE HEADER CUSTOMIZATION MODAL -->
+    <div id="profile-modal" class="hidden bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-card">
+      <div class="emerald-gradient px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-id-card-clip text-moe-goldLight text-xl"></i>
+          <h2 class="text-base sm:text-lg font-extrabold">تخصيص الترويسة والشعار وبيانات الموظف</h2>
+        </div>
+        <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="profile-form" onsubmit="saveProfileForm(event)" class="p-5 sm:p-6 space-y-4 max-h-[82vh] overflow-y-auto">
+        <!-- Custom Logo Upload -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200 flex flex-col sm:flex-row items-center gap-4">
+          <div class="w-20 h-20 rounded-2xl bg-white border border-slate-200 flex items-center justify-center p-2 shrink-0 overflow-hidden">
+            <img id="modal-logo-preview" src="" alt="معاينة الشعار" class="hidden w-full h-full object-contain" />
+            <i id="modal-logo-placeholder" class="fa-solid fa-building-columns text-3xl text-moe-primary"></i>
+          </div>
+          <div class="flex-1 text-center sm:text-right">
+            <h4 class="text-sm font-extrabold text-slate-800">شعار وزارة التعليم أو المدرسة (يظهر في وسط الترويسة)</h4>
+            <p class="text-xs text-slate-500 mt-0.5 mb-2.5">يُحفظ الشعار محلياً في المتصفح ويظهر في الواجهة والطباعة.</p>
+            <div class="flex flex-wrap items-center justify-center sm:justify-start gap-2">
+              <label class="px-3.5 py-1.5 rounded-xl bg-moe-primary text-white text-xs font-bold cursor-pointer hover:bg-moe-dark transition">
+                <i class="fa-solid fa-image ml-1"></i> رفع شعار مخصص
+                <input type="file" id="logo-upload-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+              </label>
+              <button type="button" onclick="resetLogoToDefault()" class="px-3 py-1.5 rounded-xl bg-white border border-slate-300 text-slate-600 text-xs font-bold hover:bg-slate-100 transition cursor-pointer">
+                الشعار الافتراضي
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Official Header Lines Section -->
+        <div class="bg-moe-soft/60 p-4 rounded-2xl border border-moe-primary/20 space-y-3">
+          <h4 class="text-xs font-extrabold text-moe-dark flex items-center gap-1.5">
+            <i class="fa-solid fa-align-right text-moe-primary"></i> أسطر الترويسة الرسمية الأربعة (أقصى اليمين)
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">السطر 1 *</label>
+              <input type="text" id="inp-hdr-1" required class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">السطر 2 *</label>
+              <input type="text" id="inp-hdr-2" required class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">السطر 3 (الإدارة التعليمية) *</label>
+              <input type="text" id="inp-hdr-3" required class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">السطر 4 (المدرسة / المجمع) *</label>
+              <input type="text" id="inp-hdr-4" required class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Employee Personal & School Info -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">اسم الموظف/ـة *</label>
+            <input type="text" id="inp-emp-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">المسمى الوظيفي *</label>
+            <input type="text" id="inp-emp-role" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">جهة العمل / المدرسة التفصيلية *</label>
+            <input type="text" id="inp-emp-workplace" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">السجل المدني / الوظيفي</label>
+            <input type="text" id="inp-emp-id" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">العام الدراسي *</label>
+            <input type="text" id="inp-academic-year" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">مدير المدرسة / القائد التربوي *</label>
+            <input type="text" id="inp-manager-name" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-semibold" />
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeAllModals()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition cursor-pointer">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl emerald-gradient text-white text-sm font-extrabold shadow-soft hover:opacity-95 transition cursor-pointer">
+            <i class="fa-solid fa-check ml-1.5"></i> حفظ التعديلات
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 2. ADD / EDIT ACHIEVEMENT MODAL -->
+    <div id="achievement-modal" class="hidden bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-card">
+      <div class="emerald-gradient px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-file-circle-plus text-moe-goldLight text-xl"></i>
+          <h2 id="ach-modal-title" class="text-base sm:text-lg font-extrabold">إضافة إنجاز إداري جديد</h2>
+        </div>
+        <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <form id="achievement-form" onsubmit="saveAchievementForm(event)" class="p-5 sm:p-6 space-y-4 max-h-[84vh] overflow-y-auto">
+        <input type="hidden" id="ach-id" />
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">عنوان الإنجاز أو المهمة الإدارية *</label>
+          <input type="text" id="ach-title" required placeholder="مثال: تنظيم سجلات الصادر والوارد والأرشفة الإلكترونية"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <div class="flex items-center justify-between mb-1">
+              <label class="block text-xs font-bold text-slate-700">مجال الإنجاز *</label>
+              <button type="button" onclick="openCategoriesModal(true)" class="text-[11px] font-extrabold text-moe-primary hover:text-moe-dark flex items-center gap-1 transition cursor-pointer">
+                <i class="fa-solid fa-plus-circle"></i> + إدارة المجالات
+              </button>
+            </div>
+            <select id="ach-category" required onchange="handleAchCategorySelectChange(this)" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold bg-white">
+              <!-- Populated dynamically -->
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">تاريخ التنفيذ (تحويل هجري تلقائي) *</label>
+            <input type="date" id="ach-date" required onchange="updateHijriPreview()"
+              class="w-full px-3.5 py-2 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+            <p id="ach-hijri-preview" class="text-[11px] font-bold text-moe-primary mt-1"></p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-slate-700 mb-1">الفئة المستهدفة / الجهة المستفيدة *</label>
+            <input type="text" id="ach-target" required placeholder="مثال: الهيئة الإدارية والتعليمية، الطلاب وأولياء الأمور"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-semibold" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">عدد الساعات / الجهد</label>
+            <input type="number" id="ach-hours" min="0" max="500" value="5"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-200/80">
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="ach-is-initiative" class="w-4 h-4 accent-moe-primary rounded" />
+            <span>يُحتسب كمبادرة نوعية</span>
+          </label>
+          <label class="inline-flex items-center gap-2 text-xs font-bold text-slate-700 cursor-pointer">
+            <input type="checkbox" id="ach-is-thanks" class="w-4 h-4 accent-moe-gold rounded" />
+            <span>مرفق به خطاب شكر / تكريم</span>
+          </label>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-slate-700 mb-1">الوصف التفصيلي للإنجاز ومؤشرات الأداء المتحققة *</label>
+          <textarea id="ach-desc" rows="3" required placeholder="اشرح خطوات تنفيذ العمل الإداري والنتائج الإيجابية ومؤشرات الأداء التي تحققت..."
+            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:border-moe-primary outline-none text-sm leading-relaxed"></textarea>
+        </div>
+
+        <!-- Evidence Attachments Zone -->
+        <div class="bg-slate-50 p-4 rounded-2xl border-2 border-dashed border-moe-primary/35 space-y-3">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h4 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
+                <i class="fa-solid fa-cloud-arrow-up text-moe-primary"></i> إرفاق الشواهد (صور عالية الوضوح وملفات PDF)
+              </h4>
+              <p class="text-[11px] text-slate-500">يتم ضغط الصور بذكاء لتظهر بارزة في البطاقات والطباعة، مع دعم إرفاق ملفات PDF.</p>
+            </div>
+            <label class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-moe-primary hover:bg-moe-dark text-white text-xs font-extrabold cursor-pointer transition shrink-0 shadow-2xs">
+              <i class="fa-solid fa-plus"></i> اختيار ملفات
+              <input type="file" id="ach-files-input" multiple accept="image/jpeg,image/png,image/webp,application/pdf" class="hidden" onchange="handleEvidenceFiles(event)" />
+            </label>
+          </div>
+
+          <div id="file-processing-indicator" class="hidden text-xs font-bold text-moe-primary flex items-center gap-2 bg-moe-soft p-2.5 rounded-xl">
+            <i class="fa-solid fa-spinner fa-spin"></i> جاري معالجة وضغط الملفات المرفقة...
+          </div>
+
+          <div id="modal-evidence-list" class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <!-- Rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="pt-3 border-t border-slate-200 flex items-center justify-end gap-2.5">
+          <button type="button" onclick="closeAllModals()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-bold transition cursor-pointer">إلغاء</button>
+          <button type="submit" class="px-6 py-2.5 rounded-xl emerald-gradient text-white text-sm font-extrabold shadow-soft hover:opacity-95 transition cursor-pointer">
+            <i class="fa-solid fa-floppy-disk ml-1.5"></i> حفظ الإنجاز
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <!-- 3. INTERACTIVE A4 PRINT PREVIEW MODAL (FIXED & GUARANTEED PRINTING) -->
+    <div id="print-preview-modal" class="hidden bg-slate-100 w-full max-w-6xl rounded-3xl shadow-2xl border border-slate-300 overflow-hidden my-auto animate-card flex flex-col max-h-[93vh]">
+      <!-- Sticky Top Action Bar inside Preview Modal -->
+      <div class="bg-moe-dark px-4 sm:px-6 py-3.5 flex flex-wrap items-center justify-between gap-2 text-white shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-file-pdf text-moe-gold text-xl"></i>
+          <div>
+            <h2 class="text-sm sm:text-base font-extrabold">معاينة الطباعة الرسمية (مقاس A4)</h2>
+            <p class="text-[11px] text-emerald-200">اختر نمط التقرير ثم اضغط «طباعة الآن / حفظ PDF»</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Mode Switcher -->
+          <div class="inline-flex flex-wrap rounded-xl bg-white/10 p-1 text-xs font-bold gap-1">
+            <button type="button" id="btn-mode-combined" onclick="switchPrintPreviewMode('combined')" class="px-2.5 py-1.5 rounded-lg bg-moe-gold text-slate-950 font-extrabold transition cursor-pointer">
+              الشامل (الجدول + الشواهد)
+            </button>
+            <button type="button" id="btn-mode-full" onclick="switchPrintPreviewMode('full')" class="px-2.5 py-1.5 rounded-lg text-white hover:bg-white/10 transition cursor-pointer">
+              الملف بالشواهد فقط
+            </button>
+            <button type="button" id="btn-mode-table" onclick="switchPrintPreviewMode('table')" class="px-2.5 py-1.5 rounded-lg text-white hover:bg-white/10 transition cursor-pointer">
+              جدول ملخص الإنجازات
+            </button>
+          </div>
+
+          <!-- Direct Native Print Dialog Button (Lets user choose Printer or Save as PDF) -->
+          <button type="button" onclick="executeStandardPrintDialog()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-xs sm:text-sm font-black shadow-lg transition cursor-pointer">
+            <i class="fa-solid fa-print"></i>
+            <span>طباعة / حفظ PDF</span>
+          </button>
+
+          <!-- Direct Word Export from Print Preview -->
+          <button type="button" onclick="exportToWordDoc()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-950 text-xs sm:text-sm font-black shadow-lg transition cursor-pointer">
+            <i class="fa-solid fa-file-word"></i>
+            <span>تصدير Word</span>
+          </button>
+
+          <!-- Close Button -->
+          <button type="button" onclick="closeAllModals()" class="w-9 h-9 rounded-xl bg-white/15 hover:bg-rose-600 flex items-center justify-center transition cursor-pointer" title="إغلاق المعاينة">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scrollable A4 Sheet Container -->
+      <div class="p-2 sm:p-6 overflow-y-auto flex-1 bg-slate-200/80 a4-preview-wrapper">
+        <div id="a4-preview-sheet" class="a4-sheet rounded-xl shadow-xl border border-slate-300 bg-white">
+          <!-- Populated dynamically -->
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. UNLIMITED CATEGORIES MANAGEMENT MODAL -->
+    <div id="categories-modal" class="hidden bg-white w-full max-w-xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-card">
+      <div class="emerald-gradient px-6 py-4 flex items-center justify-between text-white">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-folder-tree text-moe-goldLight text-xl"></i>
+          <div>
+            <h2 class="text-base sm:text-lg font-extrabold">إدارة مجالات الإنجاز الإداري</h2>
+            <p class="text-[11px] text-emerald-100">أضف عدداً غير محدود من المجالات المخصصة أو عدّلها</p>
+          </div>
+        </div>
+        <button type="button" onclick="closeCategoriesModal()" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-5 sm:p-6 space-y-5 max-h-[82vh] overflow-y-auto">
+        <!-- Add / Edit Category Form -->
+        <form onsubmit="saveCategoryForm(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+          <input type="hidden" id="cat-edit-id" />
+          <div class="flex items-center justify-between">
+            <h3 id="cat-form-heading" class="text-xs font-extrabold text-slate-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-plus-circle text-moe-primary"></i> إضافة مجال جديد
+            </h3>
+            <button type="button" id="cat-cancel-edit-btn" onclick="resetCategoryForm()" class="hidden text-[11px] text-rose-600 font-bold hover:underline cursor-pointer">
+              إلغاء التعديل
+            </button>
+          </div>
+
+          <div>
+            <label class="block text-[11px] font-bold text-slate-700 mb-1">اسم المجال *</label>
+            <input type="text" id="cat-name-input" required placeholder="مثال: العلاقات العامة والإعلام المدرسي"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1.5">اختر أيقونة المجال</label>
+              <div id="cat-icon-picker" class="flex flex-wrap gap-1.5"></div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1.5">اختر لون التمييز</label>
+              <div id="cat-color-picker" class="flex flex-wrap items-center gap-2 pt-1"></div>
+            </div>
+          </div>
+
+          <div class="pt-1 flex justify-end">
+            <button type="submit" id="cat-submit-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl emerald-gradient text-white text-xs font-extrabold shadow-2xs hover:opacity-95 transition cursor-pointer">
+              <i class="fa-solid fa-check"></i> <span>إضافة المجال للقائمة</span>
+            </button>
+          </div>
+        </form>
+
+        <!-- Existing Categories List -->
+        <div class="space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-slate-700">المجالات المعتمدة حالياً</h4>
+            <span id="cat-total-badge" class="px-2 py-0.5 rounded-full bg-moe-soft text-moe-primary text-xs font-extrabold">6</span>
+          </div>
+          <div id="categories-manage-list" class="space-y-2">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. EVIDENCE LIGHTBOX VIEWER MODAL (IMAGE & PDF) -->
+    <div id="viewer-modal" class="hidden bg-slate-900 w-full max-w-4xl rounded-3xl shadow-2xl border border-slate-700 overflow-hidden my-auto animate-card">
+      <div class="px-5 py-3.5 bg-slate-950 border-b border-slate-800 flex items-center justify-between gap-2 text-white">
+        <div class="flex items-center gap-2 min-w-0">
+          <i id="viewer-icon" class="fa-solid fa-image text-moe-gold"></i>
+          <h3 id="viewer-title" class="text-xs sm:text-sm font-bold truncate">معاينة الشاهد</h3>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a id="viewer-download-btn" href="#" download class="px-3 py-1.5 rounded-xl bg-moe-primary hover:bg-moe-light text-white text-xs font-bold transition flex items-center gap-1.5">
+            <i class="fa-solid fa-download"></i> <span>تنزيل</span>
+          </a>
+          <button type="button" onclick="closeAllModals()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-rose-600 flex items-center justify-center transition cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      </div>
+      <div id="viewer-content" class="p-4 flex items-center justify-center bg-slate-900 min-h-[300px]">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- 6. CUSTOM CONFIRMATION MODAL (REPLACES window.confirm) -->
+    <div id="confirm-modal" class="hidden bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-card p-6 text-center space-y-4">
+      <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mx-auto">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+      </div>
+      <h3 id="confirm-title" class="text-base font-extrabold text-slate-900">تأكيد الإجراء</h3>
+      <p id="confirm-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed">هل أنت متأكد من تنفيذ هذا الإجراء؟</p>
+      <div class="flex items-center justify-center gap-3 pt-2">
+        <button type="button" onclick="closeAllModals()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer">إلغاء</button>
+        <button type="button" id="confirm-yes-btn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-soft transition cursor-pointer">نعم، متابعة</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Toast Notifications Container -->
+  <div id="toast-container" class="fixed bottom-16 md:bottom-6 left-4 right-4 sm:right-auto sm:w-96 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Dedicated Hidden Print Container -->
+  <div id="print-area"></div>
+
+  <script>
+    /*************************************************************************
+     * 1. NON-BLOCKING HYBRID STORAGE ENGINE (IndexedDB -> localStorage -> RAM)
+     *************************************************************************/
+    const HybridStorage = {
+      dbName: 'MOE_Admin_Portfolio_DB_v5',
+      storeName: 'portfolio_store',
+      db: null,
+      memoryFallback: {},
+      mode: 'memory',
+
+      async initWithTimeout(ms = 700) {
+        return new Promise((resolve) => {
+          let settled = false;
+          const finish = (mode) => {
+            if (!settled) {
+              settled = true;
+              this.mode = mode;
+              resolve(mode);
+            }
+          };
+
+          const timer = setTimeout(() => {
+            try {
+              const testKey = '__moe_test__';
+              localStorage.setItem(testKey, '1');
+              localStorage.removeItem(testKey);
+              finish('localStorage');
+            } catch (e) {
+              finish('memory');
+            }
+          }, ms);
+
+          try {
+            if (!window.indexedDB) {
+              clearTimeout(timer);
+              finish('localStorage');
+              return;
+            }
+            const req = indexedDB.open(this.dbName, 1);
+            req.onupgradeneeded = (e) => {
+              const db = e.target.result;
+              if (!db.objectStoreNames.contains(this.storeName)) {
+                db.createObjectStore(this.storeName);
+              }
+            };
+            req.onsuccess = (e) => {
+              clearTimeout(timer);
+              this.db = e.target.result;
+              finish('indexedDB');
+            };
+            req.onerror = () => {
+              clearTimeout(timer);
+              try {
+                localStorage.setItem('__moe_test__', '1');
+                localStorage.removeItem('__moe_test__');
+                finish('localStorage');
+              } catch (err) {
+                finish('memory');
+              }
+            };
+            req.onblocked = () => {
+              clearTimeout(timer);
+              finish('localStorage');
+            };
+          } catch (e) {
+            clearTimeout(timer);
+            finish('memory');
+          }
+        });
+      },
+
+      async get(key) {
+        if (this.mode === 'indexedDB' && this.db) {
+          try {
+            return await new Promise((resolve) => {
+              const tx = this.db.transaction(this.storeName, 'readonly');
+              const req = tx.objectStore(this.storeName).get(key);
+              req.onsuccess = () => resolve(req.result !== undefined ? req.result : null);
+              req.onerror = () => resolve(null);
+            });
+          } catch (e) {}
+        }
+        if (this.mode === 'localStorage' || this.mode === 'indexedDB') {
+          try {
+            const raw = localStorage.getItem('MOE_PORTFOLIO_' + key);
+            return raw ? JSON.parse(raw) : null;
+          } catch (e) {}
+        }
+        return this.memoryFallback[key] !== undefined ? this.memoryFallback[key] : null;
+      },
+
+      async set(key, value) {
+        this.memoryFallback[key] = value;
+        let localSaved = false;
+        try {
+          localStorage.setItem('MOE_PORTFOLIO_' + key, JSON.stringify(value));
+          localSaved = true;
+        } catch (e) {
+          console.warn('localStorage quota warning for key:', key);
+        }
+
+        if (this.mode === 'indexedDB' && this.db) {
+          try {
+            await new Promise((resolve) => {
+              const tx = this.db.transaction(this.storeName, 'readwrite');
+              const req = tx.objectStore(this.storeName).put(value, key);
+              req.onsuccess = () => resolve(true);
+              req.onerror = () => resolve(false);
+            });
+          } catch (e) {}
+        }
+        return localSaved;
+      },
+
+      syncAllToLocalStorageNow() {
+        try {
+          localStorage.setItem('MOE_PORTFOLIO_profile', JSON.stringify(appState.profile));
+          localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
+          localStorage.setItem('MOE_PORTFOLIO_achievements', JSON.stringify(appState.achievements));
+        } catch (e) {}
+      }
+    };
+
+    /*************************************************************************
+     * 2. APPLICATION STATE & RICH PNG EVIDENCE GENERATOR
+     *************************************************************************/
+    const CATEGORY_COLORS = {
+      emerald: { label: 'أخضر زمردي', bg: '#EBF5F2', text: '#0B4F3E', border: '#A7F3D0', dot: '#0B4F3E' },
+      gold:    { label: 'ذهبي رسمي',  bg: '#F8F1DC', text: '#967214', border: '#FDE68A', dot: '#C59B27' },
+      sky:     { label: 'أزرق سماوي', bg: '#E0F2FE', text: '#0369A1', border: '#BAE6FD', dot: '#0284C7' },
+      purple:  { label: 'بنفسجي',     bg: '#F3E8FF', text: '#6D28D9', border: '#DDD6FE', dot: '#7C3AED' },
+      rose:    { label: 'وردي قرمزي', bg: '#FFE4E6', text: '#BE123C', border: '#FECDD3', dot: '#E11D48' },
+      amber:   { label: 'كهرماني',    bg: '#FEF3C7', text: '#B45309', border: '#FDE68A', dot: '#D97706' }
+    };
+
+    const CATEGORY_ICONS = [
+      'fa-folder-tree', 'fa-users-gear', 'fa-shield-halved', 'fa-graduation-cap',
+      'fa-lightbulb', 'fa-laptop-file', 'fa-bullhorn', 'fa-clipboard-check',
+      'fa-chart-line', 'fa-handshake', 'fa-building-shield', 'fa-award'
+    ];
+
+    function getDefaultCategories() {
+      return [
+        { id: 'cat_1', name: 'التنظيم الإداري والأرشفة', icon: 'fa-folder-tree', color: 'emerald' },
+        { id: 'cat_2', name: 'شؤون الموظفين والحضور والانصراف', icon: 'fa-users-gear', color: 'sky' },
+        { id: 'cat_3', name: 'الأمن والسلامة المدرسية', icon: 'fa-shield-halved', color: 'rose' },
+        { id: 'cat_4', name: 'شؤون الطلاب ومنصة مدرستي', icon: 'fa-graduation-cap', color: 'purple' },
+        { id: 'cat_5', name: 'المبادرات والتطوير المهني', icon: 'fa-lightbulb', color: 'gold' },
+        { id: 'cat_6', name: 'التقنية والتحول الرقمي', icon: 'fa-laptop-file', color: 'amber' }
+      ];
+    }
+
+    function generateSvgEvidence(title, subtitle, accentColor = '#0B4F3E') {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 800;
+        canvas.height = 450;
+        const ctx = canvas.getContext('2d');
+
+        // White background
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 800, 450);
+
+        // Soft tinted card background
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(18, 18, 764, 414);
+
+        // Outer border
+        ctx.strokeStyle = accentColor;
+        ctx.lineWidth = 4;
+        ctx.strokeRect(18, 18, 764, 414);
+
+        // Top official banner
+        ctx.fillStyle = accentColor;
+        ctx.fillRect(18, 18, 764, 68);
+
+        // Gold accent stripe under banner
+        ctx.fillStyle = '#C59B27';
+        ctx.fillRect(18, 86, 764, 7);
+
+        // Banner text
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 22px Tajawal, Cairo, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.direction = 'rtl';
+        ctx.fillText('شاهد توثيقي رسمي — بوابة الإنجاز الإداري (وزارة التعليم)', 400, 60);
+
+        // Category badge pill
+        ctx.fillStyle = '#F8F1DC';
+        ctx.fillRect(180, 118, 440, 44);
+        ctx.strokeStyle = '#C59B27';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(180, 118, 440, 44);
+
+        ctx.fillStyle = '#967214';
+        ctx.font = 'bold 19px Tajawal, Cairo, sans-serif';
+        ctx.fillText(subtitle || 'توثيق إنجاز إداري', 400, 147);
+
+        // Main title wrapped cleanly
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 26px Tajawal, Cairo, sans-serif';
+        const words = (title || 'نموذج توثيق إنجاز').split(' ');
+        const lines = [];
+        let line = '';
+        for (const w of words) {
+          const test = line ? line + ' ' + w : w;
+          if (ctx.measureText(test).width > 670 && line) {
+            lines.push(line);
+            line = w;
+          } else {
+            line = test;
+          }
+        }
+        if (line) lines.push(line);
+
+        let startY = lines.length > 1 ? 215 : 235;
+        lines.slice(0, 3).forEach((l, i) => {
+          ctx.fillText(l, 400, startY + i * 38);
+        });
+
+        // Visual verification check badge & bar
+        ctx.fillStyle = '#EBF5F2';
+        ctx.fillRect(110, 330, 580, 66);
+        ctx.strokeStyle = '#0B4F3E';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(110, 330, 580, 66);
+
+        ctx.fillStyle = '#0B4F3E';
+        ctx.font = 'bold 18px Tajawal, Cairo, sans-serif';
+        ctx.fillText('تم التوثيق والاعتماد في السجل الإلكتروني — مجمع المغيرة بن شعبة بنجران', 400, 370);
+
+        return canvas.toDataURL('image/png');
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function getDefaultDemoAchievements() {
+      return [
+        {
+          id: 'ach_demo_1',
+          title: 'أتمتة سجلات الصادر والوارد والأرشفة الإلكترونية الموحدة',
+          category: 'التنظيم الإداري والأرشفة',
+          date: '2026-10-12',
+          target: 'إدارة المجمع والهيئة الإدارية والتعليمية',
+          hours: 12,
+          isInitiative: true,
+          isThanks: true,
+          description: 'تنظيم وفهرسة جميع المعاملات والتعاميم الصادرة والواردة إلكترونياً حسب الموضوع والتاريخ، مما رفع سرعة استرجاع البيانات بنسبة 95% وحقق صفر معاملات متأخرة.',
+          evidence: [
+            { id: 'ev_1a', name: 'نموذج سجل الصادر والوارد الرقمي.png', type: 'image', dataUrl: generateSvgEvidence('نموذج سجل الصادر والوارد الإلكتروني الموحد', 'التنظيم الإداري والأرشفة', '#0B4F3E') },
+            { id: 'ev_1b', name: 'إحصائية إنجاز المعاملات الإدارية.png', type: 'image', dataUrl: generateSvgEvidence('تقرير مؤشرات سرعة إنجاز المعاملات الإدارية', 'نسبة الإنجاز 100%', '#136F58') }
+          ]
+        },
+        {
+          id: 'ach_demo_2',
+          title: 'متابعة الانضباط الوظيفي وتحديث بيانات المنسوبين في نظام فارس وحضوري',
+          category: 'شؤون الموظفين والحضور والانصراف',
+          date: '2026-10-25',
+          target: 'منسوبو مجمع المغيرة بن شعبة (65 موظفاً)',
+          hours: 8,
+          isInitiative: false,
+          isThanks: false,
+          description: 'إعداد تقارير الحضور والانصراف اليومية والشهرية بدقة عالية، ومتابعة الإجازات والانتدابات وتحديث بيانات شاغلي الوظائف الإدارية والتعليمية في نظام فارس ومنصة حضوري.',
+          evidence: [
+            { id: 'ev_2a', name: 'تقرير الانضباط الشهري ومنصة حضوري.png', type: 'image', dataUrl: generateSvgEvidence('تقرير متابعة الانضباط الوظيفي ومنصة حضوري', 'شؤون الموظفين والحضور', '#0369A1') }
+          ]
+        },
+        {
+          id: 'ach_demo_3',
+          title: 'تنفيذ خطة الإخلاء الفرضي وتحديث سجل الأمن والسلامة المدرسية',
+          category: 'الأمن والسلامة المدرسية',
+          date: '2026-11-05',
+          target: 'جميع منسوبي المجمع والطلاب',
+          hours: 6,
+          isInitiative: false,
+          isThanks: true,
+          description: 'فحص وسائل السلامة وطفايات الحريق ومخارج الطوارئ، وتوثيق تنفيذ خطة الإخلاء الفرضي بزمن قياسي قدره 55 ثانية مع رفع التقرير المعتمد لإدارة الأمن والسلامة.',
+          evidence: [
+            { id: 'ev_3a', name: 'توثيق خطة الإخلاء الفرضي.png', type: 'image', dataUrl: generateSvgEvidence('تقرير تنفيذ خطة الإخلاء الفرضي وتفقد وسائل السلامة', 'الأمن والسلامة المدرسية', '#BE123C') }
+          ]
+        },
+        {
+          id: 'ach_demo_4',
+          title: 'تحديث سجلات الطلاب والمواظبة وإصدار المشاهد عبر نظام نور ومنصة مدرستي',
+          category: 'شؤون الطلاب ومنصة مدرستي',
+          date: '2026-11-16',
+          target: 'الطلاب وأولياء الأمور (580 طالباً)',
+          hours: 10,
+          isInitiative: false,
+          isThanks: false,
+          description: 'متابعة رصد الغياب والتأخر الصباحي يومياً وإشعار أولياء الأمور آلياً، وإصدار مشاهد الانتظام والتعريف للطلاب وتدقيق ملفات القبول والتسجيل في نظام نور.',
+          evidence: [
+            { id: 'ev_4a', name: 'تقرير المواظبة ونظام نور.png', type: 'image', dataUrl: generateSvgEvidence('تقرير تدقيق سجلات الطلاب والمواظبة في نظام نور', 'شؤون الطلاب ومنصة مدرستي', '#6D28D9') }
+          ]
+        },
+        {
+          id: 'ach_demo_5',
+          title: 'مبادرة (خدمتك في دقيقة) الرقمية لإصدار التعريفات والمشاهد عبر رمز QR',
+          category: 'المبادرات والتطوير المهني',
+          date: '2026-11-28',
+          target: 'أولياء الأمور والطلاب والمراجعون',
+          hours: 15,
+          isInitiative: true,
+          isThanks: true,
+          description: 'تصميم وتفعيل بوابة طلبات إلكترونية سريعة عبر رمز الاستجابة السريعة QR تتيح للمراجعين وأولياء الأمور طلب المشاهد والتعريفات واستلامها دون انتظار.',
+          evidence: [
+            { id: 'ev_5a', name: 'بطاقة مبادرة خدمتك في دقيقة QR.png', type: 'image', dataUrl: generateSvgEvidence('مبادرة خدمتك في دقيقة الرقمية لخدمة المستفيدين', 'المبادرات والتطوير المهني', '#967214') }
+          ]
+        }
+      ];
+    }
+
+    const appState = {
+      profile: {
+        hdrLine1: 'المملكة العربية السعودية',
+        hdrLine2: 'وزارة التعليم',
+        hdrLine3: 'الإدارة العامة للتعليم بمنطقة نجران',
+        hdrLine4: 'مجمع المغيرة بن شعبة',
+        name: 'أ. تركي محمد بالحارث',
+        role: 'مساعد إداري',
+        workplace: 'مجمع المغيرة بن شعبة (المتوسطة والثانوية)',
+        eduDept: 'الإدارة العامة للتعليم بمنطقة نجران',
+        empId: '1084529104',
+        academicYear: '1447 - 1448 هـ',
+        managerName: 'أ. جمال عبدالله عسيري',
+        customLogo: ''
+      },
+      categories: getDefaultCategories(),
+      achievements: getDefaultDemoAchievements(),
+      selectedCategory: 'ALL',
+      tempEvidenceList: [],
+      selectedCatIcon: 'fa-folder-tree',
+      selectedCatColor: 'emerald',
+      returnToAchievementModal: false,
+      currentPrintMode: 'combined'
+    };
+
+    /*************************************************************************
+     * 3. HIJRI DATE FORMATTER & SAVE STATUS HELPER
+     *************************************************************************/
+    function formatHijriDate(isoDateStr) {
+      if (!isoDateStr) return '';
+      try {
+        const d = new Date(isoDateStr + 'T12:00:00');
+        if (isNaN(d.getTime())) return isoDateStr;
+        return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }).format(d);
+      } catch (e) {
+        return isoDateStr;
+      }
+    }
+
+    function updateHijriPreview() {
+      const val = document.getElementById('ach-date')?.value;
+      const el = document.getElementById('ach-hijri-preview');
+      if (el) {
+        el.textContent = val ? `الموافق هجرياً: ${formatHijriDate(val)}` : '';
+      }
+    }
+
+    function updateSaveIndicator(status) {
+      const box = document.getElementById('save-status');
+      const txt = document.getElementById('save-status-text');
+      if (!box || !txt) return;
+      if (status === 'saving') {
+        txt.textContent = 'جاري الحفظ...';
+      } else {
+        txt.textContent = 'محفوظ محلياً';
+      }
+    }
+
+    /*************************************************************************
+     * 4. CORE RENDERING ENGINE (HEADER, STATS, FILTERS, CARDS)
+     *************************************************************************/
+    function renderAll() {
+      renderHeaderAndProfile();
+      renderStats();
+      renderCategoryFilters();
+      renderAchievements();
+    }
+
+    function renderHeaderAndProfile() {
+      const p = appState.profile;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ''; };
+
+      setTxt('hdr-line-1', p.hdrLine1);
+      setTxt('hdr-line-2', p.hdrLine2);
+      setTxt('hdr-line-3', p.hdrLine3);
+      setTxt('hdr-line-4', p.hdrLine4);
+      setTxt('hdr-academic-year', p.academicYear);
+      setTxt('emp-display-name', p.name);
+      setTxt('emp-display-role', p.role);
+      setTxt('emp-display-workplace', p.workplace);
+      setTxt('emp-display-dept', p.eduDept);
+      setTxt('emp-display-manager', p.managerName);
+
+      const todayEl = document.getElementById('hdr-today-date');
+      if (todayEl) {
+        todayEl.textContent = formatHijriDate(new Date().toISOString().slice(0, 10));
+      }
+
+      const defaultSvg = document.getElementById('default-moe-svg');
+      const customImg = document.getElementById('hdr-custom-logo');
+      if (p.customLogo) {
+        if (defaultSvg) defaultSvg.classList.add('hidden');
+        if (customImg) {
+          customImg.src = p.customLogo;
+          customImg.classList.remove('hidden');
+        }
+      } else {
+        if (defaultSvg) defaultSvg.classList.remove('hidden');
+        if (customImg) customImg.classList.add('hidden');
+      }
+    }
+
+    function renderStats() {
+      const list = appState.achievements;
+      const totalAch = list.length;
+      const totalEv = list.reduce((sum, a) => sum + (a.evidence?.length || 0), 0);
+      const totalHrs = list.reduce((sum, a) => sum + (Number(a.hours) || 0), 0);
+      const totalInit = list.filter(a => a.isInitiative).length;
+      const totalThanks = list.filter(a => a.isThanks).length;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('stat-total-achievements', totalAch);
+      setTxt('stat-total-evidence', totalEv);
+      setTxt('stat-total-hours', totalHrs);
+      setTxt('stat-total-initiatives', totalInit);
+      setTxt('stat-total-thanks', totalThanks);
+    }
+
+    function getCategoryMeta(catName) {
+      const found = appState.categories.find(c => c.name === catName);
+      if (found) {
+        return {
+          icon: found.icon || 'fa-folder',
+          style: CATEGORY_COLORS[found.color] || CATEGORY_COLORS.emerald
+        };
+      }
+      return { icon: 'fa-folder', style: CATEGORY_COLORS.emerald };
+    }
+
+    function renderCategoryFilters() {
+      const container = document.getElementById('category-filters');
+      if (!container) return;
+
+      const allCount = appState.achievements.length;
+      const isAll = appState.selectedCategory === 'ALL';
+
+      let html = `
+        <button type="button" onclick="selectCategoryFilter('ALL')"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer ${
+            isAll
+              ? 'emerald-gradient text-white shadow-2xs'
+              : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+          }">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>الكل</span>
+          <span class="px-1.5 py-0.5 rounded-full text-[10px] ${isAll ? 'bg-white/20 text-white' : 'bg-white text-slate-700'}">${allCount}</span>
+        </button>
+      `;
+
+      appState.categories.forEach(cat => {
+        const count = appState.achievements.filter(a => a.category === cat.name).length;
+        const active = appState.selectedCategory === cat.name;
+        html += `
+          <button type="button" onclick="selectCategoryFilter('${cat.name.replace(/'/g, "\\'")}')"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold whitespace-nowrap transition cursor-pointer ${
+              active
+                ? 'emerald-gradient text-white shadow-2xs'
+                : 'bg-slate-100 hover:bg-slate-200 text-slate-700'
+            }">
+            <i class="fa-solid ${cat.icon || 'fa-folder'}"></i>
+            <span>${cat.name}</span>
+            <span class="px-1.5 py-0.5 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-white text-slate-700'}">${count}</span>
+          </button>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function selectCategoryFilter(catName) {
+      appState.selectedCategory = catName;
+      renderCategoryFilters();
+      renderAchievements();
+    }
+
+    function renderAchievements() {
+      const grid = document.getElementById('achievements-grid');
+      const emptyState = document.getElementById('empty-state');
+      if (!grid || !emptyState) return;
+
+      const query = (document.getElementById('search-input')?.value || '').trim().toLowerCase();
+      const sortBy = document.getElementById('sort-select')?.value || 'newest';
+
+      let filtered = appState.achievements.filter(ach => {
+        const matchCat = appState.selectedCategory === 'ALL' || ach.category === appState.selectedCategory;
+        const matchQuery = !query ||
+          (ach.title || '').toLowerCase().includes(query) ||
+          (ach.description || '').toLowerCase().includes(query) ||
+          (ach.target || '').toLowerCase().includes(query) ||
+          (ach.category || '').toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === 'oldest') return (a.date || '').localeCompare(b.date || '');
+        if (sortBy === 'most_evidence') return (b.evidence?.length || 0) - (a.evidence?.length || 0);
+        if (sortBy === 'most_hours') return (Number(b.hours) || 0) - (Number(a.hours) || 0);
+        return (b.date || '').localeCompare(a.date || '');
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+
+      grid.innerHTML = filtered.map((ach, idx) => {
+        const meta = getCategoryMeta(ach.category);
+        const evList = ach.evidence || [];
+        const images = evList.filter(e => e.type === 'image');
+        const pdfs = evList.filter(e => e.type === 'pdf');
+
+        let evidenceGalleryHtml = '';
+        if (evList.length > 0) {
+          const imgCols = images.length === 1 ? 'grid-cols-1' : 'grid-cols-2';
+          const imgCards = images.map(img => `
+            <div onclick="openEvidenceViewer('${ach.id}', '${img.id}')"
+              class="group relative rounded-2xl overflow-hidden border border-slate-200 bg-slate-50 cursor-pointer shadow-2xs hover:border-moe-primary transition">
+              <img src="${img.dataUrl}" alt="${img.name}" class="w-full h-44 sm:h-48 object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+              <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/80 via-slate-900/40 to-transparent p-2.5 flex items-center justify-between text-white">
+                <span class="text-[11px] font-bold truncate">${img.name}</span>
+                <span class="w-6 h-6 rounded-full bg-white/20 flex items-center justify-center text-[10px] shrink-0">
+                  <i class="fa-solid fa-expand"></i>
+                </span>
+              </div>
+            </div>
+          `).join('');
+
+          const pdfChips = pdfs.map(pdf => `
+            <button type="button" onclick="openEvidenceViewer('${ach.id}', '${pdf.id}')"
+              class="w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-900 text-xs font-extrabold transition cursor-pointer">
+              <span class="flex items-center gap-2 truncate">
+                <i class="fa-solid fa-file-pdf text-rose-600 text-base"></i>
+                <span class="truncate">${pdf.name}</span>
+              </span>
+              <span class="text-[11px] bg-white px-2 py-0.5 rounded-lg border border-rose-200 shrink-0">معاينة PDF</span>
+            </button>
+          `).join('');
+
+          evidenceGalleryHtml = `
+            <div class="pt-3 border-t border-slate-100 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-extrabold text-moe-dark flex items-center gap-1.5">
+                  <i class="fa-solid fa-images text-moe-gold"></i> الشواهد المرفقة (${evList.length})
+                </span>
+                <span class="text-[11px] text-slate-400">انقر للتكبير</span>
+              </div>
+              ${images.length > 0 ? `<div class="grid ${imgCols} gap-2.5">${imgCards}</div>` : ''}
+              ${pdfs.length > 0 ? `<div class="space-y-1.5">${pdfChips}</div>` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <article class="bg-white rounded-3xl p-5 border border-slate-200/90 shadow-card hover:border-moe-primary/40 transition flex flex-col justify-between space-y-4 animate-card">
+            <div class="space-y-3.5">
+              <!-- Top Badges & Actions -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold border"
+                    style="background:${meta.style.bg}; color:${meta.style.text}; border-color:${meta.style.border};">
+                    <i class="fa-solid ${meta.icon}"></i>
+                    <span>${ach.category}</span>
+                  </span>
+                  ${ach.isInitiative ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-moe-goldLight text-moe-goldDark border border-moe-gold/40"><i class="fa-solid fa-lightbulb ml-1"></i>مبادرة</span>` : ''}
+                  ${ach.isThanks ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-purple-50 text-purple-700 border border-purple-200"><i class="fa-solid fa-award ml-1"></i>خطاب شكر</span>` : ''}
+                </div>
+
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" onclick="openAchievementModal('${ach.id}')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-moe-soft text-slate-600 hover:text-moe-primary flex items-center justify-center transition cursor-pointer" title="تعديل الإنجاز">
+                    <i class="fa-solid fa-pen-to-square text-xs"></i>
+                  </button>
+                  <button type="button" onclick="confirmDeleteAchievement('${ach.id}')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 flex items-center justify-center transition cursor-pointer" title="حذف الإنجاز">
+                    <i class="fa-solid fa-trash-can text-xs"></i>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Title & Description -->
+              <div>
+                <h3 class="text-base sm:text-lg font-black text-slate-900 leading-snug mb-1.5">${ach.title}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${ach.description}</p>
+              </div>
+
+              <!-- Meta Info Pills -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-[11px] bg-slate-50 p-2.5 rounded-2xl border border-slate-200/70">
+                <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                  <i class="fa-regular fa-calendar text-moe-primary"></i>
+                  <span class="truncate">${formatHijriDate(ach.date)}</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-slate-700 font-bold">
+                  <i class="fa-solid fa-users text-moe-goldDark"></i>
+                  <span class="truncate">${ach.target}</span>
+                </div>
+                <div class="col-span-2 sm:col-span-1 flex items-center gap-1.5 text-slate-700 font-bold">
+                  <i class="fa-regular fa-clock text-sky-600"></i>
+                  <span>${ach.hours || 0} ساعات عمل</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prominent Evidence Area -->
+            ${evidenceGalleryHtml}
+          </article>
+        `;
+      }).join('');
+    }
+
+    /*************************************************************************
+     * 5. PROFILE & 4-LINE HEADER MODAL HANDLERS
+     *************************************************************************/
+    function openProfileModal() {
+      const p = appState.profile;
+      document.getElementById('inp-hdr-1').value = p.hdrLine1 || '';
+      document.getElementById('inp-hdr-2').value = p.hdrLine2 || '';
+      document.getElementById('inp-hdr-3').value = p.hdrLine3 || '';
+      document.getElementById('inp-hdr-4').value = p.hdrLine4 || '';
+      document.getElementById('inp-emp-name').value = p.name || '';
+      document.getElementById('inp-emp-role').value = p.role || '';
+      document.getElementById('inp-emp-workplace').value = p.workplace || '';
+      document.getElementById('inp-emp-id').value = p.empId || '';
+      document.getElementById('inp-academic-year').value = p.academicYear || '';
+      document.getElementById('inp-manager-name').value = p.managerName || '';
+
+      const preview = document.getElementById('modal-logo-preview');
+      const placeholder = document.getElementById('modal-logo-placeholder');
+      if (p.customLogo) {
+        preview.src = p.customLogo;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+      } else {
+        preview.classList.add('hidden');
+        placeholder.classList.remove('hidden');
+      }
+      showModal('profile-modal');
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          const maxDim = 260;
+          let w = img.width, h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) { h = Math.round(h * maxDim / w); w = maxDim; }
+            else { w = Math.round(w * maxDim / h); h = maxDim; }
+          }
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          const pngData = canvas.toDataURL('image/png');
+          appState.profile.customLogo = pngData;
+          const preview = document.getElementById('modal-logo-preview');
+          const placeholder = document.getElementById('modal-logo-placeholder');
+          preview.src = pngData;
+          preview.classList.remove('hidden');
+          placeholder.classList.add('hidden');
+          showToast('تم تحميل الشعار بنجاح', 'success');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function resetLogoToDefault() {
+      appState.profile.customLogo = '';
+      document.getElementById('modal-logo-preview').classList.add('hidden');
+      document.getElementById('modal-logo-placeholder').classList.remove('hidden');
+      showToast('تمت استعادة الشعار الافتراضي', 'info');
+    }
+
+    async function saveProfileForm(event) {
+      event.preventDefault();
+      updateSaveIndicator('saving');
+      appState.profile.hdrLine1 = document.getElementById('inp-hdr-1').value.trim();
+      appState.profile.hdrLine2 = document.getElementById('inp-hdr-2').value.trim();
+      appState.profile.hdrLine3 = document.getElementById('inp-hdr-3').value.trim();
+      appState.profile.hdrLine4 = document.getElementById('inp-hdr-4').value.trim();
+      appState.profile.name = document.getElementById('inp-emp-name').value.trim();
+      appState.profile.role = document.getElementById('inp-emp-role').value.trim();
+      appState.profile.workplace = document.getElementById('inp-emp-workplace').value.trim();
+      appState.profile.eduDept = appState.profile.hdrLine3;
+      appState.profile.empId = document.getElementById('inp-emp-id').value.trim();
+      appState.profile.academicYear = document.getElementById('inp-academic-year').value.trim();
+      appState.profile.managerName = document.getElementById('inp-manager-name').value.trim();
+
+      await HybridStorage.set('profile', appState.profile);
+      updateSaveIndicator('saved');
+      renderAll();
+      closeAllModals();
+      showToast('تم حفظ الترويسة وبيانات الموظف بنجاح', 'success');
+    }
+
+    /*************************************************************************
+     * 6. UNLIMITED CATEGORIES MANAGEMENT
+     *************************************************************************/
+    function openCategoriesModal(fromAchModal = false) {
+      appState.returnToAchievementModal = fromAchModal;
+      resetCategoryForm();
+      renderCategoryIconAndColorPickers();
+      renderCategoriesManageList();
+      showModal('categories-modal');
+    }
+
+    function closeCategoriesModal() {
+      if (appState.returnToAchievementModal) {
+        appState.returnToAchievementModal = false;
+        populateAchievementCategoryDropdown();
+        showModal('achievement-modal');
+      } else {
+        closeAllModals();
+      }
+    }
+
+    function renderCategoryIconAndColorPickers() {
+      const iconBox = document.getElementById('cat-icon-picker');
+      const colorBox = document.getElementById('cat-color-picker');
+      if (iconBox) {
+        iconBox.innerHTML = CATEGORY_ICONS.map(ic => `
+          <button type="button" onclick="selectCatIcon('${ic}')"
+            class="w-8 h-8 rounded-lg border flex items-center justify-center text-xs transition cursor-pointer ${
+              appState.selectedCatIcon === ic
+                ? 'bg-moe-primary text-white border-moe-primary shadow-2xs'
+                : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-100'
+            }">
+            <i class="fa-solid ${ic}"></i>
+          </button>
+        `).join('');
+      }
+      if (colorBox) {
+        colorBox.innerHTML = Object.entries(CATEGORY_COLORS).map(([key, val]) => `
+          <button type="button" onclick="selectCatColor('${key}')" title="${val.label}"
+            class="w-7 h-7 rounded-full border-2 transition cursor-pointer ${
+              appState.selectedCatColor === key ? 'scale-110 ring-2 ring-offset-1 ring-slate-800 border-white' : 'border-white opacity-80 hover:opacity-100'
+            }"
+            style="background:${val.dot};">
+          </button>
+        `).join('');
+      }
+    }
+
+    function selectCatIcon(ic) {
+      appState.selectedCatIcon = ic;
+      renderCategoryIconAndColorPickers();
+    }
+
+    function selectCatColor(col) {
+      appState.selectedCatColor = col;
+      renderCategoryIconAndColorPickers();
+    }
+
+    function resetCategoryForm() {
+      document.getElementById('cat-edit-id').value = '';
+      document.getElementById('cat-name-input').value = '';
+      document.getElementById('cat-form-heading').innerHTML = '<i class="fa-solid fa-plus-circle text-moe-primary"></i> إضافة مجال جديد';
+      document.getElementById('cat-submit-btn').innerHTML = '<i class="fa-solid fa-check"></i> <span>إضافة المجال للقائمة</span>';
+      document.getElementById('cat-cancel-edit-btn').classList.add('hidden');
+      appState.selectedCatIcon = 'fa-folder-tree';
+      appState.selectedCatColor = 'emerald';
+      renderCategoryIconAndColorPickers();
+    }
+
+    function editCategoryItem(catId) {
+      const cat = appState.categories.find(c => c.id === catId);
+      if (!cat) return;
+      document.getElementById('cat-edit-id').value = cat.id;
+      document.getElementById('cat-name-input').value = cat.name;
+      document.getElementById('cat-form-heading').innerHTML = '<i class="fa-solid fa-pen text-moe-goldDark"></i> تعديل المجال';
+      document.getElementById('cat-submit-btn').innerHTML = '<i class="fa-solid fa-floppy-disk"></i> <span>حفظ التعديل</span>';
+      document.getElementById('cat-cancel-edit-btn').classList.remove('hidden');
+      appState.selectedCatIcon = cat.icon || 'fa-folder-tree';
+      appState.selectedCatColor = cat.color || 'emerald';
+      renderCategoryIconAndColorPickers();
+    }
+
+    async function saveCategoryForm(event) {
+      event.preventDefault();
+      const editId = document.getElementById('cat-edit-id').value;
+      const name = document.getElementById('cat-name-input').value.trim();
+      if (!name) return;
+
+      if (editId) {
+        const idx = appState.categories.findIndex(c => c.id === editId);
+        if (idx !== -1) {
+          const oldName = appState.categories[idx].name;
+          appState.categories[idx] = {
+            ...appState.categories[idx],
+            name,
+            icon: appState.selectedCatIcon,
+            color: appState.selectedCatColor
+          };
+          appState.achievements.forEach(a => {
+            if (a.category === oldName) a.category = name;
+          });
+          await HybridStorage.set('achievements', appState.achievements);
+          showToast('تم تعديل المجال وتحديث السجلات المرتبطة', 'success');
+        }
+      } else {
+        if (appState.categories.some(c => c.name === name)) {
+          showToast('هذا المجال موجود مسبقاً في القائمة', 'error');
+          return;
+        }
+        appState.categories.push({
+          id: 'cat_' + Date.now(),
+          name,
+          icon: appState.selectedCatIcon,
+          color: appState.selectedCatColor
+        });
+        showToast('تمت إضافة المجال الجديد بنجاح', 'success');
+      }
+
+      await HybridStorage.set('categories', appState.categories);
+      resetCategoryForm();
+      renderCategoriesManageList();
+      renderAll();
+    }
+
+    async function deleteCategoryItem(catId) {
+      if (appState.categories.length <= 1) {
+        showToast('يجب الإبقاء على مجال واحد على الأقل', 'error');
+        return;
+      }
+      const idx = appState.categories.findIndex(c => c.id === catId);
+      if (idx === -1) return;
+      const removed = appState.categories[idx];
+      appState.categories.splice(idx, 1);
+      const fallbackCat = appState.categories[0].name;
+      appState.achievements.forEach(a => {
+        if (a.category === removed.name) a.category = fallbackCat;
+      });
+      if (appState.selectedCategory === removed.name) {
+        appState.selectedCategory = 'ALL';
+      }
+      await HybridStorage.set('categories', appState.categories);
+      await HybridStorage.set('achievements', appState.achievements);
+      renderCategoriesManageList();
+      renderAll();
+      showToast('تم حذف المجال ونقل سجلاته بأمان', 'info');
+    }
+
+    function renderCategoriesManageList() {
+      const listEl = document.getElementById('categories-manage-list');
+      const badgeEl = document.getElementById('cat-total-badge');
+      if (badgeEl) badgeEl.textContent = appState.categories.length;
+      if (!listEl) return;
+
+      listEl.innerHTML = appState.categories.map(cat => {
+        const style = CATEGORY_COLORS[cat.color] || CATEGORY_COLORS.emerald;
+        const count = appState.achievements.filter(a => a.category === cat.name).length;
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 border"
+                style="background:${style.bg}; color:${style.text}; border-color:${style.border};">
+                <i class="fa-solid ${cat.icon || 'fa-folder'} text-xs"></i>
+              </span>
+              <div class="min-w-0">
+                <p class="text-xs font-extrabold text-slate-800 truncate">${cat.name}</p>
+                <p class="text-[10px] text-slate-500">${count} إنجازات مرتبطة</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" onclick="editCategoryItem('${cat.id}')" class="w-7 h-7 rounded-lg bg-white hover:bg-moe-soft text-slate-600 hover:text-moe-primary border border-slate-200 flex items-center justify-center transition cursor-pointer" title="تعديل">
+                <i class="fa-solid fa-pen text-[11px]"></i>
+              </button>
+              <button type="button" onclick="deleteCategoryItem('${cat.id}')" class="w-7 h-7 rounded-lg bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 flex items-center justify-center transition cursor-pointer" title="حذف">
+                <i class="fa-solid fa-trash-can text-[11px]"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    /*************************************************************************
+     * 7. ADD / EDIT / DELETE ACHIEVEMENTS & EVIDENCE UPLOAD
+     *************************************************************************/
+    function populateAchievementCategoryDropdown(selectedVal = '') {
+      const sel = document.getElementById('ach-category');
+      if (!sel) return;
+      sel.innerHTML = appState.categories.map(c =>
+        `<option value="${c.name}" ${c.name === selectedVal ? 'selected' : ''}>${c.name}</option>`
+      ).join('') + `<option value="__NEW_CAT__">+ إضافة مجال جديد...</option>`;
+    }
+
+    function handleAchCategorySelectChange(selectEl) {
+      if (selectEl.value === '__NEW_CAT__') {
+        selectEl.value = appState.categories[0]?.name || '';
+        openCategoriesModal(true);
+      }
+    }
+
+    function openAchievementModal(achId = null) {
+      const form = document.getElementById('achievement-form');
+      if (form) form.reset();
+
+      if (achId) {
+        const ach = appState.achievements.find(a => a.id === achId);
+        if (!ach) return;
+        document.getElementById('ach-modal-title').textContent = 'تعديل بيانات الإنجاز الإداري';
+        document.getElementById('ach-id').value = ach.id;
+        document.getElementById('ach-title').value = ach.title;
+        populateAchievementCategoryDropdown(ach.category);
+        document.getElementById('ach-date').value = ach.date;
+        document.getElementById('ach-target').value = ach.target;
+        document.getElementById('ach-hours').value = ach.hours || 0;
+        document.getElementById('ach-is-initiative').checked = !!ach.isInitiative;
+        document.getElementById('ach-is-thanks').checked = !!ach.isThanks;
+        document.getElementById('ach-desc').value = ach.description;
+        appState.tempEvidenceList = JSON.parse(JSON.stringify(ach.evidence || []));
+      } else {
+        document.getElementById('ach-modal-title').textContent = 'إضافة إنجاز إداري جديد';
+        document.getElementById('ach-id').value = '';
+        populateAchievementCategoryDropdown(appState.categories[0]?.name || '');
+        document.getElementById('ach-date').value = new Date().toISOString().slice(0, 10);
+        document.getElementById('ach-hours').value = 5;
+        appState.tempEvidenceList = [];
+      }
+
+      updateHijriPreview();
+      renderModalEvidenceList();
+      showModal('achievement-modal');
+    }
+
+    function renderModalEvidenceList() {
+      const box = document.getElementById('modal-evidence-list');
+      if (!box) return;
+      if (appState.tempEvidenceList.length === 0) {
+        box.innerHTML = `<div class="col-span-full text-center py-3 text-xs text-slate-400">لم يتم إرفاق شواهد بعد</div>`;
+        return;
+      }
+      box.innerHTML = appState.tempEvidenceList.map((ev, idx) => `
+        <div class="relative rounded-xl border border-slate-200 bg-white p-2 flex flex-col items-center gap-1.5 shadow-2xs">
+          ${ev.type === 'image'
+            ? `<img src="${ev.dataUrl}" class="w-full h-24 object-cover rounded-lg" />`
+            : `<div class="w-full h-24 rounded-lg bg-rose-50 text-rose-600 flex flex-col items-center justify-center"><i class="fa-solid fa-file-pdf text-2xl"></i><span class="text-[10px] font-bold mt-1">PDF</span></div>`
+          }
+          <span class="text-[10px] font-bold text-slate-700 truncate w-full text-center">${ev.name}</span>
+          <button type="button" onclick="removeTempEvidence(${idx})" class="absolute -top-2 -left-2 w-6 h-6 rounded-full bg-rose-600 text-white text-xs flex items-center justify-center shadow cursor-pointer" title="إزالة الشاهد">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function removeTempEvidence(index) {
+      appState.tempEvidenceList.splice(index, 1);
+      renderModalEvidenceList();
+    }
+
+    async function handleEvidenceFiles(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+
+      const indicator = document.getElementById('file-processing-indicator');
+      if (indicator) indicator.classList.remove('hidden');
+
+      for (const file of files) {
+        try {
+          if (file.type === 'application/pdf') {
+            const dataUrl = await new Promise((res, rej) => {
+              const r = new FileReader();
+              r.onload = () => res(r.result);
+              r.onerror = rej;
+              r.readAsDataURL(file);
+            });
+            appState.tempEvidenceList.push({
+              id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              name: file.name,
+              type: 'pdf',
+              dataUrl
+            });
+          } else if (file.type.startsWith('image/')) {
+            const compressedPng = await compressImageToPng(file, 1100, 0.88);
+            appState.tempEvidenceList.push({
+              id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              name: file.name,
+              type: 'image',
+              dataUrl: compressedPng
+            });
+          }
+        } catch (err) {
+          console.error('File processing error:', err);
+        }
+      }
+
+      if (indicator) indicator.classList.add('hidden');
+      event.target.value = '';
+      renderModalEvidenceList();
+      showToast('تم إرفاق الشواهد بنجاح', 'success');
+    }
+
+    function compressImageToPng(file, maxWidth = 1100, quality = 0.88) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            let w = img.width, h = img.height;
+            if (w > maxWidth) {
+              h = Math.round(h * maxWidth / w);
+              w = maxWidth;
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function saveAchievementForm(event) {
+      event.preventDefault();
+      updateSaveIndicator('saving');
+
+      const id = document.getElementById('ach-id').value;
+      const achObj = {
+        id: id || ('ach_' + Date.now()),
+        title: document.getElementById('ach-title').value.trim(),
+        category: document.getElementById('ach-category').value,
+        date: document.getElementById('ach-date').value,
+        target: document.getElementById('ach-target').value.trim(),
+        hours: Number(document.getElementById('ach-hours').value) || 0,
+        isInitiative: document.getElementById('ach-is-initiative').checked,
+        isThanks: document.getElementById('ach-is-thanks').checked,
+        description: document.getElementById('ach-desc').value.trim(),
+        evidence: appState.tempEvidenceList
+      };
+
+      if (id) {
+        const idx = appState.achievements.findIndex(a => a.id === id);
+        if (idx !== -1) appState.achievements[idx] = achObj;
+      } else {
+        appState.achievements.unshift(achObj);
+      }
+
+      await HybridStorage.set('user_explicitly_cleared', false);
+      await HybridStorage.set('achievements', appState.achievements);
+      updateSaveIndicator('saved');
+      renderAll();
+      closeAllModals();
+      showToast(id ? 'تم تحديث الإنجاز بنجاح' : 'تمت إضافة الإنجاز وحفظه محلياً', 'success');
+    }
+
+    function confirmDeleteAchievement(achId) {
+      openConfirmModal(
+        'حذف الإنجاز الإداري',
+        'هل أنت متأكد من حذف هذا الإنجاز وجميع الشواهد المرفقة به؟ لا يمكن التراجع عن هذا الإجراء.',
+        async () => {
+          appState.achievements = appState.achievements.filter(a => a.id !== achId);
+          await HybridStorage.set('achievements', appState.achievements);
+          renderAll();
+          closeAllModals();
+          showToast('تم حذف الإنجاز بنجاح', 'info');
+        }
+      );
+    }
+
+    /*************************************************************************
+     * 8. EVIDENCE LIGHTBOX VIEWER (IMAGE & PDF)
+     *************************************************************************/
+    function openEvidenceViewer(achId, evId) {
+      const ach = appState.achievements.find(a => a.id === achId);
+      const ev = ach?.evidence?.find(e => e.id === evId);
+      if (!ev) return;
+
+      document.getElementById('viewer-title').textContent = ev.name;
+      const dlBtn = document.getElementById('viewer-download-btn');
+      dlBtn.href = ev.dataUrl;
+      dlBtn.download = ev.name;
+
+      const icon = document.getElementById('viewer-icon');
+      const content = document.getElementById('viewer-content');
+      if (ev.type === 'pdf') {
+        icon.className = 'fa-solid fa-file-pdf text-rose-400';
+        content.innerHTML = `<iframe src="${ev.dataUrl}" class="w-full h-[72vh] rounded-xl bg-white border-0"></iframe>`;
+      } else {
+        icon.className = 'fa-solid fa-image text-moe-gold';
+        content.innerHTML = `<img src="${ev.dataUrl}" alt="${ev.name}" class="max-h-[75vh] max-w-full rounded-xl shadow-2xl object-contain" />`;
+      }
+
+      showModal('viewer-modal');
+    }
+
+    /*************************************************************************
+     * 9. BACKUP (JSON), RESTORE, DEMO DATA & WORD (.DOC) EXPORT
+     *************************************************************************/
+    function exportBackupJSON() {
+      const payload = {
+        version: '5.0',
+        exportedAt: new Date().toISOString(),
+        profile: appState.profile,
+        categories: appState.categories,
+        achievements: appState.achievements
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `نسخة_احتياطية_ملف_الإنجاز_${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف النسخة الاحتياطية (JSON) بنجاح', 'success');
+    }
+
+    function importBackupJSON(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.profile) appState.profile = { ...appState.profile, ...parsed.profile };
+          if (Array.isArray(parsed.categories) && parsed.categories.length > 0) appState.categories = parsed.categories;
+          if (Array.isArray(parsed.achievements)) appState.achievements = parsed.achievements;
+
+          await HybridStorage.set('profile', appState.profile);
+          await HybridStorage.set('categories', appState.categories);
+          await HybridStorage.set('achievements', appState.achievements);
+          await HybridStorage.set('user_explicitly_cleared', false);
+
+          renderAll();
+          showToast('تمت استعادة النسخة الاحتياطية بنجاح', 'success');
+        } catch (err) {
+          showToast('ملف النسخة الاحتياطية غير صالح', 'error');
+        }
+      };
+      reader.readAsText(file);
+      event.target.value = '';
+    }
+
+    async function loadDemoData() {
+      appState.categories = getDefaultCategories();
+      appState.achievements = getDefaultDemoAchievements();
+      await HybridStorage.set('categories', appState.categories);
+      await HybridStorage.set('achievements', appState.achievements);
+      await HybridStorage.set('user_explicitly_cleared', false);
+      renderAll();
+      showToast('تمت استعادة البيانات النموذجية والشواهد بنجاح', 'success');
+    }
+
+    function confirmClearDemoData() {
+      openConfirmModal(
+        'مسح جميع الإنجازات للبدء من جديد',
+        'سيتم حذف جميع الإنجازات الحالية لتبدأ بإدخال إنجازاتك الخاصة. يُنصح بأخذ نسخة احتياطية JSON أولاً.',
+        async () => {
+          appState.achievements = [];
+          await HybridStorage.set('achievements', []);
+          await HybridStorage.set('user_explicitly_cleared', true);
+          renderAll();
+          closeAllModals();
+          showToast('تم مسح السجلات، يمكنك الآن إضافة إنجازاتك', 'info');
+        }
+      );
+    }
+
+    function exportToWordDoc() {
+      const innerHtml = buildOfficialPrintDocumentHTML(appState.currentPrintMode || 'combined');
+      const p = appState.profile;
+      const wordDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office'
+              xmlns:w='urn:schemas-microsoft-com:office:word'
+              xmlns='http://www.w3.org/TR/REC-html40'
+              lang="ar" dir="rtl">
+        <head>
+          <meta charset="utf-8">
+          <title>ملف الإنجاز الوظيفي - ${p.name}</title>
+          <!--[if gte mso 9]>
+          <xml>
+            <w:WordDocument>
+              <w:View>Print</w:View>
+              <w:Zoom>100</w:Zoom>
+              <w:DoNotOptimizeForBrowser/>
+            </w:WordDocument>
+          </xml>
+          <![endif]-->
+          <style>
+            @page WordSection1 {
+              size: 21.0cm 29.7cm;
+              margin: 1.2cm 1.2cm 1.2cm 1.2cm;
+              mso-header-margin: 0.5cm;
+              mso-footer-margin: 0.5cm;
+            }
+            div.WordSection1 {
+              page: WordSection1;
+              direction: rtl;
+              unicode-bidi: embed;
+            }
+            body {
+              font-family: 'Tajawal', 'Cairo', 'Traditional Arabic', sans-serif;
+              direction: rtl;
+              text-align: right;
+              color: #0F172A;
+            }
+            table {
+              direction: rtl;
+              border-collapse: collapse;
+              width: 100%;
+            }
+            td, th {
+              font-family: 'Tajawal', 'Cairo', 'Traditional Arabic', sans-serif;
+            }
+            .print-page-break {
+              page-break-before: always;
+              mso-break-type: section-break;
+            }
+          </style>
+        </head>
+        <body dir="rtl">
+          <div class="WordSection1" dir="rtl">
+            ${innerHtml}
+          </div>
+        </body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `ملف_الإنجاز_الوظيفي_${(p.name || 'الموظف').replace(/\s+/g, '_')}.doc`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('تم تصدير ملف Word (.doc) المنسق بكافة البيانات والشواهد بنجاح', 'success');
+    }
+
+    /*************************************************************************
+     * 10. OFFICIAL A4 PRINT PREVIEW & DIRECT REAL PDF GENERATION (NO BLANK PAGES)
+     *************************************************************************/
+    function buildCompactPageHeaderHTML(pageSubtitle = '') {
+      const p = appState.profile;
+      const logoMarkup = p.customLogo
+        ? `<img src="${p.customLogo}" style="width:52px; height:52px; object-fit:contain; display:block;" />`
+        : `<img src="${getDefaultLogoPngDataUrl()}" style="width:52px; height:52px; object-fit:contain; display:block;" />`;
+
+      let todayHijri = '';
+      try {
+        todayHijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).format(new Date());
+      } catch (e) {}
+      if (!todayHijri) todayHijri = new Date().toISOString().slice(0, 10);
+
+      return `
+        <div style="width: 100%; border: 2px solid #0B4F3E; padding: 10px 12px; border-radius: 10px; margin: 0 0 12px 0; background: #FFFFFF; box-sizing: border-box;">
+          <div style="height: 3.5px; width: 100%; background: #0B4F3E; border-bottom: 2px solid #C59B27; margin-bottom: 8px;"></div>
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; border-bottom: 1.5px solid #0B4F3E; margin-bottom: 6px;">
+            <tr>
+              <td style="width: 42%; text-align: right; vertical-align: middle; padding-bottom: 6px;">
+                <div style="display: inline-block; text-align: center; font-size: 12px; line-height: 1.5; font-weight: 800; color: #0F172A;">
+                  <div>${p.hdrLine1}</div>
+                  <div>${p.hdrLine2}</div>
+                  <div>${p.hdrLine3}</div>
+                  <div>${p.hdrLine4}</div>
+                </div>
+              </td>
+              <td style="width: 16%; text-align: center; vertical-align: middle; padding-bottom: 6px;">
+                <div style="display: inline-block;">${logoMarkup}</div>
+              </td>
+              <td style="width: 42%; text-align: left; vertical-align: middle; padding-bottom: 6px; font-size: 10.5px; color: #475569; font-weight: 700; line-height: 1.6;">
+                <div>العام الدراسي / <strong style="color: #0B4F3E;">${p.academicYear}</strong></div>
+                <div>التاريخ / <strong style="color: #0F172A;">${todayHijri}</strong></div>
+              </td>
+            </tr>
+          </table>
+          <table style="width: 100%; border-collapse: collapse; font-size: 11px; color: #1E293B; font-weight: 700;">
+            <tr>
+              <td style="text-align: right;">الموظف / <strong style="color: #0B4F3E;">${p.name}</strong> - ${p.role}</td>
+              <td style="text-align: left; color: #967214; font-weight: 800;">${pageSubtitle || 'ملف الإنجاز الوظيفي للكادر الإداري'}</td>
+            </tr>
+          </table>
+        </div>
+      `;
+    }
+
+    let _cachedDefaultLogoPng = '';
+    function getDefaultLogoPngDataUrl() {
+      if (_cachedDefaultLogoPng) return _cachedDefaultLogoPng;
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 160;
+        canvas.height = 160;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, 160, 160);
+
+        ctx.strokeStyle = '#C59B27';
+        ctx.lineWidth = 3.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.arc(80, 80, 72, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#EBF5F2';
+        ctx.strokeStyle = '#0B4F3E';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(80, 80, 62, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.strokeStyle = '#0B4F3E';
+        ctx.lineWidth = 4.5;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(80, 30);
+        ctx.lineTo(80, 86);
+        ctx.moveTo(80, 42);
+        ctx.quadraticCurveTo(60, 34, 46, 46);
+        ctx.moveTo(80, 42);
+        ctx.quadraticCurveTo(100, 34, 114, 46);
+        ctx.moveTo(80, 52);
+        ctx.quadraticCurveTo(60, 46, 48, 60);
+        ctx.moveTo(80, 52);
+        ctx.quadraticCurveTo(100, 46, 112, 60);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#C59B27';
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(48, 100);
+        ctx.quadraticCurveTo(80, 82, 112, 100);
+        ctx.stroke();
+
+        ctx.fillStyle = '#0B4F3E';
+        ctx.beginPath();
+        ctx.moveTo(46, 112);
+        ctx.quadraticCurveTo(63, 106, 80, 115);
+        ctx.quadraticCurveTo(97, 106, 114, 112);
+        ctx.lineTo(114, 123);
+        ctx.quadraticCurveTo(97, 117, 80, 125);
+        ctx.quadraticCurveTo(63, 117, 46, 123);
+        ctx.closePath();
+        ctx.fill();
+
+        _cachedDefaultLogoPng = canvas.toDataURL('image/png');
+        return _cachedDefaultLogoPng;
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function buildOfficialPrintDocumentHTML(mode = 'combined') {
+      const p = appState.profile;
+      const totalEvidence = appState.achievements.reduce((s, a) => s + (a.evidence?.length || 0), 0);
+
+      // Employee Info Table
+      const empInfoTableHtml = `
+        <div class="print-emp-table" style="width: 100%; border: 1.5px solid #0B4F3E; border-radius: 10px; overflow: hidden; margin: 0 0 14px 0; background: #FFFFFF; box-sizing: border-box;">
+          <div style="background: #0B4F3E; color: #FFFFFF; padding: 6px 12px; font-size: 12px; font-weight: 800; text-align: center;">
+            بيانات صاحب الملف الوظيفي
+          </div>
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11px; margin: 0;">
+            <tr>
+              <td style="width: 50%; border-bottom: 1px solid #CBD5E1; border-left: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
+                <strong style="color: #06382B;">الاسم الرباعي /</strong> ${p.name}
+              </td>
+              <td style="width: 50%; border-bottom: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
+                <strong style="color: #06382B;">المسمى الوظيفي /</strong> ${p.role}
+              </td>
+            </tr>
+            <tr>
+              <td style="width: 50%; border-bottom: 1px solid #CBD5E1; border-left: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
+                <strong style="color: #06382B;">جهة العمل /</strong> ${p.workplace}
+              </td>
+              <td style="width: 50%; border-bottom: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
+                <strong style="color: #06382B;">الإدارة التعليمية /</strong> ${p.eduDept}
+              </td>
+            </tr>
+            <tr>
+              <td style="width: 50%; border-left: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
+                <strong style="color: #06382B;">مدير المدرسة /</strong> ${p.managerName}
+              </td>
+              <td style="width: 50%; padding: 6px 10px; text-align: right;">
+                <strong style="color: #06382B;">الإنجازات والشواهد /</strong> ${appState.achievements.length} إنجازات - ${totalEvidence} شواهد
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      // Official Ruled Signatures & Stamp Footer
+      const signFooterHtml = `
+        <div class="print-sign-box print-avoid-break" style="width: 100%; margin: 14px 0 0 0; border: 1.5px solid #0B4F3E; border-radius: 10px; overflow: hidden; background: #FFFFFF; box-sizing: border-box;">
+          <div style="background: #EBF5F2; text-align: center; font-size: 11.5px; font-weight: 800; color: #0B4F3E; padding: 6px 12px; border-bottom: 1.5px solid #0B4F3E;">
+            الاعتماد والتصديق الرسمي لملف الإنجاز الوظيفي
+          </div>
+          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; font-size: 11px; margin: 0;">
+            <tr>
+              <td style="width: 35%; vertical-align: top; padding: 10px 8px; border-left: 1px solid #CBD5E1;">
+                <div style="font-weight: 800; color: #1E293B; margin-bottom: 4px;">مُعد الملف - الموظف الإداري</div>
+                <div style="color: #0B4F3E; font-weight: 800; margin-bottom: 22px;">${p.name}</div>
+                <div style="color: #475569; font-size: 10.5px; font-weight: 700;">التوقيع / ....................................</div>
+              </td>
+              <td style="width: 30%; vertical-align: middle; padding: 10px 8px; border-left: 1px solid #CBD5E1; background: #F8FAFC;">
+                <div style="width: 72px; height: 72px; border: 1.5px dashed #64748B; border-radius: 50%; margin: 0 auto; line-height: 70px; text-align: center; color: #64748B; font-size: 10.5px; font-weight: 800;">
+                  الختم الرسمي
+                </div>
+              </td>
+              <td style="width: 35%; vertical-align: top; padding: 10px 8px;">
+                <div style="font-weight: 800; color: #1E293B; margin-bottom: 4px;">يُعتمد - مدير المدرسة</div>
+                <div style="color: #0B4F3E; font-weight: 800; margin-bottom: 22px;">${p.managerName}</div>
+                <div style="color: #475569; font-size: 10.5px; font-weight: 700;">التوقيع / ....................................</div>
+              </td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      // Each Achievement gets its OWN Independent Dedicated A4 Page (and when > 4 evidences, opens a new page with clear Section/Category continuation header)
+      const renderImageRows = (imgs, imgHeightPx = '160px') => {
+        if (!imgs || imgs.length === 0) return '';
+        if (imgs.length === 1) {
+          return `
+            <div class="print-avoid-break print-evidence-card" style="width: 100%; margin-bottom: 8px; page-break-inside: avoid; break-inside: avoid;">
+              <div style="border: 1px solid #CBD5E1; border-radius: 10px; padding: 6px; background: #F8FAFC; text-align: center;">
+                <img src="${imgs[0].dataUrl}" class="print-evidence-img" style="width: 100%; height: ${imgHeightPx}; object-fit: contain; border-radius: 6px; display: block; margin: 0 auto; background: #FFFFFF;" />
+                <div style="font-size: 10px; color: #475569; font-weight: 700; margin-top: 5px; word-break: break-word;">${imgs[0].name}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        const rows = [];
+        for (let r = 0; r < imgs.length; r += 2) {
+          const img1 = imgs[r];
+          const img2 = imgs[r + 1];
+          rows.push(`
+            <table class="print-avoid-break print-evidence-card" style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 6px; page-break-inside: avoid; break-inside: avoid;">
+              <tr>
+                <td style="width: 50%; vertical-align: top; padding: 3px; text-align: center;">
+                  <div style="border: 1px solid #CBD5E1; border-radius: 10px; padding: 6px; background: #F8FAFC;">
+                    <img src="${img1.dataUrl}" class="print-evidence-img" style="width: 100%; height: ${imgHeightPx}; object-fit: contain; border-radius: 6px; display: block; margin: 0 auto; background: #FFFFFF;" />
+                    <div style="font-size: 10px; color: #475569; font-weight: 700; margin-top: 4px; word-break: break-word;">${img1.name}</div>
+                  </div>
+                </td>
+                <td style="width: 50%; vertical-align: top; padding: 3px; text-align: center;">
+                  ${img2 ? `
+                    <div style="border: 1px solid #CBD5E1; border-radius: 10px; padding: 6px; background: #F8FAFC;">
+                      <img src="${img2.dataUrl}" class="print-evidence-img" style="width: 100%; height: ${imgHeightPx}; object-fit: contain; border-radius: 6px; display: block; margin: 0 auto; background: #FFFFFF;" />
+                      <div style="font-size: 10px; color: #475569; font-weight: 700; margin-top: 4px; word-break: break-word;">${img2.name}</div>
+                    </div>
+                  ` : ''}
+                </td>
+              </tr>
+            </table>
+          `);
+        }
+        return rows.join('');
+      };
+
+      const buildPerAchievementPages = () => {
+        if (appState.achievements.length === 0) {
+          return `
+            <div class="pdf-page-unit" style="width: 100%; background: #FFFFFF;">
+              ${buildCompactPageHeaderHTML('ملف الإنجاز الوظيفي للكادر الإداري')}
+              ${empInfoTableHtml}
+              <div style="text-align: center; padding: 30px; border: 1.5px dashed #CBD5E1; border-radius: 12px; color: #64748B; font-size: 13px; font-weight: 700;">
+                لا توجد إنجازات مسجلة حالياً في الملف.
+              </div>
+            </div>
+          `;
+        }
+
+        return appState.achievements.map((ach, idx) => {
+          const isFirstPage = idx === 0;
+          const evList = ach.evidence || [];
+          const images = evList.filter(e => e.type === 'image');
+          const pdfs = evList.filter(e => e.type === 'pdf');
+
+          const primaryImages = images.slice(0, 4);
+          const overflowImages = images.slice(4);
+          const primaryHeightPx = primaryImages.length === 1 ? '245px' : '158px';
+
+          let primaryImagesGrid = '';
+          if (primaryImages.length > 0) {
+            primaryImagesGrid = `
+              <div style="margin-top: 10px;">
+                <div class="print-avoid-break" style="font-size: 12px; font-weight: 800; color: #0B4F3E; margin-bottom: 6px; border-right: 3px solid #C59B27; padding-right: 6px; page-break-after: avoid; break-after: avoid;">
+                  الشواهد المصورة المرفقة - العدد (${images.length}) — المجال: ${ach.category}
+                </div>
+                ${renderImageRows(primaryImages, primaryHeightPx)}
+              </div>
+            `;
+          }
+
+          let pdfCards = '';
+          if (pdfs.length > 0) {
+            pdfCards = `
+              <div class="print-avoid-break" style="margin-top: 10px; width: 100%; page-break-inside: avoid; break-inside: avoid;">
+                ${pdfs.map(pdf => `
+                  <div style="display: inline-block; margin: 2px 4px; border: 1px solid #FECDD3; background: #FFF1F2; padding: 6px 12px; border-radius: 8px; font-size: 11px; color: #9F1239; font-weight: 700;">
+                    مرفق مستند PDF إلكتروني: ${pdf.name}
+                  </div>
+                `).join('')}
+              </div>
+            `;
+          }
+
+          // Continuation Page(s) if there are more than 4 images, chunked by 6 images per page with explicit Category & Achievement reference header
+          let overflowPagesHtml = '';
+          if (overflowImages.length > 0) {
+            const perContPage = 6;
+            for (let c = 0; c < overflowImages.length; c += perContPage) {
+              const chunk = overflowImages.slice(c, c + perContPage);
+              const contPageNum = Math.floor(c / perContPage) + 2;
+              overflowPagesHtml += `
+                <div class="pdf-page-unit print-page-break" style="width: 100%; background: #FFFFFF; padding-bottom: 8px; margin-top: 24px; padding-top: 18px; border-top: 2px dashed #CBD5E1;">
+                  <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
+                    ${buildCompactPageHeaderHTML(`ملحق شواهد الإنجاز رقم (${idx + 1}) — صفحة (${contPageNum})`)}
+                  </div>
+
+                  <div style="width: 100%; border: 1.5px solid #0B4F3E; border-radius: 12px; padding: 14px 16px; background: #FFFFFF; box-sizing: border-box;">
+                    <!-- Explicit Section & Category Identification Banner -->
+                    <div class="print-avoid-break" style="background: #EBF5F2; border: 1.5px solid #0B4F3E; border-right: 5px solid #C59B27; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
+                      <table style="width: 100%; border-collapse: collapse;">
+                        <tr>
+                          <td style="text-align: right; vertical-align: middle;">
+                            <div style="font-size: 11px; font-weight: 800; color: #0B4F3E; margin-bottom: 3px;">
+                              تابع للإنجاز رقم (#${idx + 1}) — القسم / المجال: <span style="color: #967214; text-decoration: underline;">${ach.category}</span>
+                            </div>
+                            <div style="font-size: 13.5px; font-weight: 900; color: #0F172A;">
+                              ${ach.title}
+                            </div>
+                          </td>
+                          <td style="text-align: left; vertical-align: middle; width: 170px;">
+                            <span style="display: inline-block; font-size: 11px; font-weight: 800; color: #FFFFFF; background: #0B4F3E; padding: 4px 10px; border-radius: 8px;">
+                              المجال: ${ach.category}
+                            </span>
+                          </td>
+                        </tr>
+                      </table>
+                    </div>
+
+                    <div class="print-avoid-break" style="font-size: 12px; font-weight: 800; color: #0B4F3E; margin-bottom: 8px; border-right: 3px solid #C59B27; padding-right: 6px;">
+                      تابع الشواهد المصورة التابعة لمجال (${ach.category}) — (${c + 5} إلى ${c + 4 + chunk.length} من إجمالي ${images.length})
+                    </div>
+
+                    ${renderImageRows(chunk, '155px')}
+                  </div>
+
+                  <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
+                    <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 10.5px; color: #64748B; font-weight: 700;">
+                      <tr>
+                        <td style="text-align: right;">الموظف: ${p.name} | المجال: ${ach.category}</td>
+                        <td style="text-align: left;">تابع شواهد إنجاز (${idx + 1}) — صفحة (${contPageNum})</td>
+                      </tr>
+                    </table>
+                  </div>
+                </div>
+              `;
+            }
+          }
+
+          return `
+            <div class="pdf-page-unit ${!isFirstPage ? 'print-page-break' : ''}" style="width: 100%; background: #FFFFFF; padding-bottom: 8px; ${!isFirstPage ? 'margin-top: 24px; padding-top: 18px; border-top: 2px dashed #CBD5E1;' : ''}">
+              <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
+                ${buildCompactPageHeaderHTML(`بطاقة توثيق إنجاز وظيفي - رقم (${idx + 1}) من (${appState.achievements.length})`)}
+                ${isFirstPage ? empInfoTableHtml : ''}
+              </div>
+
+              <div style="width: 100%; border: 1.5px solid #0B4F3E; border-radius: 12px; padding: 14px 16px; background: #FFFFFF; box-sizing: border-box;">
+                <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
+                  <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #E2E8F0; margin-bottom: 10px;">
+                    <tr>
+                      <td style="text-align: right; vertical-align: middle; padding-bottom: 8px; font-size: 14.5px; font-weight: 900; color: #0B4F3E; line-height: 1.4;">
+                        <span style="background: #0B4F3E; color: #FFFFFF; padding: 2px 9px; border-radius: 6px; font-size: 12px; margin-left: 6px; display: inline-block;">إنجاز #${idx + 1}</span>
+                        ${ach.title}
+                      </td>
+                      <td style="text-align: left; vertical-align: middle; padding-bottom: 8px; width: 175px;">
+                        <span style="display: inline-block; font-size: 11px; font-weight: 800; color: #967214; background: #F8F1DC; border: 1px solid #E5C86B; padding: 4px 10px; border-radius: 8px;">
+                          ${ach.category}
+                        </span>
+                      </td>
+                    </tr>
+                  </table>
+
+                  <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11.5px; margin-bottom: 10px; border: 1px solid #CBD5E1;">
+                    <tr>
+                      <td style="width: 50%; border: 1px solid #CBD5E1; padding: 6px 10px; background: #F8FAFC; text-align: right;">
+                        <strong style="color: #06382B;">تاريخ التنفيذ:</strong> ${formatHijriDate(ach.date)} (${ach.date})
+                      </td>
+                      <td style="width: 50%; border: 1px solid #CBD5E1; padding: 6px 10px; background: #F8FAFC; text-align: right;">
+                        <strong style="color: #06382B;">الفئة المستهدفة:</strong> ${ach.target}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="width: 50%; border: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
+                        <strong style="color: #06382B;">ساعات التنفيذ:</strong> ${ach.hours || 0} ساعات
+                      </td>
+                      <td style="width: 50%; border: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
+                        <strong style="color: #06382B;">نوع التوثيق:</strong> ${ach.isInitiative ? 'مبادرة نوعية' : 'مهمة إدارية أساسية'} ${ach.isThanks ? '• مرفق خطاب شكر' : ''}
+                      </td>
+                    </tr>
+                  </table>
+
+                  <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-right: 4px solid #0B4F3E; border-radius: 8px; padding: 9px 12px; margin-bottom: 8px;">
+                    <div style="font-size: 11.5px; font-weight: 800; color: #0B4F3E; margin-bottom: 4px; text-align: right;">الوصف التفصيلي ومؤشرات الأداء المتحققة:</div>
+                    <p style="font-size: 12.5px; color: #1E293B; line-height: 1.65; margin: 0; text-align: right;">
+                      ${ach.description}
+                    </p>
+                  </div>
+                </div>
+
+                ${primaryImagesGrid}
+                ${pdfCards}
+              </div>
+
+              <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
+                <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 10.5px; color: #64748B; font-weight: 700;">
+                  <tr>
+                    <td style="text-align: right;">الموظف: ${p.name}</td>
+                    <td style="text-align: left;">بطاقة إنجاز (${idx + 1}) — ملف الإنجاز الوظيفي المعتمد</td>
+                  </tr>
+                </table>
+              </div>
+            </div>
+            ${overflowPagesHtml}
+          `;
+        }).join('');
+      };
+
+      // Summary Table Page (Ruled official table + Signatures)
+      const buildSummaryPage = (forceNewPage = false) => {
+        const rowsHtml = appState.achievements.map((ach, i) => `
+          <tr style="background: ${i % 2 === 0 ? '#FFFFFF' : '#F8FAFC'};">
+            <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 800; color: #0F172A;">${i + 1}</td>
+            <td style="border: 1px solid #94A3B8; padding: 7px 8px; text-align: right; font-weight: 800; color: #0F172A; line-height: 1.45;">${ach.title}</td>
+            <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 700; color: #0B4F3E; line-height: 1.4;">${ach.category}</td>
+            <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 700; color: #334155; white-space: nowrap;">${formatHijriDate(ach.date)}</td>
+            <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 700; color: #334155; line-height: 1.4;">${ach.target}</td>
+            <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 800; color: #0F172A; white-space: nowrap;">${ach.evidence?.length || 0} شواهد</td>
+          </tr>
+        `).join('');
+
+        return `
+          <div class="pdf-page-unit ${forceNewPage ? 'print-page-break' : ''}" style="width: 100%; background: #FFFFFF; ${forceNewPage ? 'margin-top: 24px; padding-top: 18px; border-top: 2px dashed #CBD5E1;' : ''}">
+            <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
+              ${buildCompactPageHeaderHTML('بيان حصر ملخص الإنجازات الإدارية')}
+              ${!forceNewPage ? empInfoTableHtml : ''}
+            </div>
+
+            <div class="print-avoid-break" style="margin: 6px 0 10px 0; border-right: 4px solid #C59B27; padding-right: 8px; display: flex; justify-content: space-between; align-items: center;">
+              <span style="font-size: 13px; font-weight: 900; color: #0B4F3E;">بيان حصر الإنجازات الوظيفية للكادر الإداري</span>
+              <span style="font-size: 11px; font-weight: 700; color: #475569;">عدد السجلات / ${appState.achievements.length}</span>
+            </div>
+
+            <div style="width: 100%; overflow-x: auto;">
+              <table class="print-table" style="width: 100%; table-layout: fixed; border-collapse: collapse; border: 1.5px solid #0B4F3E; font-size: 10.5px; background: #FFFFFF;">
+                <thead>
+                  <tr>
+                    <th style="width: 6%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">م</th>
+                    <th style="width: 32%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: right; font-weight: 800;">عنوان الإنجاز / المهمة</th>
+                    <th style="width: 21%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: center; font-weight: 800;">المجال</th>
+                    <th style="width: 17%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">تاريخ التنفيذ</th>
+                    <th style="width: 15%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: center; font-weight: 800;">الفئة المستهدفة</th>
+                    <th style="width: 9%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">الشواهد</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml || `<tr><td colspan="6" style="border: 1px solid #94A3B8; padding: 14px; text-align: center; color: #64748B;">لا توجد بيانات مسجلة</td></tr>`}
+                </tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="5" style="background: #EBF5F2; color: #06382B; border: 1px solid #94A3B8; border-top: 1.5px solid #0B4F3E; padding: 7px 10px; text-align: right; font-weight: 800;">
+                      الإجمالي الكلي للإنجازات الموثقة (${appState.achievements.length} إنجازات)
+                    </td>
+                    <td style="background: #EBF5F2; color: #06382B; border: 1px solid #94A3B8; border-top: 1.5px solid #0B4F3E; padding: 7px 6px; text-align: center; font-weight: 900;">
+                      ${totalEvidence}
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+
+            ${signFooterHtml}
+          </div>
+        `;
+      };
+
+      if (mode === 'table') {
+        return buildSummaryPage(false);
+      } else if (mode === 'full') {
+        return buildPerAchievementPages() + signFooterHtml;
+      } else {
+        return buildPerAchievementPages() + buildSummaryPage(true);
+      }
+    }
+
+    function openPrintPreviewModal(mode = 'combined') {
+      const resolvedMode = (mode === 'full') ? 'combined' : mode;
+      appState.currentPrintMode = resolvedMode;
+      const html = buildOfficialPrintDocumentHTML(resolvedMode);
+      document.getElementById('a4-preview-sheet').innerHTML = html;
+      document.getElementById('print-area').innerHTML = `<div class="a4-sheet">${html}</div>`;
+      updatePrintModeButtons(resolvedMode);
+      showModal('print-preview-modal');
+    }
+
+    function switchPrintPreviewMode(mode) {
+      appState.currentPrintMode = mode;
+      const html = buildOfficialPrintDocumentHTML(mode);
+      document.getElementById('a4-preview-sheet').innerHTML = html;
+      document.getElementById('print-area').innerHTML = `<div class="a4-sheet">${html}</div>`;
+      updatePrintModeButtons(mode);
+    }
+
+    function updatePrintModeButtons(mode) {
+      const btnCombined = document.getElementById('btn-mode-combined');
+      const btnFull = document.getElementById('btn-mode-full');
+      const btnTable = document.getElementById('btn-mode-table');
+      if (!btnFull || !btnTable || !btnCombined) return;
+      const activeCls = 'px-2.5 py-1.5 rounded-lg bg-moe-gold text-slate-950 font-extrabold transition cursor-pointer';
+      const inactiveCls = 'px-2.5 py-1.5 rounded-lg text-white hover:bg-white/10 transition cursor-pointer';
+      btnCombined.className = mode === 'combined' ? activeCls : inactiveCls;
+      btnFull.className = mode === 'full' ? activeCls : inactiveCls;
+      btnTable.className = mode === 'table' ? activeCls : inactiveCls;
+    }
+
+    function executeStandardPrintDialog() {
+      const innerHtml = buildOfficialPrintDocumentHTML(appState.currentPrintMode);
+      const printArea = document.getElementById('print-area');
+      printArea.innerHTML = `<div class="a4-sheet">${innerHtml}</div>`;
+
+      // Temporarily hide modal backdrop cleanly while invoking native browser/OS print dialog
+      const backdrop = document.getElementById('modal-backdrop');
+      const wasOpen = backdrop && !backdrop.classList.contains('hidden');
+      if (wasOpen) backdrop.classList.add('hidden');
+
+      setTimeout(() => {
+        try {
+          window.focus();
+          window.print();
+        } catch (err) {
+          showToast('يرجى استخدام اختصار Ctrl+P للطباعة أو الحفظ كـ PDF', 'info');
+        } finally {
+          if (wasOpen && backdrop) {
+            setTimeout(() => backdrop.classList.remove('hidden'), 300);
+          }
+        }
+      }, 120);
+    }
+
+    /*************************************************************************
+     * 11. MODALS & TOAST HELPERS
+     *************************************************************************/
+    function showModal(modalId) {
+      const backdrop = document.getElementById('modal-backdrop');
+      ['profile-modal', 'achievement-modal', 'print-preview-modal', 'viewer-modal', 'confirm-modal', 'categories-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      backdrop.classList.remove('hidden');
+      const target = document.getElementById(modalId);
+      if (target) target.classList.remove('hidden');
+    }
+
+    function closeAllModals() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+      ['profile-modal', 'achievement-modal', 'print-preview-modal', 'viewer-modal', 'confirm-modal', 'categories-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('hidden');
+      });
+      appState.returnToAchievementModal = false;
+      const viewerContent = document.getElementById('viewer-content');
+      if (viewerContent) viewerContent.innerHTML = '';
+    }
+
+    function openConfirmModal(title, message, onConfirmCallback) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = message;
+      document.getElementById('confirm-yes-btn').onclick = onConfirmCallback;
+      showModal('confirm-modal');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-moe-dark text-white border-moe-gold',
+        error: 'bg-rose-700 text-white border-rose-400',
+        info: 'bg-slate-800 text-white border-slate-600'
+      };
+      const icons = {
+        success: 'fa-circle-check text-moe-gold',
+        error: 'fa-circle-exclamation text-rose-200',
+        info: 'fa-circle-info text-sky-300'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold animate-card ${styles[type] || styles.success}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        toast.style.transition = 'all 0.3s ease';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    /*************************************************************************
+     * 12. IMMEDIATE SELF-HEALING BOOTSTRAP (GUARANTEED DATA PERSISTENCE)
+     *************************************************************************/
+    (function bootstrapApp() {
+      // 1. Hydrate synchronously from localStorage BEFORE first render so page reload never flashes old defaults
+      try {
+        const lsProfile = localStorage.getItem('MOE_PORTFOLIO_profile');
+        if (lsProfile) {
+          const parsedP = JSON.parse(lsProfile);
+          if (parsedP && parsedP.name) appState.profile = { ...appState.profile, ...parsedP };
+        }
+        const lsCats = localStorage.getItem('MOE_PORTFOLIO_categories');
+        if (lsCats) {
+          const parsedC = JSON.parse(lsCats);
+          if (Array.isArray(parsedC) && parsedC.length > 0) appState.categories = parsedC;
+        }
+        const lsAch = localStorage.getItem('MOE_PORTFOLIO_achievements');
+        const lsCleared = localStorage.getItem('MOE_PORTFOLIO_user_explicitly_cleared');
+        if (lsAch) {
+          const parsedA = JSON.parse(lsAch);
+          if (Array.isArray(parsedA) && (parsedA.length > 0 || lsCleared === 'true')) {
+            appState.achievements = parsedA;
+          }
+        }
+      } catch (e) {}
+
+      // Immediate synchronous render with hydrated state
+      renderAll();
+
+      // Guarantee instant flush to localStorage on page unload / refresh / mobile app switch
+      window.addEventListener('beforeunload', () => HybridStorage.syncAllToLocalStorageNow());
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') HybridStorage.syncAllToLocalStorageNow();
+      });
+
+      setTimeout(async () => {
+        try {
+          await HybridStorage.initWithTimeout(700);
+          updateSaveIndicator('saved');
+
+          const savedProfile = await HybridStorage.get('profile');
+          if (savedProfile && savedProfile.name) {
+            appState.profile = { ...appState.profile, ...savedProfile };
+          } else {
+            await HybridStorage.set('profile', appState.profile);
+          }
+
+          const savedCategories = await HybridStorage.get('categories');
+          if (Array.isArray(savedCategories) && savedCategories.length > 0) {
+            appState.categories = savedCategories;
+          } else {
+            appState.categories = getDefaultCategories();
+            await HybridStorage.set('categories', appState.categories);
+          }
+
+          const savedAchievements = await HybridStorage.get('achievements');
+          const userClearedFlag = await HybridStorage.get('user_explicitly_cleared');
+
+          if (Array.isArray(savedAchievements) && savedAchievements.length > 0) {
+            // Auto-upgrade any legacy SVG data URLs to crisp native PNGs for guaranteed PDF rendering
+            const upgraded = savedAchievements.map(ach => ({
+              ...ach,
+              evidence: (ach.evidence || []).map(ev => {
+                if (ev.type === 'image' && typeof ev.dataUrl === 'string' && ev.dataUrl.startsWith('data:image/svg+xml')) {
+                  return {
+                    ...ev,
+                    dataUrl: generateSvgEvidence(ach.title, ach.category, '#0B4F3E')
+                  };
+                }
+                return ev;
+              })
+            }));
+            appState.achievements = upgraded;
+            await HybridStorage.set('achievements', upgraded);
+          } else if (userClearedFlag === true && Array.isArray(savedAchievements)) {
+            appState.achievements = [];
+          } else {
+            // Self-healing: restore default achievements if empty/corrupted from older version
+            appState.achievements = getDefaultDemoAchievements();
+            await HybridStorage.set('achievements', appState.achievements);
+          }
+
+          renderAll();
+        } catch (err) {
+          console.warn('Self-healing hydration fallback:', err);
+          renderAll();
+        }
+      }, 15);
+
+      // Instant local persistence flush on page reload or exit
+      const flushLocalPersistence = () => {
+        try {
+          localStorage.setItem('MOE_PORTFOLIO_profile', JSON.stringify(appState.profile));
+          localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
+          localStorage.setItem('MOE_PORTFOLIO_achievements', JSON.stringify(appState.achievements));
+        } catch (e) {}
+      };
+      window.addEventListener('beforeunload', flushLocalPersistence);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'hidden') flushLocalPersistence();
+      });
+    })();
+  </script>
+</body>
+</html>
