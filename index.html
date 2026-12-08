@@ -408,7 +408,7 @@
         <div class="mt-4 pt-3.5 border-t border-slate-200/90 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
           <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
             <span class="text-slate-400 block text-[11px]">اسم الموظف/ـة</span>
-            <strong id="emp-display-name" class="text-slate-900 font-extrabold text-xs sm:text-sm block truncate mt-0.5">أ. تركي محمد بالحارث</strong>
+            <strong id="emp-display-name" class="text-slate-900 font-extrabold text-xs sm:text-sm block truncate mt-0.5">أدخل اسمك من الترويسة</strong>
           </div>
           <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
             <span class="text-slate-400 block text-[11px]">المسمى الوظيفي</span>
@@ -416,15 +416,15 @@
           </div>
           <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
             <span class="text-slate-400 block text-[11px]">جهة العمل</span>
-            <strong id="emp-display-workplace" class="text-slate-900 font-extrabold text-xs sm:text-sm block truncate mt-0.5">مجمع المغيرة بن شعبة</strong>
+            <strong id="emp-display-workplace" class="text-slate-900 font-extrabold text-xs sm:text-sm block truncate mt-0.5">اسم مدرستك أو إدارتك</strong>
           </div>
           <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
             <span class="text-slate-400 block text-[11px]">الإدارة التعليمية</span>
-            <strong id="emp-display-dept" class="text-slate-900 font-extrabold text-xs sm:text-sm block truncate mt-0.5">تعليم منطقة نجران</strong>
+            <strong id="emp-display-dept" class="text-slate-900 font-extrabold text-xs sm:text-sm block truncate mt-0.5">الإدارة العامة للتعليم بمنطقتك</strong>
           </div>
           <div class="bg-slate-50 p-2.5 rounded-xl border border-slate-200/70">
             <span class="text-slate-400 block text-[11px]">مدير المدرسة</span>
-            <strong id="emp-display-manager" class="text-slate-900 font-extrabold text-xs sm:text-sm block truncate mt-0.5">أ. جمال عبدالله عسيري</strong>
+            <strong id="emp-display-manager" class="text-slate-900 font-extrabold text-xs sm:text-sm block truncate mt-0.5">اسم مديرك أو اسم مديرتك</strong>
           </div>
           <div class="bg-moe-soft/70 p-2.5 rounded-xl border border-moe-primary/20">
             <span class="text-moe-primary block text-[11px] font-bold">الإنجازات الموثقة</span>
@@ -491,7 +491,7 @@
               <button type="button" onclick="loadDemoData()" class="text-[10px] text-moe-primary hover:underline font-extrabold cursor-pointer" title="إعادة تعبئة البيانات النموذجية">
                 إعادة تعبئة
               </button>
-              <button type="button" onclick="confirmClearDemoData()" class="text-[10px] text-rose-600 hover:underline font-bold cursor-pointer" title="مسح البيانات للبدء من جديد">
+              <button type="button" id="btn-clear-all-data" onclick="triggerClearAllPrompt(event)" class="text-[10px] text-rose-600 hover:underline font-bold cursor-pointer px-1.5 py-0.5 rounded bg-rose-50 hover:bg-rose-100 transition" title="مسح البيانات للبدء من جديد">
                 مسح الكل
               </button>
             </div>
@@ -606,7 +606,7 @@
   <!-- =================================================================
        MODALS BACKDROP & DIALOGS
        ================================================================= -->
-  <div id="modal-backdrop" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-2 sm:p-5 overflow-y-auto no-print">
+  <div id="modal-backdrop" style="display: none;" onclick="if(event.target === this) closeAllModals()" class="hidden fixed inset-0 z-50 bg-slate-900/70 backdrop-blur-xs items-center justify-center p-2 sm:p-5 overflow-y-auto no-print">
 
     <!-- 1. EMPLOYEE PROFILE & 4-LINE HEADER CUSTOMIZATION MODAL -->
     <div id="profile-modal" class="hidden bg-white w-full max-w-2xl rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-card">
@@ -649,18 +649,18 @@
           <h4 class="text-xs font-extrabold text-moe-dark flex items-center gap-1.5">
             <i class="fa-solid fa-align-right text-moe-primary"></i> أسطر الترويسة الرسمية الثلاثة (أقصى اليمين)
           </h4>
-          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div class="grid grid-cols-1 gap-3">
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">السطر 1 *</label>
-              <input type="text" id="inp-hdr-1" required placeholder="مثال: المملكة العربية السعودية" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">السطر 1 *</label>
+              <input type="text" id="inp-hdr-1" required placeholder="مثال: المملكة العربية السعودية" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">السطر 2 *</label>
-              <input type="text" id="inp-hdr-2" required placeholder="مثال: وزارة التعليم" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">السطر 2 *</label>
+              <input type="text" id="inp-hdr-2" required placeholder="مثال: وزارة التعليم" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-700 mb-1">السطر 3 (الإدارة التعليمية) *</label>
-              <input type="text" id="inp-hdr-3" required placeholder="مثال: الإدارة العامة للتعليم بمنطقتك" class="w-full px-3 py-2 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
+              <label class="block text-xs font-bold text-slate-700 mb-1">السطر 3 (الإدارة التعليمية) *</label>
+              <input type="text" id="inp-hdr-3" required placeholder="مثال: الإدارة العامة للتعليم بمنطقتك" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-300 focus:border-moe-primary outline-none text-sm font-bold" />
             </div>
           </div>
         </div>
@@ -939,19 +939,20 @@
       </div>
     </div>
 
-    <!-- 6. CUSTOM CONFIRMATION MODAL (REPLACES window.confirm) -->
-    <div id="confirm-modal" class="hidden bg-white w-full max-w-md rounded-3xl shadow-2xl border border-slate-200 overflow-hidden my-auto animate-card p-6 text-center space-y-4">
-      <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mx-auto">
+  </div>
+
+  <!-- 6. INDEPENDENT TOP-LAYER CONFIRMATION DIALOG -->
+  <div id="confirm-overlay" style="display: none; position: fixed; inset: 0; z-index: 2147483647; background: rgba(15, 23, 42, 0.78); align-items: center; justify-content: center; padding: 16px;">
+    <div id="confirm-modal" style="background: #FFFFFF; width: 100%; max-width: 420px; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); border: 1px solid #E2E8F0; padding: 24px; text-align: center;">
+      <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-3">
         <i class="fa-solid fa-triangle-exclamation"></i>
       </div>
-      <h3 id="confirm-title" class="text-base font-extrabold text-slate-900">تأكيد الإجراء</h3>
-      <p id="confirm-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed">هل أنت متأكد من تنفيذ هذا الإجراء؟</p>
-      <div class="flex items-center justify-center gap-3 pt-2">
-        <button type="button" onclick="closeAllModals()" class="px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer">إلغاء</button>
-        <button type="button" id="confirm-yes-btn" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-soft transition cursor-pointer">نعم، متابعة</button>
+      <h3 id="confirm-title" class="text-base font-extrabold text-slate-900 mb-2">تأكيد الحذف</h3>
+      <p id="confirm-message" class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">هل أنت متأكد من حذف جميع الإنجازات؟</p>
+      <div id="confirm-actions-box" class="flex items-center justify-center gap-3">
+        <!-- Buttons injected dynamically per dialog -->
       </div>
     </div>
-
   </div>
 
   <!-- Toast Notifications Container -->
@@ -1191,7 +1192,7 @@
 
         ctx.fillStyle = '#0B4F3E';
         ctx.font = 'bold 18px Tajawal, Cairo, sans-serif';
-        ctx.fillText('تم التوثيق والاعتماد في السجل الإلكتروني — مجمع المغيرة بن شعبة بنجران', 400, 370);
+        ctx.fillText('تم التوثيق والاعتماد في السجل الإلكتروني لملف الإنجاز الوظيفي', 400, 370);
 
         return canvas.toDataURL('image/png');
       } catch (e) {
@@ -1221,7 +1222,7 @@
           title: 'متابعة الانضباط الوظيفي وتحديث بيانات المنسوبين في نظام فارس وحضوري',
           category: 'شؤون الموظفين والحضور والانصراف',
           date: '2026-10-25',
-          target: 'منسوبو مجمع المغيرة بن شعبة (65 موظفاً)',
+          target: 'منسوبو المدرسة / الإدارة',
           hours: 8,
           isInitiative: false,
           isThanks: false,
@@ -1279,14 +1280,14 @@
       profile: {
         hdrLine1: 'المملكة العربية السعودية',
         hdrLine2: 'وزارة التعليم',
-        hdrLine3: 'الإدارة العامة للتعليم بمنطقة نجران',
-        name: 'أ. تركي محمد بالحارث',
+        hdrLine3: 'الإدارة العامة للتعليم بمنطقتك',
+        name: '',
         role: 'مساعد إداري',
-        workplace: 'مجمع المغيرة بن شعبة (المتوسطة والثانوية)',
-        eduDept: 'الإدارة العامة للتعليم بمنطقة نجران',
-        empId: '1084529104',
+        workplace: '',
+        eduDept: 'الإدارة العامة للتعليم بمنطقتك',
+        empId: '',
         academicYear: '1447 - 1448 هـ',
-        managerName: 'أ. جمال عبدالله عسيري',
+        managerName: '',
         customLogo: ''
       },
       categories: getDefaultCategories(),
@@ -1375,17 +1376,20 @@
 
     function renderHeaderAndProfile() {
       const p = appState.profile;
-      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val || ''; };
+      const setTxt = (id, val, fallback = '') => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = (val && String(val).trim()) ? val : fallback;
+      };
 
-      setTxt('hdr-line-1', p.hdrLine1);
-      setTxt('hdr-line-2', p.hdrLine2);
-      setTxt('hdr-line-3', p.hdrLine3);
-      setTxt('hdr-academic-year', p.academicYear);
-      setTxt('emp-display-name', p.name);
-      setTxt('emp-display-role', p.role);
-      setTxt('emp-display-workplace', p.workplace);
-      setTxt('emp-display-dept', p.eduDept);
-      setTxt('emp-display-manager', p.managerName);
+      setTxt('hdr-line-1', p.hdrLine1, 'المملكة العربية السعودية');
+      setTxt('hdr-line-2', p.hdrLine2, 'وزارة التعليم');
+      setTxt('hdr-line-3', p.hdrLine3, 'الإدارة العامة للتعليم بمنطقتك');
+      setTxt('hdr-academic-year', p.academicYear, '1447 - 1448 هـ');
+      setTxt('emp-display-name', p.name, 'مثال: اكتب اسمك الرباعي');
+      setTxt('emp-display-role', p.role, 'مساعد إداري');
+      setTxt('emp-display-workplace', p.workplace, 'مثال: اسم مدرستك أو إدارتك');
+      setTxt('emp-display-dept', p.eduDept || p.hdrLine3, 'الإدارة العامة للتعليم بمنطقتك');
+      setTxt('emp-display-manager', p.managerName, 'مثال: اسم مديرك أو اسم مديرتك');
 
       const todayEl = document.getElementById('hdr-today-date');
       if (todayEl) {
@@ -2303,6 +2307,11 @@
     async function loadDemoData() {
       appState.categories = getDefaultCategories();
       appState.achievements = getDefaultDemoAchievements();
+      try {
+        localStorage.setItem('MOE_PORTFOLIO_user_explicitly_cleared', 'false');
+        localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
+        localStorage.setItem('MOE_PORTFOLIO_achievements', JSON.stringify(appState.achievements));
+      } catch (e) {}
       await HybridStorage.set('categories', appState.categories);
       await HybridStorage.set('achievements', appState.achievements);
       await HybridStorage.set('user_explicitly_cleared', false);
@@ -2310,639 +2319,446 @@
       showToast('تمت استعادة البيانات النموذجية والشواهد بنجاح', 'success');
     }
 
-    function confirmClearDemoData() {
+    async function executeClearAllAchievementsNow() {
+      closeConfirmOverlay();
+      closeAllModals();
+      appState.achievements = [];
+      appState.selectedCategory = 'ALL';
+      try {
+        localStorage.setItem('MOE_PORTFOLIO_achievements', '[]');
+        localStorage.setItem('MOE_PORTFOLIO_user_explicitly_cleared', 'true');
+      } catch (e) {}
+      renderAll();
+      try {
+        await HybridStorage.set('achievements', []);
+        await HybridStorage.set('user_explicitly_cleared', true);
+      } catch (e) {}
+      showToast('تم مسح جميع الإنجازات بنجاح', 'info');
+    }
+
+    function triggerClearAllPrompt(event) {
+      if (event) {
+        event.preventDefault();
+        event.stopPropagation();
+      }
       openConfirmModal(
         'مسح جميع الإنجازات للبدء من جديد',
-        'سيتم حذف جميع الإنجازات الحالية لتبدأ بإدخال إنجازاتك الخاصة. يُنصح بأخذ نسخة احتياطية JSON أولاً.',
-        async () => {
-          appState.achievements = [];
-          await HybridStorage.set('achievements', []);
-          await HybridStorage.set('user_explicitly_cleared', true);
-          renderAll();
-          closeAllModals();
-          showToast('تم مسح السجلات، يمكنك الآن إضافة إنجازاتك', 'info');
-        }
+        'سيتم حذف جميع الإنجازات الحالية نهائياً لتبدأ بإدخال إنجازاتك الخاصة. هل تريد المتابعة؟',
+        executeClearAllAchievementsNow,
+        'نعم، احذف الكل'
       );
     }
 
     /*************************************************************************
      * 10. OFFICIAL A4 PRINT PREVIEW & DIRECT REAL PDF GENERATION (NO BLANK PAGES)
      *************************************************************************/
-    function buildCompactPageHeaderHTML(pageSubtitle = '') {
+    function buildOfficialHeaderHtml(subTitle = 'بيان حصر ملخص الإنجازات الإدارية') {
       const p = appState.profile;
-      const logoMarkup = p.customLogo
-        ? `<img src="${p.customLogo}" style="width:90px; height:90px; max-width:100%; object-fit:contain; display:block; margin:0 auto;" />`
-        : `<img src="${getDefaultLogoPngDataUrl()}" style="width:86px; height:86px; max-width:100%; object-fit:contain; display:block; margin:0 auto;" />`;
-
-      let todayHijri = '';
-      try {
-        todayHijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', {
-          day: 'numeric', month: 'long', year: 'numeric'
-        }).format(new Date());
-      } catch (e) {}
-      if (!todayHijri) todayHijri = new Date().toISOString().slice(0, 10);
+      const todayHijri = formatHijriDate(new Date().toISOString().slice(0, 10));
+      const logoHtml = p.customLogo
+        ? `<img src="${p.customLogo}" alt="شعار" style="width:90px; height:90px; object-fit:contain; display:block; margin:0 auto;" />`
+        : `<svg viewBox="0 0 120 120" style="width:90px; height:90px; display:block; margin:0 auto;">
+            <circle cx="60" cy="60" r="54" fill="none" stroke="#C59B27" stroke-width="2.5" stroke-dasharray="4 3"/>
+            <circle cx="60" cy="60" r="47" fill="#EBF5F2" stroke="#0B4F3E" stroke-width="2"/>
+            <path d="M60 22 L60 65 M60 30 C48 24 38 28 34 34 M60 30 C72 24 82 28 86 34 M60 37 C46 33 38 39 35 45 M60 37 C74 33 82 39 85 45" stroke="#0B4F3E" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <path d="M36 76 Q60 62 84 76 M84 76 Q60 62 36 76" stroke="#C59B27" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+            <path d="M34 85 Q47 81 60 87 Q73 81 86 85 L86 93 Q73 89 60 94 Q47 89 34 93 Z" fill="#0B4F3E"/>
+          </svg>`;
 
       return `
-        <div style="width: 100%; border: 2px solid #0B4F3E; padding: 10px 12px; border-radius: 10px; margin: 0 0 12px 0; background: #FFFFFF; box-sizing: border-box;">
-          <div style="height: 3.5px; width: 100%; background: #0B4F3E; border-bottom: 2px solid #C59B27; margin-bottom: 8px;"></div>
-          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; border-bottom: 1.5px solid #0B4F3E; margin-bottom: 6px;">
+        <div style="border:2px solid #0B4F3E; border-radius:14px; padding:12px 16px; margin-bottom:14px; background:#FFFFFF;">
+          <div style="height:4px; background:linear-gradient(135deg,#C59B27,#DFBC58,#967214); border-radius:4px; margin-bottom:10px;"></div>
+          <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
             <tr>
-              <td style="width: 39%; text-align: right; vertical-align: middle; padding-bottom: 6px;">
-                <div style="display: inline-block; text-align: center; font-size: 12px; line-height: 1.5; font-weight: 800; color: #0F172A;">
-                  <div>${p.hdrLine1}</div>
-                  <div>${p.hdrLine2}</div>
-                  <div>${p.hdrLine3}</div>
+              <td style="width:42%; text-align:right; vertical-align:middle;">
+                <div style="display:inline-block; text-align:center; font-family:'Tajawal','Cairo',sans-serif; font-weight:800; font-size:11pt; line-height:1.45; color:#0F172A;">
+                  <div>${p.hdrLine1 || 'المملكة العربية السعودية'}</div>
+                  <div>${p.hdrLine2 || 'وزارة التعليم'}</div>
+                  <div>${p.hdrLine3 || 'الإدارة العامة للتعليم'}</div>
                 </div>
               </td>
-              <td style="width: 22%; text-align: center; vertical-align: middle; padding-bottom: 6px;">
-                <div style="display: inline-block; text-align: center;">${logoMarkup}</div>
+              <td style="width:22%; text-align:center; vertical-align:middle;">
+                ${logoHtml}
               </td>
-              <td style="width: 39%; text-align: left; vertical-align: middle; padding-bottom: 6px; font-size: 10.5px; color: #475569; font-weight: 700; line-height: 1.6;">
-                <div>العام الدراسي / <strong style="color: #0B4F3E;">${p.academicYear}</strong></div>
-                <div>التاريخ / <strong style="color: #0F172A;">${todayHijri}</strong></div>
+              <td style="width:36%; text-align:left; vertical-align:middle; font-size:9.5pt; color:#334155; line-height:1.6;">
+                <div><strong style="color:#0B4F3E;">العام الدراسي /</strong> ${p.academicYear || '1447 - 1448 هـ'}</div>
+                <div><strong style="color:#0B4F3E;">التاريخ /</strong> ${todayHijri}</div>
               </td>
             </tr>
           </table>
-          <table style="width: 100%; border-collapse: collapse; font-size: 11px; color: #1E293B; font-weight: 700;">
-            <tr>
-              <td style="text-align: right;">الموظف / <strong style="color: #0B4F3E;">${p.name}</strong> - ${p.role}</td>
-              <td style="text-align: left; color: #967214; font-weight: 800;">${pageSubtitle || 'ملف الإنجاز الوظيفي للكادر الإداري'}</td>
-            </tr>
-          </table>
-        </div>
-      `;
-    }
-
-    let _cachedDefaultLogoPng = '';
-    function getDefaultLogoPngDataUrl() {
-      if (_cachedDefaultLogoPng) return _cachedDefaultLogoPng;
-      try {
-        const canvas = document.createElement('canvas');
-        canvas.width = 160;
-        canvas.height = 160;
-        const ctx = canvas.getContext('2d');
-        ctx.fillStyle = '#FFFFFF';
-        ctx.fillRect(0, 0, 160, 160);
-
-        ctx.strokeStyle = '#C59B27';
-        ctx.lineWidth = 3.5;
-        ctx.setLineDash([5, 4]);
-        ctx.beginPath();
-        ctx.arc(80, 80, 72, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = '#EBF5F2';
-        ctx.strokeStyle = '#0B4F3E';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.arc(80, 80, 62, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.stroke();
-
-        ctx.strokeStyle = '#0B4F3E';
-        ctx.lineWidth = 4.5;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(80, 30);
-        ctx.lineTo(80, 86);
-        ctx.moveTo(80, 42);
-        ctx.quadraticCurveTo(60, 34, 46, 46);
-        ctx.moveTo(80, 42);
-        ctx.quadraticCurveTo(100, 34, 114, 46);
-        ctx.moveTo(80, 52);
-        ctx.quadraticCurveTo(60, 46, 48, 60);
-        ctx.moveTo(80, 52);
-        ctx.quadraticCurveTo(100, 46, 112, 60);
-        ctx.stroke();
-
-        ctx.strokeStyle = '#C59B27';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.moveTo(48, 100);
-        ctx.quadraticCurveTo(80, 82, 112, 100);
-        ctx.stroke();
-
-        ctx.fillStyle = '#0B4F3E';
-        ctx.beginPath();
-        ctx.moveTo(46, 112);
-        ctx.quadraticCurveTo(63, 106, 80, 115);
-        ctx.quadraticCurveTo(97, 106, 114, 112);
-        ctx.lineTo(114, 123);
-        ctx.quadraticCurveTo(97, 117, 80, 125);
-        ctx.quadraticCurveTo(63, 117, 46, 123);
-        ctx.closePath();
-        ctx.fill();
-
-        _cachedDefaultLogoPng = canvas.toDataURL('image/png');
-        return _cachedDefaultLogoPng;
-      } catch (e) {
-        return '';
-      }
-    }
-
-    function buildOfficialPrintDocumentHTML(mode = 'combined') {
-      const p = appState.profile;
-      const totalEvidence = appState.achievements.reduce((s, a) => s + (a.evidence?.length || 0), 0);
-
-      // Employee Info Table
-      const empInfoTableHtml = `
-        <div class="print-emp-table" style="width: 100%; border: 1.5px solid #0B4F3E; border-radius: 10px; overflow: hidden; margin: 0 0 14px 0; background: #FFFFFF; box-sizing: border-box;">
-          <div style="background: #0B4F3E; color: #FFFFFF; padding: 6px 12px; font-size: 12px; font-weight: 800; text-align: center;">
-            بيانات إنجازات الموظف
+          <div style="border-top:1.5px solid #0B4F3E; margin-top:8px; padding-top:6px; display:flex; justify-content:space-between; align-items:center; font-size:9.5pt;">
+            <div><strong style="color:#0B4F3E;">الموظف /</strong> ${p.name || '................................'} — ${p.role || 'مساعد إداري'}</div>
+            <div style="color:#967214; font-weight:800;">${subTitle}</div>
           </div>
-          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; font-size: 11px; margin: 0;">
-            <tr>
-              <td style="width: 50%; border-bottom: 1px solid #CBD5E1; border-left: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
-                <strong style="color: #06382B;">الاسم الرباعي /</strong> ${p.name}
-              </td>
-              <td style="width: 50%; border-bottom: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
-                <strong style="color: #06382B;">المسمى الوظيفي /</strong> ${p.role}
-              </td>
-            </tr>
-            <tr>
-              <td style="width: 50%; border-bottom: 1px solid #CBD5E1; border-left: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
-                <strong style="color: #06382B;">جهة العمل /</strong> ${p.workplace}
-              </td>
-              <td style="width: 50%; border-bottom: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
-                <strong style="color: #06382B;">الإدارة التعليمية /</strong> ${p.eduDept}
-              </td>
-            </tr>
-            <tr>
-              <td style="width: 50%; border-left: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
-                <strong style="color: #06382B;">مدير المدرسة /</strong> ${p.managerName}
-              </td>
-              <td style="width: 50%; padding: 6px 10px; text-align: right;">
-                <strong style="color: #06382B;">الإنجازات والشواهد /</strong> ${appState.achievements.length} إنجازات - ${totalEvidence} شواهد
-              </td>
-            </tr>
-          </table>
         </div>
       `;
+    }
 
-      // Official Ruled Signatures & Stamp Footer
-      const signFooterHtml = `
-        <div class="print-sign-box print-avoid-break" style="width: 100%; margin: 14px 0 0 0; border: 1.5px solid #0B4F3E; border-radius: 10px; overflow: hidden; background: #FFFFFF; box-sizing: border-box;">
-          <div style="background: #EBF5F2; text-align: center; font-size: 11.5px; font-weight: 800; color: #0B4F3E; padding: 6px 12px; border-bottom: 1.5px solid #0B4F3E;">
+    function buildEmployeeInfoTableHtml() {
+      const p = appState.profile;
+      const totalEv = appState.achievements.reduce((s, a) => s + (a.evidence?.length || 0), 0);
+      return `
+        <table style="width:100%; border-collapse:collapse; margin-bottom:14px; border:1.5px solid #0B4F3E; font-size:9.5pt;">
+          <tr>
+            <th colspan="2" style="background:#0B4F3E; color:#FFFFFF; padding:7px 10px; font-weight:800; font-size:10.5pt; text-align:center;">
+              بيانات إنجازات الموظف
+            </th>
+          </tr>
+          <tr>
+            <td style="width:50%; border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">الاسم الرباعي /</strong> ${p.name || '................................'}</td>
+            <td style="width:50%; border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">المسمى الوظيفي /</strong> ${p.role || 'مساعد إداري'}</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">جهة العمل /</strong> ${p.workplace || '................................'}</td>
+            <td style="border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">الإدارة التعليمية /</strong> ${p.eduDept || p.hdrLine3 || '................................'}</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">مدير المدرسة /</strong> ${p.managerName || '................................'}</td>
+            <td style="border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">الإنجازات والشواهد /</strong> ${appState.achievements.length} إنجازات - ${totalEv} شواهد</td>
+          </tr>
+        </table>
+      `;
+    }
+
+    function buildOfficialSignatureBlockHtml() {
+      const p = appState.profile;
+      return `
+        <div class="print-avoid-break" style="margin-top:16px; border:1.5px solid #0B4F3E; border-radius:12px; overflow:hidden; font-size:9.5pt;">
+          <div style="background:#EBF5F2; color:#06382B; font-weight:800; text-align:center; padding:5px 10px; border-bottom:1px solid #CBD5E1;">
             الاعتماد والتصديق الرسمي لملف الإنجاز الوظيفي
           </div>
-          <table style="width: 100%; table-layout: fixed; border-collapse: collapse; text-align: center; font-size: 11px; margin: 0;">
+          <table style="width:100%; border-collapse:collapse; text-align:center;">
             <tr>
-              <td style="width: 35%; vertical-align: top; padding: 10px 8px; border-left: 1px solid #CBD5E1;">
-                <div style="font-weight: 800; color: #1E293B; margin-bottom: 4px;">مُعد الملف - الموظف الإداري</div>
-                <div style="color: #0B4F3E; font-weight: 800; margin-bottom: 22px;">${p.name}</div>
-                <div style="color: #475569; font-size: 10.5px; font-weight: 700;">التوقيع / ....................................</div>
+              <td style="width:37%; padding:10px 8px; border-left:1px solid #CBD5E1;">
+                <div style="font-weight:800; color:#0F172A;">مُعد الملف - الموظف الإداري</div>
+                <div style="color:#0B4F3E; font-weight:800; margin-top:3px;">${p.name || '................................'}</div>
+                <div style="color:#64748B; margin-top:12px; font-size:8.5pt;">التوقيع / ..............................</div>
               </td>
-              <td style="width: 30%; vertical-align: middle; padding: 10px 8px; border-left: 1px solid #CBD5E1; background: #F8FAFC;">
-                <div style="width: 72px; height: 72px; border: 1.5px dashed #64748B; border-radius: 50%; margin: 0 auto; line-height: 70px; text-align: center; color: #64748B; font-size: 10.5px; font-weight: 800;">
+              <td style="width:26%; padding:10px 8px; border-left:1px solid #CBD5E1; vertical-align:middle;">
+                <div style="width:68px; height:68px; border:1.5px dashed #94A3B8; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; color:#94A3B8; font-size:8.5pt; font-weight:700;">
                   الختم الرسمي
                 </div>
               </td>
-              <td style="width: 35%; vertical-align: top; padding: 10px 8px;">
-                <div style="font-weight: 800; color: #1E293B; margin-bottom: 4px;">يُعتمد - مدير المدرسة</div>
-                <div style="color: #0B4F3E; font-weight: 800; margin-bottom: 22px;">${p.managerName}</div>
-                <div style="color: #475569; font-size: 10.5px; font-weight: 700;">التوقيع / ....................................</div>
+              <td style="width:37%; padding:10px 8px;">
+                <div style="font-weight:800; color:#0F172A;">يُعتمد - مدير المدرسة</div>
+                <div style="color:#0B4F3E; font-weight:800; margin-top:3px;">${p.managerName || '................................'}</div>
+                <div style="color:#64748B; margin-top:12px; font-size:8.5pt;">التوقيع / ..............................</div>
               </td>
             </tr>
           </table>
         </div>
       `;
+    }
 
-      // Each Achievement gets its OWN Independent Dedicated A4 Page (and when > 4 evidences, opens a new page with clear Section/Category continuation header)
-      const renderImageRows = (imgs, imgHeightPx = '160px') => {
-        if (!imgs || imgs.length === 0) return '';
-        if (imgs.length === 1) {
-          return `
-            <div class="print-avoid-break print-evidence-card" style="width: 100%; margin-bottom: 8px; page-break-inside: avoid; break-inside: avoid;">
-              <div style="border: 1px solid #CBD5E1; border-radius: 10px; padding: 6px; background: #F8FAFC; text-align: center;">
-                <img src="${imgs[0].dataUrl}" class="print-evidence-img" style="width: 100%; height: ${imgHeightPx}; object-fit: contain; border-radius: 6px; display: block; margin: 0 auto; background: #FFFFFF;" />
-                <div style="font-size: 10px; color: #475569; font-weight: 700; margin-top: 5px; word-break: break-word;">${imgs[0].name}</div>
-              </div>
+    function buildSummaryTablePages() {
+      const list = appState.achievements;
+      const totalEv = list.reduce((s, a) => s + (a.evidence?.length || 0), 0);
+      if (list.length === 0) {
+        return `
+          <div>
+            ${buildOfficialHeaderHtml('بيان حصر ملخص الإنجازات الإدارية')}
+            ${buildEmployeeInfoTableHtml()}
+            <div style="padding:24px; text-align:center; border:1px dashed #94A3B8; border-radius:12px; color:#64748B; font-weight:700;">
+              لا توجد إنجازات مسجلة حالياً في الملف.
             </div>
-          `;
-        }
-
-        const rows = [];
-        for (let r = 0; r < imgs.length; r += 2) {
-          const img1 = imgs[r];
-          const img2 = imgs[r + 1];
-          rows.push(`
-            <table class="print-avoid-break print-evidence-card" style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 6px; page-break-inside: avoid; break-inside: avoid;">
-              <tr>
-                <td style="width: 50%; vertical-align: top; padding: 3px; text-align: center;">
-                  <div style="border: 1px solid #CBD5E1; border-radius: 10px; padding: 6px; background: #F8FAFC;">
-                    <img src="${img1.dataUrl}" class="print-evidence-img" style="width: 100%; height: ${imgHeightPx}; object-fit: contain; border-radius: 6px; display: block; margin: 0 auto; background: #FFFFFF;" />
-                    <div style="font-size: 10px; color: #475569; font-weight: 700; margin-top: 4px; word-break: break-word;">${img1.name}</div>
-                  </div>
-                </td>
-                <td style="width: 50%; vertical-align: top; padding: 3px; text-align: center;">
-                  ${img2 ? `
-                    <div style="border: 1px solid #CBD5E1; border-radius: 10px; padding: 6px; background: #F8FAFC;">
-                      <img src="${img2.dataUrl}" class="print-evidence-img" style="width: 100%; height: ${imgHeightPx}; object-fit: contain; border-radius: 6px; display: block; margin: 0 auto; background: #FFFFFF;" />
-                      <div style="font-size: 10px; color: #475569; font-weight: 700; margin-top: 4px; word-break: break-word;">${img2.name}</div>
-                    </div>
-                  ` : ''}
-                </td>
-              </tr>
-            </table>
-          `);
-        }
-        return rows.join('');
-      };
-
-      const buildPerAchievementPages = () => {
-        if (appState.achievements.length === 0) {
-          return `
-            <div class="pdf-page-unit" style="width: 100%; background: #FFFFFF;">
-              ${buildCompactPageHeaderHTML('ملف الإنجاز الوظيفي للكادر الإداري')}
-              ${empInfoTableHtml}
-              <div style="text-align: center; padding: 30px; border: 1.5px dashed #CBD5E1; border-radius: 12px; color: #64748B; font-size: 13px; font-weight: 700;">
-                لا توجد إنجازات مسجلة حالياً في الملف.
-              </div>
-            </div>
-          `;
-        }
-
-        return appState.achievements.map((ach, idx) => {
-          const isFirstPage = idx === 0;
-          const evList = ach.evidence || [];
-          const images = evList.filter(e => e.type === 'image');
-          const pdfs = evList.filter(e => e.type === 'pdf');
-
-          const primaryImages = images.slice(0, 4);
-          const overflowImages = images.slice(4);
-          const primaryHeightPx = primaryImages.length === 1 ? '245px' : '158px';
-
-          let primaryImagesGrid = '';
-          if (primaryImages.length > 0) {
-            primaryImagesGrid = `
-              <div style="margin-top: 10px;">
-                <div class="print-avoid-break" style="font-size: 12px; font-weight: 800; color: #0B4F3E; margin-bottom: 6px; border-right: 3px solid #C59B27; padding-right: 6px; page-break-after: avoid; break-after: avoid;">
-                  الشواهد المصورة المرفقة - العدد (${images.length}) — المجال: ${ach.category}
-                </div>
-                ${renderImageRows(primaryImages, primaryHeightPx)}
-              </div>
-            `;
-          }
-
-          let pdfCards = '';
-          if (pdfs.length > 0) {
-            pdfCards = `
-              <div class="print-avoid-break" style="margin-top: 10px; width: 100%; page-break-inside: avoid; break-inside: avoid;">
-                ${pdfs.map(pdf => `
-                  <div style="display: inline-block; margin: 2px 4px; border: 1px solid #FECDD3; background: #FFF1F2; padding: 6px 12px; border-radius: 8px; font-size: 11px; color: #9F1239; font-weight: 700;">
-                    مرفق مستند PDF إلكتروني: ${pdf.name}
-                  </div>
-                `).join('')}
-              </div>
-            `;
-          }
-
-          // Continuation Page(s) if there are more than 4 images, chunked by 6 images per page with explicit Category & Achievement reference header
-          let overflowPagesHtml = '';
-          if (overflowImages.length > 0) {
-            const perContPage = 6;
-            for (let c = 0; c < overflowImages.length; c += perContPage) {
-              const chunk = overflowImages.slice(c, c + perContPage);
-              const contPageNum = Math.floor(c / perContPage) + 2;
-              overflowPagesHtml += `
-                <div class="pdf-page-unit print-page-break" style="width: 100%; background: #FFFFFF; padding-bottom: 8px; margin-top: 24px; padding-top: 18px; border-top: 2px dashed #CBD5E1;">
-                  <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
-                    ${buildCompactPageHeaderHTML(`ملحق شواهد الإنجاز رقم (${idx + 1}) — صفحة (${contPageNum})`)}
-                  </div>
-
-                  <div style="width: 100%; border: 1.5px solid #0B4F3E; border-radius: 12px; padding: 14px 16px; background: #FFFFFF; box-sizing: border-box;">
-                    <!-- Explicit Section & Category Identification Banner -->
-                    <div class="print-avoid-break" style="background: #EBF5F2; border: 1.5px solid #0B4F3E; border-right: 5px solid #C59B27; border-radius: 10px; padding: 10px 14px; margin-bottom: 12px; page-break-inside: avoid; break-inside: avoid;">
-                      <table style="width: 100%; border-collapse: collapse;">
-                        <tr>
-                          <td style="text-align: right; vertical-align: middle;">
-                            <div style="font-size: 11px; font-weight: 800; color: #0B4F3E; margin-bottom: 3px;">
-                              تابع للإنجاز رقم (#${idx + 1}) — القسم / المجال: <span style="color: #967214; text-decoration: underline;">${ach.category}</span>
-                            </div>
-                            <div style="font-size: 13.5px; font-weight: 900; color: #0F172A;">
-                              ${ach.title}
-                            </div>
-                          </td>
-                          <td style="text-align: left; vertical-align: middle; width: 170px;">
-                            <span style="display: inline-block; font-size: 11px; font-weight: 800; color: #FFFFFF; background: #0B4F3E; padding: 4px 10px; border-radius: 8px;">
-                              المجال: ${ach.category}
-                            </span>
-                          </td>
-                        </tr>
-                      </table>
-                    </div>
-
-                    <div class="print-avoid-break" style="font-size: 12px; font-weight: 800; color: #0B4F3E; margin-bottom: 8px; border-right: 3px solid #C59B27; padding-right: 6px;">
-                      تابع الشواهد المصورة التابعة لمجال (${ach.category}) — (${c + 5} إلى ${c + 4 + chunk.length} من إجمالي ${images.length})
-                    </div>
-
-                    ${renderImageRows(chunk, '155px')}
-                  </div>
-
-                  <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
-                    <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 10.5px; color: #64748B; font-weight: 700;">
-                      <tr>
-                        <td style="text-align: right;">الموظف: ${p.name} | المجال: ${ach.category}</td>
-                        <td style="text-align: left;">تابع شواهد إنجاز (${idx + 1}) — صفحة (${contPageNum})</td>
-                      </tr>
-                    </table>
-                  </div>
-                </div>
-              `;
-            }
-          }
-
-          return `
-            <div class="pdf-page-unit ${!isFirstPage ? 'print-page-break' : ''}" style="width: 100%; background: #FFFFFF; padding-bottom: 8px; ${!isFirstPage ? 'margin-top: 24px; padding-top: 18px; border-top: 2px dashed #CBD5E1;' : ''}">
-              <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
-                ${buildCompactPageHeaderHTML(`بطاقة توثيق إنجاز وظيفي - رقم (${idx + 1}) من (${appState.achievements.length})`)}
-                ${isFirstPage ? empInfoTableHtml : ''}
-              </div>
-
-              <div style="width: 100%; border: 1.5px solid #0B4F3E; border-radius: 12px; padding: 14px 16px; background: #FFFFFF; box-sizing: border-box;">
-                <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
-                  <table style="width: 100%; border-collapse: collapse; border-bottom: 1.5px solid #E2E8F0; margin-bottom: 10px;">
-                    <tr>
-                      <td style="text-align: right; vertical-align: middle; padding-bottom: 8px; font-size: 14.5px; font-weight: 900; color: #0B4F3E; line-height: 1.4;">
-                        <span style="background: #0B4F3E; color: #FFFFFF; padding: 2px 9px; border-radius: 6px; font-size: 12px; margin-left: 6px; display: inline-block;">إنجاز #${idx + 1}</span>
-                        ${ach.title}
-                      </td>
-                      <td style="text-align: left; vertical-align: middle; padding-bottom: 8px; width: 175px;">
-                        <span style="display: inline-block; font-size: 11px; font-weight: 800; color: #967214; background: #F8F1DC; border: 1px solid #E5C86B; padding: 4px 10px; border-radius: 8px;">
-                          ${ach.category}
-                        </span>
-                      </td>
-                    </tr>
-                  </table>
-
-                  <table style="width: 100%; table-layout: fixed; border-collapse: collapse; margin-bottom: 10px; font-size: 11px; border: 1px solid #CBD5E1; background: #F8FAFC;">
-                    <tr>
-                      <td style="width: 50%; border-bottom: 1px solid #CBD5E1; border-left: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
-                        <strong style="color: #06382B;">تاريخ التنفيذ /</strong> ${formatHijriNumericDate(ach.date)} (${formatHijriDate(ach.date)})
-                      </td>
-                      <td style="width: 50%; border-bottom: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
-                        <strong style="color: #06382B;">الفئة المستهدفة /</strong> ${ach.target}
-                      </td>
-                    </tr>
-                    <tr>
-                      <td style="width: 50%; border-left: 1px solid #CBD5E1; padding: 6px 10px; text-align: right;">
-                        <strong style="color: #06382B;">الساعات والجهد /</strong> ${ach.hours || 0} ساعات عمل
-                      </td>
-                      <td style="width: 50%; padding: 6px 10px; text-align: right;">
-                        <strong style="color: #06382B;">التصنيف والتكريم /</strong> ${ach.isInitiative ? 'مبادرة نوعية' : 'مهمة إدارية أساسية'}${ach.isThanks ? ' + خطاب شكر' : ''}
-                      </td>
-                    </tr>
-                  </table>
-
-                  <div style="background: #F8FAFC; border: 1px solid #E2E8F0; border-right: 4px solid #0B4F3E; border-radius: 8px; padding: 10px 12px; font-size: 12px; color: #1E293B; line-height: 1.75; text-align: justify;">
-                    <div style="font-weight: 800; color: #0B4F3E; margin-bottom: 3px;">الوصف التفصيلي ومؤشرات الأداء المتحققة /</div>
-                    <div>${ach.description}</div>
-                  </div>
-                </div>
-
-                ${primaryImagesGrid}
-                ${pdfCards}
-              </div>
-
-              <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
-                <table style="width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 10.5px; color: #64748B; font-weight: 700;">
-                  <tr>
-                    <td style="text-align: right;">الموظف / ${p.name}</td>
-                    <td style="text-align: left;">صفحة ${idx + 1} - ملف الإنجاز الوظيفي المعتمد</td>
-                  </tr>
-                </table>
-              </div>
-            </div>
-            ${overflowPagesHtml}
-          `;
-        }).join('');
-      };
-
-      // Summary Table Page (Ruled official table + Signatures, paginated cleanly with continuation header)
-      const buildSummaryPage = (forceNewPage = false) => {
-        const rowsPerPage = 8;
-        const list = Array.isArray(appState.achievements) ? appState.achievements : [];
-        const chunks = [];
-        if (list.length === 0) {
-          chunks.push([]);
-        } else {
-          for (let i = 0; i < list.length; i += rowsPerPage) {
-            chunks.push(list.slice(i, i + rowsPerPage));
-          }
-        }
-
-        const renderTableRowsHtml = (chunkList, startIndex) => {
-          if (!chunkList || chunkList.length === 0) {
-            return `<tr><td colspan="6" style="border: 1px solid #94A3B8; padding: 14px; text-align: center; color: #64748B;">لا توجد بيانات مسجلة</td></tr>`;
-          }
-          return chunkList.map((ach, idxInChunk) => {
-            const globalIndex = startIndex + idxInChunk;
-            const numericHijri = formatHijriNumericDate(ach.date);
-            return `
-              <tr style="background: ${globalIndex % 2 === 0 ? '#FFFFFF' : '#F8FAFC'};">
-                <td style="border: 1px solid #94A3B8; padding: 7px 5px; text-align: center; font-weight: 800; color: #0F172A;">${globalIndex + 1}</td>
-                <td style="border: 1px solid #94A3B8; padding: 7px 7px; text-align: right; font-weight: 800; color: #0F172A; line-height: 1.45; word-break: break-word;">${ach.title}</td>
-                <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 700; color: #0B4F3E; line-height: 1.4; word-break: break-word;">${ach.category}</td>
-                <td style="border: 1px solid #94A3B8; padding: 7px 5px; text-align: center; font-weight: 800; color: #1E293B; white-space: nowrap; direction: rtl;">${numericHijri}</td>
-                <td style="border: 1px solid #94A3B8; padding: 7px 6px; text-align: center; font-weight: 700; color: #334155; line-height: 1.4; word-break: break-word;">${ach.target}</td>
-                <td style="border: 1px solid #94A3B8; padding: 7px 5px; text-align: center; font-weight: 800; color: #0F172A; white-space: nowrap;">${ach.evidence?.length || 0} شواهد</td>
-              </tr>
-            `;
-          }).join('');
-        };
-
-        return chunks.map((chunk, chunkIdx) => {
-          const isContinuation = chunkIdx > 0;
-          const needPageBreak = forceNewPage || isContinuation;
-          const isLastChunk = chunkIdx === chunks.length - 1;
-          const startIdx = chunkIdx * rowsPerPage;
-          const fromRecord = startIdx + 1;
-          const toRecord = startIdx + chunk.length;
-
-          const continuationBanner = isContinuation ? `
-            <div class="print-avoid-break" style="background: #EBF5F2; border: 1.5px solid #0B4F3E; border-right: 5px solid #C59B27; border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; page-break-inside: avoid; break-inside: avoid;">
-              <table style="width: 100%; border-collapse: collapse;">
-                <tr>
-                  <td style="text-align: right; vertical-align: middle; font-size: 12px; font-weight: 900; color: #0B4F3E;">
-                    تابع لبيان حصر الإنجازات الإدارية (صفحة ${chunkIdx + 1} من ${chunks.length}) — السجلات (${fromRecord} إلى ${toRecord} من ${list.length})
-                  </td>
-                  <td style="text-align: left; vertical-align: middle; font-size: 11px; font-weight: 800; color: #967214;">
-                    القسم: ملخص الإنجازات الموثقة
-                  </td>
-                </tr>
-              </table>
-            </div>
-          ` : `
-            <div class="print-avoid-break" style="margin: 6px 0 10px 0; border-right: 4px solid #C59B27; padding-right: 8px; display: flex; justify-content: space-between; align-items: center;">
-              <span style="font-size: 13px; font-weight: 900; color: #0B4F3E;">بيان حصر الإنجازات الوظيفية للكادر الإداري</span>
-              <span style="font-size: 11px; font-weight: 700; color: #475569;">عدد السجلات / ${list.length}${chunks.length > 1 ? ` (صفحة 1 من ${chunks.length})` : ''}</span>
-            </div>
-          `;
-
-          return `
-            <div class="pdf-page-unit ${needPageBreak ? 'print-page-break' : ''}" style="width: 100%; background: #FFFFFF; ${needPageBreak ? 'margin-top: 24px; padding-top: 18px; border-top: 2px dashed #CBD5E1;' : ''}">
-              <div class="print-avoid-break" style="page-break-inside: avoid; break-inside: avoid;">
-                ${buildCompactPageHeaderHTML(isContinuation ? `تابع بيان حصر ملخص الإنجازات — صفحة (${chunkIdx + 1})` : 'بيان حصر ملخص الإنجازات الإدارية')}
-                ${(!forceNewPage && !isContinuation) ? empInfoTableHtml : ''}
-              </div>
-
-              ${continuationBanner}
-
-              <div style="width: 100%; overflow-x: auto;">
-                <table class="print-table" style="width: 100%; table-layout: fixed; border-collapse: collapse; border: 1.5px solid #0B4F3E; font-size: 10.5px; background: #FFFFFF;">
-                  <thead>
-                    <tr>
-                      <th style="width: 6%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">م</th>
-                      <th style="width: 31%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: right; font-weight: 800;">عنوان الإنجاز / المهمة</th>
-                      <th style="width: 20%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: center; font-weight: 800;">المجال</th>
-                      <th style="width: 14%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">تاريخ التنفيذ</th>
-                      <th style="width: 19%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 6px; text-align: center; font-weight: 800;">الفئة المستهدفة</th>
-                      <th style="width: 10%; background: #0B4F3E; color: #FFFFFF; border: 1px solid #06382B; padding: 8px 4px; text-align: center; font-weight: 800;">الشواهد</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${renderTableRowsHtml(chunk, startIdx)}
-                  </tbody>
-                  ${isLastChunk ? `
-                    <tfoot>
-                      <tr>
-                        <td colspan="5" style="background: #EBF5F2; color: #06382B; border: 1px solid #94A3B8; border-top: 1.5px solid #0B4F3E; padding: 7px 10px; text-align: right; font-weight: 800;">
-                          الإجمالي الكلي للإنجازات الموثقة (${list.length} إنجازات)
-                        </td>
-                        <td style="background: #EBF5F2; color: #06382B; border: 1px solid #94A3B8; border-top: 1.5px solid #0B4F3E; padding: 7px 6px; text-align: center; font-weight: 900;">
-                          ${totalEvidence}
-                        </td>
-                      </tr>
-                    </tfoot>
-                  ` : ''}
-                </table>
-              </div>
-
-              ${isLastChunk ? signFooterHtml : ''}
-            </div>
-          `;
-        }).join('');
-      };
-
-      if (mode === 'table') {
-        return buildSummaryPage(false);
-      } else if (mode === 'full') {
-        return buildPerAchievementPages() + signFooterHtml;
-      } else {
-        return buildPerAchievementPages() + buildSummaryPage(true);
+            ${buildOfficialSignatureBlockHtml()}
+          </div>
+        `;
       }
+
+      const ROWS_PER_FIRST_PAGE = 7;
+      const ROWS_PER_NEXT_PAGE = 10;
+      const chunks = [];
+      chunks.push(list.slice(0, ROWS_PER_FIRST_PAGE));
+      for (let i = ROWS_PER_FIRST_PAGE; i < list.length; i += ROWS_PER_NEXT_PAGE) {
+        chunks.push(list.slice(i, i + ROWS_PER_NEXT_PAGE));
+      }
+
+      let globalRowIndex = 0;
+      return chunks.map((chunk, pageIdx) => {
+        const isFirst = pageIdx === 0;
+        const isLast = pageIdx === chunks.length - 1;
+        const subTitle = isFirst
+          ? 'بيان حصر ملخص الإنجازات الإدارية'
+          : `تابع لبيان حصر الإنجازات الإدارية (صفحة ${pageIdx + 1} من ${chunks.length})`;
+
+        const rowsHtml = chunk.map(ach => {
+          globalRowIndex += 1;
+          const evCount = ach.evidence?.length || 0;
+          return `
+            <tr>
+              <td style="text-align:center; font-weight:800;">${globalRowIndex}</td>
+              <td style="font-weight:800; color:#0F172A;">${ach.title}</td>
+              <td style="text-align:center; color:#0B4F3E; font-weight:700;">${ach.category}</td>
+              <td style="text-align:center; font-weight:700; white-space:nowrap;">${formatHijriNumericDate(ach.date)}</td>
+              <td style="text-align:center;">${ach.target}</td>
+              <td style="text-align:center; font-weight:800; white-space:nowrap;">${evCount} شواهد</td>
+            </tr>
+          `;
+        }).join('');
+
+        return `
+          <div class="${isFirst ? '' : 'print-page-break'}" style="${isFirst ? '' : 'margin-top:22px; padding-top:16px; border-top:2px dashed #CBD5E1;'}">
+            ${buildOfficialHeaderHtml(subTitle)}
+            ${isFirst ? buildEmployeeInfoTableHtml() : ''}
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:9.5pt;">
+              <strong style="color:#0B4F3E; border-right:3px solid #C59B27; padding-right:8px;">
+                ${isFirst ? 'بيان حصر الإنجازات الوظيفية للكادر الإداري' : 'تابع بيان حصر الإنجازات الوظيفية للكادر الإداري'}
+              </strong>
+              <span style="color:#64748B; font-weight:700;">عدد السجلات / ${list.length}</span>
+            </div>
+            <table class="print-table" style="width:100%; border-collapse:collapse; border:1.5px solid #0B4F3E; font-size:9.2pt;">
+              <thead>
+                <tr style="background:#0B4F3E; color:#FFFFFF;">
+                  <th style="width:6%; padding:7px 4px; text-align:center;">م</th>
+                  <th style="width:32%; padding:7px 6px; text-align:right;">عنوان الإنجاز / المهمة</th>
+                  <th style="width:19%; padding:7px 6px; text-align:center;">المجال</th>
+                  <th style="width:15%; padding:7px 4px; text-align:center;">تاريخ التنفيذ</th>
+                  <th style="width:18%; padding:7px 6px; text-align:center;">الفئة المستهدفة</th>
+                  <th style="width:10%; padding:7px 4px; text-align:center;">الشواهد</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${rowsHtml}
+              </tbody>
+              ${isLast ? `
+              <tfoot>
+                <tr style="background:#EBF5F2; color:#06382B; font-weight:800;">
+                  <td colspan="5" style="padding:7px 10px; text-align:left;">الإجمالي الكلي للإنجازات الموثقة (${list.length} إنجازات)</td>
+                  <td style="padding:7px 4px; text-align:center;">${totalEv}</td>
+                </tr>
+              </tfoot>` : ''}
+            </table>
+            ${isLast ? buildOfficialSignatureBlockHtml() : ''}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function buildPerAchievementPages(startWithBreak = false) {
+      const list = appState.achievements;
+      if (list.length === 0) return '';
+      return list.map((ach, idx) => {
+        const images = (ach.evidence || []).filter(e => e.type === 'image');
+        const pdfs = (ach.evidence || []).filter(e => e.type === 'pdf');
+        const imgsHtml = images.length > 0
+          ? `<div style="display:grid; grid-template-columns:${images.length === 1 ? '1fr' : '1fr 1fr'}; gap:10px; margin-top:10px;">
+              ${images.map(img => `
+                <div class="print-evidence-card" style="border:1px solid #CBD5E1; border-radius:10px; padding:6px; background:#F8FAFC; text-align:center;">
+                  <img src="${img.dataUrl}" alt="${img.name}" class="print-evidence-img" style="width:100%; max-height:220px; object-fit:contain; border-radius:6px;" />
+                  <div style="font-size:8.5pt; color:#475569; font-weight:700; margin-top:4px;">${img.name}</div>
+                </div>
+              `).join('')}
+            </div>`
+          : '';
+        const pdfsHtml = pdfs.length > 0
+          ? `<div style="margin-top:8px; font-size:9pt; color:#9F1239; font-weight:700;">مرفقات PDF: ${pdfs.map(x => x.name).join(' ، ')}</div>`
+          : '';
+
+        return `
+          <div class="${(idx === 0 && !startWithBreak) ? '' : 'print-page-break'}" style="${(idx === 0 && !startWithBreak) ? '' : 'margin-top:24px; padding-top:16px; border-top:2px dashed #CBD5E1;'}">
+            ${buildOfficialHeaderHtml(`بطاقة توثيق إنجاز وظيفي - رقم (${idx + 1}) من (${list.length})`)}
+            ${idx === 0 ? buildEmployeeInfoTableHtml() : ''}
+            <div style="border:1.5px solid #0B4F3E; border-radius:12px; padding:12px 14px; background:#FFFFFF;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #E2E8F0; padding-bottom:6px;">
+                <span style="background:#EBF5F2; color:#0B4F3E; padding:3px 10px; border-radius:20px; font-size:9pt; font-weight:800;">${ach.category}</span>
+                <span style="font-size:9pt; color:#475569; font-weight:700;">تاريخ التنفيذ: ${formatHijriNumericDate(ach.date)}</span>
+              </div>
+              <h3 style="font-size:12pt; font-weight:900; color:#0F172A; margin:0 0 6px 0;">${ach.title}</h3>
+              <p style="font-size:9.8pt; color:#334155; line-height:1.65; margin:0 0 8px 0;">${ach.description}</p>
+              <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:6px 10px; font-size:9pt; color:#334155; display:flex; justify-content:space-between;">
+                <span><strong>الفئة المستهدفة:</strong> ${ach.target}</span>
+                <span><strong>الساعات / الجهد:</strong> ${ach.hours || 0} ساعات</span>
+              </div>
+              ${imgsHtml}
+              ${pdfsHtml}
+            </div>
+            ${buildOfficialSignatureBlockHtml()}
+          </div>
+        `;
+      }).join('');
     }
 
     function openPrintPreviewModal(mode = 'combined') {
-      const resolvedMode = (mode === 'full') ? 'combined' : mode;
-      appState.currentPrintMode = resolvedMode;
-      const html = buildOfficialPrintDocumentHTML(resolvedMode);
-      document.getElementById('a4-preview-sheet').innerHTML = html;
-      document.getElementById('print-area').innerHTML = `<div class="a4-sheet">${html}</div>`;
-      updatePrintModeButtons(resolvedMode);
-      showModal('print-preview-modal');
+      try {
+        appState.currentPrintMode = (!mode || mode === 'full') ? 'combined' : mode;
+        renderPrintPreviewContent();
+        showModal('print-preview-modal');
+      } catch (err) {
+        console.error('Print preview error:', err);
+        showToast('حدث خطأ أثناء تجهيز معاينة الطباعة', 'error');
+      }
     }
 
     function switchPrintPreviewMode(mode) {
       appState.currentPrintMode = mode;
-      const html = buildOfficialPrintDocumentHTML(mode);
-      document.getElementById('a4-preview-sheet').innerHTML = html;
-      document.getElementById('print-area').innerHTML = `<div class="a4-sheet">${html}</div>`;
-      updatePrintModeButtons(mode);
+      renderPrintPreviewContent();
     }
 
-    function updatePrintModeButtons(mode) {
-      const btnCombined = document.getElementById('btn-mode-combined');
-      const btnFull = document.getElementById('btn-mode-full');
-      const btnTable = document.getElementById('btn-mode-table');
-      if (!btnFull || !btnTable || !btnCombined) return;
-      const activeCls = 'px-2.5 py-1.5 rounded-lg bg-moe-gold text-slate-950 font-extrabold transition cursor-pointer';
-      const inactiveCls = 'px-2.5 py-1.5 rounded-lg text-white hover:bg-white/10 transition cursor-pointer';
-      btnCombined.className = mode === 'combined' ? activeCls : inactiveCls;
-      btnFull.className = mode === 'full' ? activeCls : inactiveCls;
-      btnTable.className = mode === 'table' ? activeCls : inactiveCls;
+    function renderPrintPreviewContent() {
+      const mode = appState.currentPrintMode || 'combined';
+      ['combined', 'full', 'table'].forEach(m => {
+        const btn = document.getElementById('btn-mode-' + m);
+        if (btn) {
+          if (m === mode) {
+            btn.className = 'px-2.5 py-1.5 rounded-lg bg-moe-gold text-slate-950 font-extrabold transition cursor-pointer';
+          } else {
+            btn.className = 'px-2.5 py-1.5 rounded-lg text-white hover:bg-white/10 transition cursor-pointer';
+          }
+        }
+      });
+
+      let html = '';
+      if (mode === 'table') {
+        html = buildSummaryTablePages();
+      } else if (mode === 'full') {
+        html = buildPerAchievementPages(false);
+      } else {
+        html = buildSummaryTablePages() + buildPerAchievementPages(true);
+      }
+
+      const previewSheet = document.getElementById('a4-preview-sheet');
+      const printArea = document.getElementById('print-area');
+      if (previewSheet) previewSheet.innerHTML = html;
+      if (printArea) printArea.innerHTML = `<div class="a4-sheet">${html}</div>`;
     }
 
     function executeStandardPrintDialog() {
-      const innerHtml = buildOfficialPrintDocumentHTML(appState.currentPrintMode);
+      renderPrintPreviewContent();
       const printArea = document.getElementById('print-area');
-      printArea.innerHTML = `<div class="a4-sheet">${innerHtml}</div>`;
-
-      // Temporarily hide modal backdrop cleanly while invoking native browser/OS print dialog
-      const backdrop = document.getElementById('modal-backdrop');
-      const wasOpen = backdrop && !backdrop.classList.contains('hidden');
-      if (wasOpen) backdrop.classList.add('hidden');
-
+      if (printArea) {
+        printArea.style.display = 'block';
+      }
       setTimeout(() => {
-        try {
-          window.focus();
-          window.print();
-        } catch (err) {
-          showToast('يرجى استخدام اختصار Ctrl+P للطباعة أو الحفظ كـ PDF', 'info');
-        } finally {
-          if (wasOpen && backdrop) {
-            setTimeout(() => backdrop.classList.remove('hidden'), 300);
-          }
-        }
-      }, 120);
+        window.print();
+        setTimeout(() => {
+          if (printArea) printArea.style.display = '';
+        }, 500);
+      }, 150);
     }
 
     /*************************************************************************
-     * 11. MODALS & TOAST HELPERS
+     * 11. MODALS, INDEPENDENT CONFIRMATION DIALOG & TOAST HELPERS
      *************************************************************************/
-    function showModal(modalId) {
+    function hideModalBackdropOnly() {
       const backdrop = document.getElementById('modal-backdrop');
-      ['profile-modal', 'achievement-modal', 'print-preview-modal', 'viewer-modal', 'confirm-modal', 'categories-modal'].forEach(id => {
+      if (backdrop) {
+        backdrop.classList.add('hidden');
+        backdrop.classList.remove('flex');
+        backdrop.style.setProperty('display', 'none', 'important');
+      }
+      ['profile-modal', 'achievement-modal', 'print-preview-modal', 'viewer-modal', 'categories-modal'].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
+        if (el) {
+          el.classList.add('hidden');
+          el.style.setProperty('display', 'none', 'important');
+        }
       });
-      backdrop.classList.remove('hidden');
+    }
+
+    function showModal(modalId) {
+      closeConfirmOverlay();
+      const backdrop = document.getElementById('modal-backdrop');
+      ['profile-modal', 'achievement-modal', 'print-preview-modal', 'viewer-modal', 'categories-modal'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.add('hidden');
+          el.style.setProperty('display', 'none', 'important');
+        }
+      });
+      if (backdrop) {
+        backdrop.classList.remove('hidden');
+        backdrop.classList.add('flex');
+        backdrop.style.setProperty('display', 'flex', 'important');
+      }
       const target = document.getElementById(modalId);
-      if (target) target.classList.remove('hidden');
+      if (target) {
+        target.classList.remove('hidden');
+        target.style.setProperty('display', modalId === 'print-preview-modal' ? 'flex' : 'block', 'important');
+      }
     }
 
     function closeAllModals() {
-      document.getElementById('modal-backdrop').classList.add('hidden');
-      ['profile-modal', 'achievement-modal', 'print-preview-modal', 'viewer-modal', 'confirm-modal', 'categories-modal'].forEach(id => {
-        const el = document.getElementById(id);
-        if (el) el.classList.add('hidden');
+      closeConfirmOverlay();
+      hideModalBackdropOnly();
+    }
+
+    function closeConfirmOverlay() {
+      const overlay = document.getElementById('confirm-overlay');
+      if (overlay) {
+        overlay.style.setProperty('display', 'none', 'important');
+      }
+    }
+
+    function openConfirmModal(title, message, onConfirmCallback, confirmBtnText = 'نعم، حذف') {
+      hideModalBackdropOnly();
+      const overlay = document.getElementById('confirm-overlay');
+      const titleEl = document.getElementById('confirm-title');
+      const msgEl = document.getElementById('confirm-message');
+      const actionsBox = document.getElementById('confirm-actions-box');
+
+      if (!overlay || !actionsBox) return;
+
+      if (titleEl) titleEl.textContent = title;
+      if (msgEl) msgEl.textContent = message;
+
+      actionsBox.innerHTML = '';
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer';
+      cancelBtn.textContent = 'إلغاء';
+      cancelBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeConfirmOverlay();
       });
-      appState.returnToAchievementModal = false;
-      const viewerContent = document.getElementById('viewer-content');
-      if (viewerContent) viewerContent.innerHTML = '';
+
+      const yesBtn = document.createElement('button');
+      yesBtn.type = 'button';
+      yesBtn.className = 'px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-soft transition cursor-pointer';
+      yesBtn.textContent = confirmBtnText;
+      yesBtn.addEventListener('click', async function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        closeConfirmOverlay();
+        if (typeof onConfirmCallback === 'function') {
+          await onConfirmCallback();
+        }
+      });
+
+      actionsBox.appendChild(cancelBtn);
+      actionsBox.appendChild(yesBtn);
+
+      overlay.onclick = function (e) {
+        if (e.target === overlay) closeConfirmOverlay();
+      };
+
+      overlay.style.setProperty('display', 'flex', 'important');
     }
 
-    function openConfirmModal(title, message, onConfirmCallback) {
-      document.getElementById('confirm-title').textContent = title;
-      document.getElementById('confirm-message').textContent = message;
-      document.getElementById('confirm-yes-btn').onclick = onConfirmCallback;
-      showModal('confirm-modal');
-    }
-
-    function showToast(message, type = 'success') {
+    function showToast(message, type = 'info') {
       const container = document.getElementById('toast-container');
       if (!container) return;
-      const toast = document.createElement('div');
-      const styles = {
+      const colors = {
         success: 'bg-moe-dark text-white border-moe-gold',
         error: 'bg-rose-700 text-white border-rose-400',
-        info: 'bg-slate-800 text-white border-slate-600'
+        info: 'bg-slate-900 text-white border-slate-700'
       };
       const icons = {
-        success: 'fa-circle-check text-moe-gold',
+        success: 'fa-circle-check text-moe-goldLight',
         error: 'fa-circle-exclamation text-rose-200',
         info: 'fa-circle-info text-sky-300'
       };
-      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold animate-card ${styles[type] || styles.success}`;
-      toast.innerHTML = `<i class="fa-solid ${icons[type]}"></i><span>${message}</span>`;
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-bold animate-card ${colors[type] || colors.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info} text-base shrink-0"></i><span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = '0';
-        toast.style.transform = 'translateY(8px)';
-        toast.style.transition = 'all 0.3s ease';
-        setTimeout(() => toast.remove(), 300);
-      }, 3200);
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 3000);
     }
 
     /*************************************************************************
@@ -2954,7 +2770,7 @@
         const lsProfile = localStorage.getItem('MOE_PORTFOLIO_profile');
         if (lsProfile) {
           const parsedP = JSON.parse(lsProfile);
-          if (parsedP && parsedP.name) appState.profile = { ...appState.profile, ...parsedP };
+          if (parsedP && typeof parsedP === 'object') appState.profile = { ...appState.profile, ...parsedP };
         }
         const lsCats = localStorage.getItem('MOE_PORTFOLIO_categories');
         if (lsCats) {
@@ -2962,6 +2778,14 @@
           if (Array.isArray(parsedC) && parsedC.length > 0) {
             appState.categories = parsedC;
           }
+        }
+        const lsCleared = localStorage.getItem('MOE_PORTFOLIO_user_explicitly_cleared');
+        const lsAch = localStorage.getItem('MOE_PORTFOLIO_achievements');
+        if (lsCleared === 'true') {
+          appState.achievements = [];
+        } else if (lsAch) {
+          const parsedA = JSON.parse(lsAch);
+          if (Array.isArray(parsedA)) appState.achievements = parsedA;
         }
       } catch (e) {}
 
@@ -2980,7 +2804,7 @@
           updateSaveIndicator('saved');
 
           const savedProfile = await HybridStorage.get('profile');
-          if (savedProfile && savedProfile.name) {
+          if (savedProfile && typeof savedProfile === 'object') {
             appState.profile = { ...appState.profile, ...savedProfile };
           } else {
             await HybridStorage.set('profile', appState.profile);
@@ -2996,8 +2820,11 @@
 
           const savedAchievements = await HybridStorage.get('achievements');
           const userClearedFlag = await HybridStorage.get('user_explicitly_cleared');
+          const lsClearedFlag = localStorage.getItem('MOE_PORTFOLIO_user_explicitly_cleared') === 'true';
 
-          if (Array.isArray(savedAchievements) && savedAchievements.length > 0) {
+          if (userClearedFlag === true || lsClearedFlag) {
+            appState.achievements = [];
+          } else if (Array.isArray(savedAchievements) && savedAchievements.length > 0) {
             // Auto-upgrade any legacy SVG data URLs to crisp native PNGs for guaranteed PDF rendering
             const upgraded = savedAchievements.map(ach => ({
               ...ach,
@@ -3013,8 +2840,6 @@
             }));
             appState.achievements = upgraded;
             await HybridStorage.set('achievements', upgraded);
-          } else if (userClearedFlag === true && Array.isArray(savedAchievements)) {
-            appState.achievements = [];
           } else {
             // Self-healing: restore default achievements if empty/corrupted from older version
             appState.achievements = getDefaultDemoAchievements();
