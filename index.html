@@ -2348,44 +2348,49 @@
     }
 
     /*************************************************************************
-     * 10. OFFICIAL A4 PRINT PREVIEW & DIRECT REAL PDF GENERATION (NO BLANK PAGES)
+     * 10. OFFICIAL A4 PRINT ENGINE (EXACT MATCH TO REFERENCE PDF LAYOUT)
      *************************************************************************/
+    function getOfficialMoeLogoSvg(size = 86) {
+      return `<svg viewBox="0 0 120 120" style="width:${size}px; height:${size}px; display:block; margin:0 auto;">
+        <circle cx="60" cy="60" r="54" fill="none" stroke="#C59B27" stroke-width="2.5" stroke-dasharray="4 3"/>
+        <circle cx="60" cy="60" r="47" fill="#EBF5F2" stroke="#0B4F3E" stroke-width="2"/>
+        <path d="M60 22 L60 65 M60 30 C48 24 38 28 34 34 M60 30 C72 24 82 28 86 34 M60 37 C46 33 38 39 35 45 M60 37 C74 33 82 39 85 45" stroke="#0B4F3E" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M36 76 Q60 62 84 76 M84 76 Q60 62 36 76" stroke="#C59B27" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+        <path d="M34 85 Q47 81 60 87 Q73 81 86 85 L86 93 Q73 89 60 94 Q47 89 34 93 Z" fill="#0B4F3E"/>
+      </svg>`;
+    }
+
     function buildOfficialHeaderHtml(subTitle = 'بيان حصر ملخص الإنجازات الإدارية') {
       const p = appState.profile;
       const todayHijri = formatHijriDate(new Date().toISOString().slice(0, 10));
       const logoHtml = p.customLogo
-        ? `<img src="${p.customLogo}" alt="شعار" style="width:90px; height:90px; object-fit:contain; display:block; margin:0 auto;" />`
-        : `<svg viewBox="0 0 120 120" style="width:90px; height:90px; display:block; margin:0 auto;">
-            <circle cx="60" cy="60" r="54" fill="none" stroke="#C59B27" stroke-width="2.5" stroke-dasharray="4 3"/>
-            <circle cx="60" cy="60" r="47" fill="#EBF5F2" stroke="#0B4F3E" stroke-width="2"/>
-            <path d="M60 22 L60 65 M60 30 C48 24 38 28 34 34 M60 30 C72 24 82 28 86 34 M60 37 C46 33 38 39 35 45 M60 37 C74 33 82 39 85 45" stroke="#0B4F3E" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-            <path d="M36 76 Q60 62 84 76 M84 76 Q60 62 36 76" stroke="#C59B27" stroke-width="3.2" stroke-linecap="round" fill="none"/>
-            <path d="M34 85 Q47 81 60 87 Q73 81 86 85 L86 93 Q73 89 60 94 Q47 89 34 93 Z" fill="#0B4F3E"/>
-          </svg>`;
+        ? `<img src="${p.customLogo}" alt="شعار" style="width:86px; height:86px; object-fit:contain; display:block; margin:0 auto;" />`
+        : getOfficialMoeLogoSvg(86);
 
       return `
-        <div style="border:2px solid #0B4F3E; border-radius:14px; padding:12px 16px; margin-bottom:14px; background:#FFFFFF;">
-          <div style="height:4px; background:linear-gradient(135deg,#C59B27,#DFBC58,#967214); border-radius:4px; margin-bottom:10px;"></div>
+        <div style="border:2px solid #0B4F3E; border-radius:14px; padding:10px 14px; margin-bottom:10px; background:#FFFFFF;">
+          <div style="height:4px; background:linear-gradient(135deg,#C59B27,#DFBC58,#967214); border-radius:4px; margin-bottom:8px;"></div>
           <table style="width:100%; border-collapse:collapse; table-layout:fixed;">
             <tr>
-              <td style="width:42%; text-align:right; vertical-align:middle;">
-                <div style="display:inline-block; text-align:center; font-family:'Tajawal','Cairo',sans-serif; font-weight:800; font-size:11pt; line-height:1.45; color:#0F172A;">
+              <td style="width:44%; text-align:right; vertical-align:middle;">
+                <div style="display:inline-block; text-align:center; font-family:'Tajawal','Cairo',sans-serif; font-weight:800; font-size:10.5pt; line-height:1.4; color:#0F172A;">
                   <div>${p.hdrLine1 || 'المملكة العربية السعودية'}</div>
                   <div>${p.hdrLine2 || 'وزارة التعليم'}</div>
-                  <div>${p.hdrLine3 || 'الإدارة العامة للتعليم'}</div>
+                  <div>${p.hdrLine3 || 'الإدارة العامة للتعليم بمنطقة نجران'}</div>
+                  ${p.workplace ? `<div style="font-size:9.5pt; color:#0B4F3E; margin-top:1px;">${p.workplace}</div>` : ''}
                 </div>
               </td>
-              <td style="width:22%; text-align:center; vertical-align:middle;">
+              <td style="width:20%; text-align:center; vertical-align:middle;">
                 ${logoHtml}
               </td>
-              <td style="width:36%; text-align:left; vertical-align:middle; font-size:9.5pt; color:#334155; line-height:1.6;">
+              <td style="width:36%; text-align:left; vertical-align:middle; font-size:9pt; color:#334155; line-height:1.6;">
                 <div><strong style="color:#0B4F3E;">العام الدراسي /</strong> ${p.academicYear || '1447 - 1448 هـ'}</div>
                 <div><strong style="color:#0B4F3E;">التاريخ /</strong> ${todayHijri}</div>
               </td>
             </tr>
           </table>
-          <div style="border-top:1.5px solid #0B4F3E; margin-top:8px; padding-top:6px; display:flex; justify-content:space-between; align-items:center; font-size:9.5pt;">
-            <div><strong style="color:#0B4F3E;">الموظف /</strong> ${p.name || '................................'} — ${p.role || 'مساعد إداري'}</div>
+          <div style="border-top:1.5px solid #0B4F3E; margin-top:7px; padding-top:5px; display:flex; justify-content:space-between; align-items:center; font-size:9pt;">
+            <div><strong style="color:#0B4F3E;">الموظف /</strong> ${p.name || '................................'} - ${p.role || 'مساعد إداري'}</div>
             <div style="color:#967214; font-weight:800;">${subTitle}</div>
           </div>
         </div>
@@ -2396,32 +2401,41 @@
       const p = appState.profile;
       const totalEv = appState.achievements.reduce((s, a) => s + (a.evidence?.length || 0), 0);
       return `
-        <table style="width:100%; border-collapse:collapse; margin-bottom:14px; border:1.5px solid #0B4F3E; font-size:9.5pt;">
+        <table style="width:100%; border-collapse:collapse; margin-bottom:10px; border:1.5px solid #0B4F3E; font-size:9pt;">
           <tr>
-            <th colspan="2" style="background:#0B4F3E; color:#FFFFFF; padding:7px 10px; font-weight:800; font-size:10.5pt; text-align:center;">
+            <th colspan="2" style="background:#0B4F3E; color:#FFFFFF; padding:5px 10px; font-weight:800; font-size:10pt; text-align:center;">
               بيانات إنجازات الموظف
             </th>
           </tr>
           <tr>
-            <td style="width:50%; border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">الاسم الرباعي /</strong> ${p.name || '................................'}</td>
-            <td style="width:50%; border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">المسمى الوظيفي /</strong> ${p.role || 'مساعد إداري'}</td>
+            <td style="width:50%; border:1px solid #CBD5E1; padding:5px 10px;"><strong style="color:#0B4F3E;">الاسم الرباعي /</strong> ${p.name || '................................'}</td>
+            <td style="width:50%; border:1px solid #CBD5E1; padding:5px 10px;"><strong style="color:#0B4F3E;">المسمى الوظيفي /</strong> ${p.role || 'مساعد إداري'}</td>
           </tr>
           <tr>
-            <td style="border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">جهة العمل /</strong> ${p.workplace || '................................'}</td>
-            <td style="border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">الإدارة التعليمية /</strong> ${p.eduDept || p.hdrLine3 || '................................'}</td>
+            <td style="border:1px solid #CBD5E1; padding:5px 10px;"><strong style="color:#0B4F3E;">جهة العمل /</strong> ${p.workplace || '................................'}</td>
+            <td style="border:1px solid #CBD5E1; padding:5px 10px;"><strong style="color:#0B4F3E;">الإدارة التعليمية /</strong> ${p.eduDept || p.hdrLine3 || '................................'}</td>
           </tr>
           <tr>
-            <td style="border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">مدير المدرسة /</strong> ${p.managerName || '................................'}</td>
-            <td style="border:1px solid #CBD5E1; padding:6px 10px;"><strong style="color:#0B4F3E;">الإنجازات والشواهد /</strong> ${appState.achievements.length} إنجازات - ${totalEv} شواهد</td>
+            <td style="border:1px solid #CBD5E1; padding:5px 10px;"><strong style="color:#0B4F3E;">مدير المدرسة /</strong> ${p.managerName || '................................'}</td>
+            <td style="border:1px solid #CBD5E1; padding:5px 10px;"><strong style="color:#0B4F3E;">الإنجازات والشواهد /</strong> ${appState.achievements.length} إنجازات - ${totalEv} شواهد</td>
           </tr>
         </table>
+      `;
+    }
+
+    function buildCompactPageFooterHtml(leftText, rightText) {
+      return `
+        <div style="margin-top:8px; padding-top:5px; border-top:1px solid #CBD5E1; display:flex; justify-content:space-between; align-items:center; font-size:8.5pt; color:#475569; font-weight:700;">
+          <div>${rightText}</div>
+          <div>${leftText}</div>
+        </div>
       `;
     }
 
     function buildOfficialSignatureBlockHtml() {
       const p = appState.profile;
       return `
-        <div class="print-avoid-break" style="margin-top:16px; border:1.5px solid #0B4F3E; border-radius:12px; overflow:hidden; font-size:9.5pt;">
+        <div class="print-avoid-break" style="margin-top:14px; border:1.5px solid #0B4F3E; border-radius:12px; overflow:hidden; font-size:9.5pt;">
           <div style="background:#EBF5F2; color:#06382B; font-weight:800; text-align:center; padding:5px 10px; border-bottom:1px solid #CBD5E1;">
             الاعتماد والتصديق الرسمي لملف الإنجاز الوظيفي
           </div>
@@ -2430,17 +2444,17 @@
               <td style="width:37%; padding:10px 8px; border-left:1px solid #CBD5E1;">
                 <div style="font-weight:800; color:#0F172A;">مُعد الملف - الموظف الإداري</div>
                 <div style="color:#0B4F3E; font-weight:800; margin-top:3px;">${p.name || '................................'}</div>
-                <div style="color:#64748B; margin-top:12px; font-size:8.5pt;">التوقيع / ..............................</div>
+                <div style="color:#64748B; margin-top:14px; font-size:8.5pt;">التوقيع / ..............................</div>
               </td>
               <td style="width:26%; padding:10px 8px; border-left:1px solid #CBD5E1; vertical-align:middle;">
-                <div style="width:68px; height:68px; border:1.5px dashed #94A3B8; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; color:#94A3B8; font-size:8.5pt; font-weight:700;">
+                <div style="width:66px; height:66px; border:1.5px dashed #94A3B8; border-radius:50%; margin:0 auto; display:flex; align-items:center; justify-content:center; color:#94A3B8; font-size:8.5pt; font-weight:700;">
                   الختم الرسمي
                 </div>
               </td>
               <td style="width:37%; padding:10px 8px;">
                 <div style="font-weight:800; color:#0F172A;">يُعتمد - مدير المدرسة</div>
                 <div style="color:#0B4F3E; font-weight:800; margin-top:3px;">${p.managerName || '................................'}</div>
-                <div style="color:#64748B; margin-top:12px; font-size:8.5pt;">التوقيع / ..............................</div>
+                <div style="color:#64748B; margin-top:14px; font-size:8.5pt;">التوقيع / ..............................</div>
               </td>
             </tr>
           </table>
@@ -2464,12 +2478,10 @@
         `;
       }
 
-      const ROWS_PER_FIRST_PAGE = 7;
-      const ROWS_PER_NEXT_PAGE = 10;
+      const ROWS_PER_PAGE = 10;
       const chunks = [];
-      chunks.push(list.slice(0, ROWS_PER_FIRST_PAGE));
-      for (let i = ROWS_PER_FIRST_PAGE; i < list.length; i += ROWS_PER_NEXT_PAGE) {
-        chunks.push(list.slice(i, i + ROWS_PER_NEXT_PAGE));
+      for (let i = 0; i < list.length; i += ROWS_PER_PAGE) {
+        chunks.push(list.slice(i, i + ROWS_PER_PAGE));
       }
 
       let globalRowIndex = 0;
@@ -2496,9 +2508,8 @@
         }).join('');
 
         return `
-          <div class="${isFirst ? '' : 'print-page-break'}" style="${isFirst ? '' : 'margin-top:22px; padding-top:16px; border-top:2px dashed #CBD5E1;'}">
+          <div class="${isFirst ? '' : 'print-page-break'}">
             ${buildOfficialHeaderHtml(subTitle)}
-            ${isFirst ? buildEmployeeInfoTableHtml() : ''}
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:9.5pt;">
               <strong style="color:#0B4F3E; border-right:3px solid #C59B27; padding-right:8px;">
                 ${isFirst ? 'بيان حصر الإنجازات الوظيفية للكادر الإداري' : 'تابع بيان حصر الإنجازات الوظيفية للكادر الإداري'}
@@ -2535,14 +2546,23 @@
 
     function buildPerAchievementPages(startWithBreak = false) {
       const list = appState.achievements;
+      const p = appState.profile;
       if (list.length === 0) return '';
       const pagesHtml = [];
+      let totalPrintedPages = 0;
 
       list.forEach((ach, idx) => {
+        const achNum = idx + 1;
         const images = (ach.evidence || []).filter(e => e.type === 'image');
         const pdfs = (ach.evidence || []).filter(e => e.type === 'pdf');
+        const totalImages = images.length;
 
-        // Split images into chunks of 4 per page so any extra images open a continuation page for the same achievement & domain
+        const classificationParts = [];
+        classificationParts.push(ach.isInitiative ? 'مبادرة نوعية' : 'مهمة إدارية أساسية');
+        if (ach.isThanks) classificationParts.push('خطاب شكر');
+        const classificationText = classificationParts.join(' + ');
+
+        // Split images into chunks of 4 per page (2x2 grid)
         const imageChunks = [];
         if (images.length === 0) {
           imageChunks.push([]);
@@ -2553,58 +2573,121 @@
         }
 
         imageChunks.forEach((imgChunk, chunkIdx) => {
+          totalPrintedPages += 1;
           const isFirstChunk = chunkIdx === 0;
           const isLastChunk = chunkIdx === imageChunks.length - 1;
           const needBreak = !(idx === 0 && isFirstChunk && !startWithBreak);
 
+          const startRange = chunkIdx * 4 + 1;
+          const endRange = chunkIdx * 4 + imgChunk.length;
+
           const imgsHtml = imgChunk.length > 0
-            ? `<div style="display:grid; grid-template-columns:${imgChunk.length === 1 ? '1fr' : '1fr 1fr'}; gap:10px; margin-top:10px;">
+            ? `<div style="display:grid; grid-template-columns:${imgChunk.length === 1 ? '1fr' : '1fr 1fr'}; gap:8px; margin-top:8px;">
                 ${imgChunk.map(img => `
-                  <div class="print-evidence-card" style="border:1px solid #CBD5E1; border-radius:10px; padding:6px; background:#F8FAFC; text-align:center;">
-                    <img src="${img.dataUrl}" alt="${img.name}" class="print-evidence-img" style="width:100%; max-height:210px; object-fit:contain; border-radius:6px;" />
-                    <div style="font-size:8.5pt; color:#475569; font-weight:700; margin-top:4px;">${img.name}</div>
+                  <div class="print-evidence-card" style="border:1px solid #CBD5E1; border-radius:10px; padding:5px; background:#F8FAFC; text-align:center;">
+                    <img src="${img.dataUrl}" alt="${img.name}" class="print-evidence-img" style="width:100%; height:142px; object-fit:contain; border-radius:6px; background:#FFFFFF;" />
+                    <div style="font-size:8pt; color:#475569; font-weight:700; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${img.name}</div>
                   </div>
                 `).join('')}
               </div>`
             : '';
 
           const pdfsHtml = (isLastChunk && pdfs.length > 0)
-            ? `<div style="margin-top:8px; font-size:9pt; color:#9F1239; font-weight:700;">مرفقات PDF: ${pdfs.map(x => x.name).join(' ، ')}</div>`
+            ? `<div style="margin-top:6px; font-size:8.5pt; color:#9F1239; font-weight:700;">مرفقات PDF: ${pdfs.map(x => x.name).join(' ، ')}</div>`
             : '';
 
-          const headerSub = isFirstChunk
-            ? `بطاقة توثيق إنجاز وظيفي - رقم (${idx + 1}) من (${list.length})`
-            : `تابع شواهد إنجاز رقم (${idx + 1}) — مجال: ${ach.category} (صفحة ${chunkIdx + 1} من ${imageChunks.length})`;
+          if (isFirstChunk) {
+            pagesHtml.push(`
+              <div class="${needBreak ? 'print-page-break' : ''}">
+                ${buildOfficialHeaderHtml(`بطاقة توثيق إنجاز وظيفي - رقم (${achNum}) من (${list.length})`)}
+                ${idx === 0 ? buildEmployeeInfoTableHtml() : ''}
 
-          pagesHtml.push(`
-            <div class="${needBreak ? 'print-page-break' : ''}">
-              ${buildOfficialHeaderHtml(headerSub)}
-              ${(idx === 0 && isFirstChunk) ? buildEmployeeInfoTableHtml() : ''}
-              <div style="border:1.5px solid #0B4F3E; border-radius:12px; padding:12px 14px; background:#FFFFFF;">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; border-bottom:1px solid #E2E8F0; padding-bottom:6px;">
-                  <span style="background:#EBF5F2; color:#0B4F3E; padding:3px 10px; border-radius:20px; font-size:9pt; font-weight:800;">${ach.category}</span>
-                  <span style="font-size:9pt; color:#475569; font-weight:700;">تاريخ التنفيذ: ${formatHijriNumericDate(ach.date)}</span>
+                <div style="border:1.5px solid #0B4F3E; border-radius:12px; padding:10px 12px; background:#FFFFFF;">
+                  <!-- Top Achievement Title & Domain Pill -->
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1.5px solid #E2E8F0; padding-bottom:7px; margin-bottom:8px;">
+                    <div style="display:flex; align-items:center; gap:8px;">
+                      <span style="background:#0B4F3E; color:#FFFFFF; padding:3px 10px; border-radius:8px; font-size:9.5pt; font-weight:800; white-space:nowrap;">إنجاز ${achNum}</span>
+                      <h3 style="font-size:11pt; font-weight:900; color:#0F172A; margin:0; line-height:1.35;">${ach.title}</h3>
+                    </div>
+                    <span style="background:#EBF5F2; color:#0B4F3E; border:1px solid #A7F3D0; padding:3px 10px; border-radius:20px; font-size:8.5pt; font-weight:800; white-space:nowrap;">${ach.category}</span>
+                  </div>
+
+                  <!-- 2x2 Metadata Grid matching reference PDF -->
+                  <table style="width:100%; border-collapse:collapse; margin-bottom:8px; font-size:8.8pt; background:#F8FAFC; border:1px solid #E2E8F0;">
+                    <tr>
+                      <td style="width:50%; padding:5px 8px; border:1px solid #E2E8F0;">
+                        <strong style="color:#0B4F3E;">تاريخ التنفيذ /</strong> ${formatHijriNumericDate(ach.date)} (${formatHijriDate(ach.date)})
+                      </td>
+                      <td style="width:50%; padding:5px 8px; border:1px solid #E2E8F0;">
+                        <strong style="color:#0B4F3E;">الفئة المستهدفة /</strong> ${ach.target}
+                      </td>
+                    </tr>
+                    <tr>
+                      <td style="padding:5px 8px; border:1px solid #E2E8F0;">
+                        <strong style="color:#0B4F3E;">الساعات والجهد /</strong> ${ach.hours || 0} ساعات عمل
+                      </td>
+                      <td style="padding:5px 8px; border:1px solid #E2E8F0;">
+                        <strong style="color:#0B4F3E;">التصنيف والتكريم /</strong> ${classificationText}
+                      </td>
+                    </tr>
+                  </table>
+
+                  <!-- Detailed Description -->
+                  <div style="margin-bottom:8px;">
+                    <div style="font-size:9pt; font-weight:800; color:#0B4F3E; margin-bottom:2px;">الوصف التفصيلي ومؤشرات الأداء المتحققة /</div>
+                    <p style="font-size:9.2pt; color:#1E293B; line-height:1.55; margin:0;">${ach.description}</p>
+                  </div>
+
+                  <!-- Evidence Header Strip -->
+                  <div style="background:#EBF5F2; border-right:3.5px solid #C59B27; padding:4px 10px; font-size:8.8pt; font-weight:800; color:#06382B; border-radius:4px;">
+                    الشواهد المصورة المرفقة - العدد (${totalImages}) - المجال : ${ach.category}
+                  </div>
+
+                  ${imgsHtml}
+                  ${pdfsHtml}
                 </div>
-                <h3 style="font-size:12pt; font-weight:900; color:#0F172A; margin:0 0 6px 0;">
-                  ${isFirstChunk ? ach.title : `تابع: ${ach.title}`}
-                </h3>
-                ${isFirstChunk ? `
-                  <p style="font-size:9.8pt; color:#334155; line-height:1.65; margin:0 0 8px 0;">${ach.description}</p>
-                  <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:6px 10px; font-size:9pt; color:#334155; display:flex; justify-content:space-between;">
-                    <span><strong>الفئة المستهدفة:</strong> ${ach.target}</span>
-                    <span><strong>الساعات / الجهد:</strong> ${ach.hours || 0} ساعات</span>
-                  </div>
-                ` : `
-                  <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:5px 10px; font-size:8.8pt; color:#0B4F3E; font-weight:700;">
-                    تابع الشواهد المرفقة للإنجاز ضمن مجال (${ach.category})
-                  </div>
-                `}
-                ${imgsHtml}
-                ${pdfsHtml}
+
+                ${buildCompactPageFooterHtml(
+                  `صفحة ${totalPrintedPages} - ملف الإنجاز الوظيفي المعتمد`,
+                  `الموظف / ${p.name || '................................'}`
+                )}
               </div>
-              ${buildOfficialSignatureBlockHtml()}
-            </div>
-          `);
+            `);
+          } else {
+            // Continuation page for extra evidence images (e.g., 5 to 6 of 6)
+            const annexPageNum = chunkIdx + 1;
+            pagesHtml.push(`
+              <div class="print-page-break">
+                ${buildOfficialHeaderHtml(`ملحق شواهد الإنجاز رقم (${achNum}) - صفحة (${annexPageNum})`)}
+
+                <div style="border:1.5px solid #0B4F3E; border-radius:12px; padding:12px 14px; background:#FFFFFF;">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; border-bottom:1.5px solid #E2E8F0; padding-bottom:8px; margin-bottom:10px;">
+                    <div>
+                      <div style="font-size:8.8pt; font-weight:800; color:#967214; margin-bottom:2px;">
+                        تابع للإنجاز رقم (${achNum}) - القسم / المجال: ${ach.category}
+                      </div>
+                      <h3 style="font-size:11pt; font-weight:900; color:#0F172A; margin:0;">${ach.title}</h3>
+                    </div>
+                    <span style="background:#EBF5F2; color:#0B4F3E; border:1px solid #A7F3D0; padding:4px 10px; border-radius:20px; font-size:8.5pt; font-weight:800; white-space:nowrap;">
+                      المجال: ${ach.category}
+                    </span>
+                  </div>
+
+                  <div style="background:#EBF5F2; border-right:3.5px solid #C59B27; padding:5px 10px; font-size:9pt; font-weight:800; color:#06382B; border-radius:4px; margin-bottom:8px;">
+                    تابع الشواهد المصورة التابعة لمجال (${ach.category}) - (${startRange} إلى ${endRange} من إجمالي ${totalImages})
+                  </div>
+
+                  ${imgsHtml}
+                  ${pdfsHtml}
+                </div>
+
+                ${buildCompactPageFooterHtml(
+                  `تابع شواهد إنجاز (${achNum}) - صفحة (${annexPageNum})`,
+                  `الموظف : ${p.name || '................................'} | المجال : ${ach.category}`
+                )}
+              </div>
+            `);
+          }
         });
       });
 
