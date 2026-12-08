@@ -236,6 +236,11 @@
         border-radius: 8px !important;
       }
 
+      a.pdf-toc-link {
+        text-decoration: none !important;
+        color: inherit !important;
+      }
+
       table.print-table {
         width: 100% !important;
         table-layout: fixed !important;
@@ -2508,13 +2513,18 @@
         }).join('');
 
         return `
-          <div class="${isFirst ? '' : 'print-page-break'}">
+          <div id="${isFirst ? 'pdf-section-summary' : ''}" class="${isFirst ? '' : 'print-page-break'}">
             ${buildOfficialHeaderHtml(subTitle)}
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; font-size:9.5pt;">
               <strong style="color:#0B4F3E; border-right:3px solid #C59B27; padding-right:8px;">
                 ${isFirst ? 'بيان حصر الإنجازات الوظيفية للكادر الإداري' : 'تابع بيان حصر الإنجازات الوظيفية للكادر الإداري'}
               </strong>
-              <span style="color:#64748B; font-weight:700;">عدد السجلات / ${list.length}</span>
+              <div style="display:flex; align-items:center; gap:10px;">
+                <a href="#pdf-toc-top" class="pdf-toc-link" style="font-size:8pt; color:#0B4F3E; background:#EBF5F2; border:1px solid #A7F3D0; padding:2px 8px; border-radius:12px; font-weight:800; text-decoration:none;">
+                  ↑ الفهرس
+                </a>
+                <span style="color:#64748B; font-weight:700;">عدد السجلات / ${list.length}</span>
+              </div>
             </div>
             <table class="print-table" style="width:100%; border-collapse:collapse; border:1.5px solid #0B4F3E; font-size:9.2pt;">
               <thead>
@@ -2544,14 +2554,206 @@
       }).join('');
     }
 
-    function buildPerAchievementPages(startWithBreak = false) {
-      const list = appState.achievements;
-      const p = appState.profile;
-      if (list.length === 0) return '';
-      const pagesHtml = [];
-      let totalPrintedPages = 0;
+    function getOrderedAchievementsByCategory() {
+      const list = Array.isArray(appState.achievements) ? appState.achievements : [];
+      if (list.length === 0) return { orderedList: [], groups: [] };
 
-      list.forEach((ach, idx) => {
+      const catOrder = (Array.isArray(appState.categories) ? appState.categories : []).map(c => String(c.name || '').trim());
+      const groupsMap = new Map();
+
+      list.forEach(ach => {
+        const catName = String(ach.category || 'مجال عام').trim();
+        if (!groupsMap.has(catName)) {
+          groupsMap.set(catName, []);
+        }
+        groupsMap.get(catName).push(ach);
+      });
+
+      const sortedCatNames = Array.from(groupsMap.keys()).sort((a, b) => {
+        const idxA = catOrder.indexOf(a);
+        const idxB = catOrder.indexOf(b);
+        if (idxA !== -1 && idxB !== -1) return idxA - idxB;
+        if (idxA !== -1) return -1;
+        if (idxB !== -1) return 1;
+        return a.localeCompare(b, 'ar');
+      });
+
+      const groups = sortedCatNames.map((catName, gIdx) => {
+        const items = groupsMap.get(catName);
+        const meta = getCategoryMeta(catName);
+        const anchorId = `pdf-cat-anchor-${gIdx + 1}`;
+        const evidenceCount = items.reduce((s, a) => s + ((a.evidence || []).filter(e => e.type === 'image').length), 0);
+        const totalAttachments = items.reduce((s, a) => s + (a.evidence?.length || 0), 0);
+        const totalHours = items.reduce((s, a) => s + (Number(a.hours) || 0), 0);
+        const pageCount = items.reduce((sum, a) => {
+          const imgs = (a.evidence || []).filter(e => e.type === 'image').length;
+          return sum + Math.max(1, Math.ceil(imgs / 4));
+        }, 0);
+
+        return {
+          index: gIdx + 1,
+          name: catName,
+          anchorId,
+          icon: meta.icon,
+          style: meta.style,
+          items,
+          evidenceCount,
+          totalAttachments,
+          totalHours,
+          pageCount,
+          startPage: 0,
+          endPage: 0
+        };
+      });
+
+      let currentPage = 2; // Page 1 is the Interactive Table of Contents
+      const orderedList = [];
+
+      groups.forEach(g => {
+        g.startPage = currentPage;
+        g.endPage = currentPage + g.pageCount - 1;
+        currentPage += g.pageCount;
+
+        g.items.forEach((ach, idxInCat) => {
+          orderedList.push({
+            ach,
+            group: g,
+            isFirstInCategory: idxInCat === 0
+          });
+        });
+      });
+
+      return { orderedList, groups, summaryStartPage: currentPage };
+    }
+
+    function buildInteractiveTocPageHtml(groups, summaryStartPage) {
+      const p = appState.profile;
+      const totalAch = appState.achievements.length;
+      const totalEv = appState.achievements.reduce((s, a) => s + (a.evidence?.length || 0), 0);
+      const totalHrs = appState.achievements.reduce((s, a) => s + (Number(a.hours) || 0), 0);
+
+      const rowsHtml = groups.map(g => {
+        const pageRangeLabel = g.startPage === g.endPage
+          ? `صفحة ${g.startPage}`
+          : `صفحة ${g.startPage} - ${g.endPage}`;
+
+        return `
+          <tr>
+            <td style="text-align:center; padding:8px 6px; border:1px solid #CBD5E1; font-weight:900; color:#0B4F3E; background:#F8FAFC;">
+              <a href="#${g.anchorId}" class="pdf-toc-link" style="display:block; width:100%; color:#0B4F3E; text-decoration:none;">
+                ${g.index}
+              </a>
+            </td>
+            <td style="padding:8px 10px; border:1px solid #CBD5E1;">
+              <a href="#${g.anchorId}" class="pdf-toc-link" style="display:flex; align-items:center; justify-content:space-between; gap:8px; text-decoration:none; color:#0F172A;">
+                <span style="font-weight:900; font-size:9.8pt; color:#0F172A;">${g.name}</span>
+                <span style="font-size:8pt; color:#0B4F3E; background:#EBF5F2; border:1px solid #A7F3D0; padding:2px 8px; border-radius:12px; font-weight:800; white-space:nowrap;">
+                  انتقال للمجال ←
+                </span>
+              </a>
+            </td>
+            <td style="text-align:center; padding:8px 6px; border:1px solid #CBD5E1; font-weight:800; color:#1E293B;">
+              <a href="#${g.anchorId}" class="pdf-toc-link" style="display:block; width:100%; color:#1E293B; text-decoration:none;">
+                ${g.items.length}
+              </a>
+            </td>
+            <td style="text-align:center; padding:8px 6px; border:1px solid #CBD5E1; font-weight:800; color:#967214;">
+              <a href="#${g.anchorId}" class="pdf-toc-link" style="display:block; width:100%; color:#967214; text-decoration:none;">
+                ${g.totalAttachments}
+              </a>
+            </td>
+            <td style="text-align:center; padding:8px 6px; border:1px solid #CBD5E1; font-weight:900; color:#0B4F3E; background:#EBF5F2/50; white-space:nowrap;">
+              <a href="#${g.anchorId}" class="pdf-toc-link" style="display:block; width:100%; color:#0B4F3E; text-decoration:none;">
+                ${pageRangeLabel}
+              </a>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      return `
+        <div id="pdf-toc-top">
+          ${buildOfficialHeaderHtml('الفهرس التفاعلي لمجالات ملف الإنجاز الوظيفي')}
+          ${buildEmployeeInfoTableHtml()}
+
+          <!-- Interactive TOC Card -->
+          <div style="border:2px solid #0B4F3E; border-radius:14px; overflow:hidden; background:#FFFFFF; margin-top:8px;">
+            <div style="background:linear-gradient(135deg,#0B4F3E 0%,#136F58 100%); color:#FFFFFF; padding:9px 14px; display:flex; align-items:center; justify-content:space-between;">
+              <div style="font-size:11pt; font-weight:900; display:flex; align-items:center; gap:8px;">
+                <span style="display:inline-block; width:10px; height:10px; border-radius:50%; background:#C59B27;"></span>
+                <span>فهرس المحتويات ومجالات الإنجاز الإداري</span>
+              </div>
+              <span style="font-size:8.2pt; background:rgba(255,255,255,0.16); color:#F8F1DC; padding:3px 10px; border-radius:20px; font-weight:800;">
+                انقر على أي مجال للانتقال المباشر في PDF
+              </span>
+            </div>
+
+            <div style="padding:10px 12px;">
+              <table style="width:100%; border-collapse:collapse; font-size:9.3pt; border:1.5px solid #0B4F3E;">
+                <thead>
+                  <tr style="background:#EBF5F2; color:#06382B;">
+                    <th style="width:7%; padding:8px 4px; border:1px solid #94A3B8; text-align:center; font-weight:900;">م</th>
+                    <th style="width:49%; padding:8px 10px; border:1px solid #94A3B8; text-align:right; font-weight:900;">مجال الإنجاز الإداري</th>
+                    <th style="width:13%; padding:8px 4px; border:1px solid #94A3B8; text-align:center; font-weight:900;">الإنجازات</th>
+                    <th style="width:13%; padding:8px 4px; border:1px solid #94A3B8; text-align:center; font-weight:900;">الشواهد</th>
+                    <th style="width:18%; padding:8px 4px; border:1px solid #94A3B8; text-align:center; font-weight:900;">رقم الصفحة</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${rowsHtml}
+                  <!-- Summary Table Entry in TOC -->
+                  <tr style="background:#F8F1DC;">
+                    <td style="text-align:center; padding:8px 6px; border:1px solid #CBD5E1; font-weight:900; color:#967214;">
+                      <a href="#pdf-section-summary" class="pdf-toc-link" style="display:block; color:#967214; text-decoration:none;">★</a>
+                    </td>
+                    <td style="padding:8px 10px; border:1px solid #CBD5E1;">
+                      <a href="#pdf-section-summary" class="pdf-toc-link" style="display:flex; align-items:center; justify-content:space-between; gap:8px; text-decoration:none; color:#06382B;">
+                        <span style="font-weight:900; font-size:9.6pt;">البيان الختامي الشامل والاعتماد الرسمي</span>
+                        <span style="font-size:8pt; color:#967214; background:#FFFFFF; border:1px solid #C59B27; padding:2px 8px; border-radius:12px; font-weight:800;">
+                          انتقال للبيان ←
+                        </span>
+                      </a>
+                    </td>
+                    <td style="text-align:center; padding:8px 6px; border:1px solid #CBD5E1; font-weight:900; color:#06382B;">${totalAch}</td>
+                    <td style="text-align:center; padding:8px 6px; border:1px solid #CBD5E1; font-weight:900; color:#06382B;">${totalEv}</td>
+                    <td style="text-align:center; padding:8px 6px; border:1px solid #CBD5E1; font-weight:900; color:#967214; white-space:nowrap;">
+                      <a href="#pdf-section-summary" class="pdf-toc-link" style="display:block; color:#967214; text-decoration:none;">صفحة ${summaryStartPage}</a>
+                    </td>
+                  </tr>
+                </tbody>
+                <tfoot>
+                  <tr style="background:#0B4F3E; color:#FFFFFF; font-weight:900;">
+                    <td colspan="2" style="padding:7px 10px; border:1px solid #06382B; text-align:right;">
+                      الإجمالي العام (${groups.length} مجالات إدارية معتمدة — ${totalHrs} ساعة جهد)
+                    </td>
+                    <td style="padding:7px 4px; border:1px solid #06382B; text-align:center;">${totalAch}</td>
+                    <td style="padding:7px 4px; border:1px solid #06382B; text-align:center;">${totalEv}</td>
+                    <td style="padding:7px 4px; border:1px solid #06382B; text-align:center;">الكل</td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+          </div>
+
+          ${buildCompactPageFooterHtml(
+            'صفحة 1 - الفهرس التفاعلي لملف الإنجاز الوظيفي',
+            `الموظف / ${p.name || '................................'}`
+          )}
+        </div>
+      `;
+    }
+
+    function buildPerAchievementPages(startWithBreak = false, orderedEntries = null, pageOffset = 1) {
+      const entries = orderedEntries || getOrderedAchievementsByCategory().orderedList;
+      const p = appState.profile;
+      if (entries.length === 0) return '';
+      const pagesHtml = [];
+      let totalPrintedPages = pageOffset;
+      const totalItemsCount = entries.length;
+
+      entries.forEach((entry, idx) => {
+        const ach = entry.ach;
+        const group = entry.group;
         const achNum = idx + 1;
         const images = (ach.evidence || []).filter(e => e.type === 'image');
         const pdfs = (ach.evidence || []).filter(e => e.type === 'pdf');
@@ -2577,6 +2779,7 @@
           const isFirstChunk = chunkIdx === 0;
           const isLastChunk = chunkIdx === imageChunks.length - 1;
           const needBreak = !(idx === 0 && isFirstChunk && !startWithBreak);
+          const categoryAnchorAttr = (isFirstChunk && entry.isFirstInCategory) ? `id="${group.anchorId}"` : '';
 
           const startRange = chunkIdx * 4 + 1;
           const endRange = chunkIdx * 4 + imgChunk.length;
@@ -2596,11 +2799,20 @@
             ? `<div style="margin-top:6px; font-size:8.5pt; color:#9F1239; font-weight:700;">مرفقات PDF: ${pdfs.map(x => x.name).join(' ، ')}</div>`
             : '';
 
+          const domainBannerHtml = (isFirstChunk && entry.isFirstInCategory)
+            ? `<div style="background:linear-gradient(135deg,#0B4F3E 0%,#136F58 100%); color:#FFFFFF; padding:6px 12px; border-radius:10px; margin-bottom:8px; display:flex; align-items:center; justify-content:space-between; border-right:4px solid #C59B27;">
+                <span style="font-size:9.8pt; font-weight:900;">المجال (${group.index}): ${group.name}</span>
+                <a href="#pdf-toc-top" class="pdf-toc-link" style="font-size:8pt; color:#06382B; background:#F8F1DC; padding:2px 9px; border-radius:12px; font-weight:900; text-decoration:none;">
+                  ↑ العودة للفهرس
+                </a>
+              </div>`
+            : '';
+
           if (isFirstChunk) {
             pagesHtml.push(`
-              <div class="${needBreak ? 'print-page-break' : ''}">
-                ${buildOfficialHeaderHtml(`بطاقة توثيق إنجاز وظيفي - رقم (${achNum}) من (${list.length})`)}
-                ${idx === 0 ? buildEmployeeInfoTableHtml() : ''}
+              <div ${categoryAnchorAttr} class="${needBreak ? 'print-page-break' : ''}">
+                ${buildOfficialHeaderHtml(`بطاقة توثيق إنجاز وظيفي - رقم (${achNum}) من (${totalItemsCount})`)}
+                ${domainBannerHtml}
 
                 <div style="border:1.5px solid #0B4F3E; border-radius:12px; padding:10px 12px; background:#FFFFFF;">
                   <!-- Top Achievement Title & Domain Pill -->
@@ -2668,9 +2880,9 @@
                       </div>
                       <h3 style="font-size:11pt; font-weight:900; color:#0F172A; margin:0;">${ach.title}</h3>
                     </div>
-                    <span style="background:#EBF5F2; color:#0B4F3E; border:1px solid #A7F3D0; padding:4px 10px; border-radius:20px; font-size:8.5pt; font-weight:800; white-space:nowrap;">
-                      المجال: ${ach.category}
-                    </span>
+                    <a href="#pdf-toc-top" class="pdf-toc-link" style="background:#EBF5F2; color:#0B4F3E; border:1px solid #A7F3D0; padding:4px 10px; border-radius:20px; font-size:8.2pt; font-weight:800; white-space:nowrap; text-decoration:none;">
+                      ↑ الفهرس
+                    </a>
                   </div>
 
                   <div style="background:#EBF5F2; border-right:3.5px solid #C59B27; padding:5px 10px; font-size:9pt; font-weight:800; color:#06382B; border-radius:4px; margin-bottom:8px;">
@@ -2682,7 +2894,7 @@
                 </div>
 
                 ${buildCompactPageFooterHtml(
-                  `تابع شواهد إنجاز (${achNum}) - صفحة (${annexPageNum})`,
+                  `صفحة ${totalPrintedPages} - تابع شواهد إنجاز (${achNum})`,
                   `الموظف : ${p.name || '................................'} | المجال : ${ach.category}`
                 )}
               </div>
@@ -2695,10 +2907,13 @@
     }
 
     function buildFullOrderedReportHtml() {
-      const achPages = buildPerAchievementPages(false);
+      const { orderedList, groups, summaryStartPage } = getOrderedAchievementsByCategory();
+      if (orderedList.length === 0) return buildSummaryTablePages();
+
+      const tocPage = buildInteractiveTocPageHtml(groups, summaryStartPage);
+      const achPages = buildPerAchievementPages(true, orderedList, 1);
       const summaryPages = buildSummaryTablePages();
-      if (!achPages) return summaryPages;
-      return `${achPages}<div class="print-page-break">${summaryPages}</div>`;
+      return `${tocPage}${achPages}<div class="print-page-break">${summaryPages}</div>`;
     }
 
     function openPrintPreviewModal(mode = 'combined') {
@@ -2740,6 +2955,7 @@
     .print-page-break { break-before: page; page-break-before: always; border-top: none !important; margin-top: 0 !important; padding-top: 0 !important; }
     .print-evidence-card { break-inside: avoid; page-break-inside: avoid; }
     .print-evidence-img { max-height: 210px; width: 100%; object-fit: contain; }
+    a.pdf-toc-link { text-decoration: none !important; }
     table.print-table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1.5px solid #0B4F3E; font-size: 9.5pt; }
     table.print-table th, table.print-table td { border: 1px solid #94A3B8; padding: 6px 5px; vertical-align: middle; word-wrap: break-word; }
     table.print-table th { background-color: #0B4F3E !important; color: #FFFFFF !important; font-weight: 800; }
