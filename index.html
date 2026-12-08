@@ -359,7 +359,7 @@
           <!-- CENTER COLUMN: Official Emblem / Custom Logo (Exact Middle of Header) -->
           <div class="flex justify-center items-center">
             <div class="relative group cursor-pointer" onclick="openProfileModal()" title="انقر لتغيير الشعار أو تعديل نصوص الترويسة">
-              <div id="hdr-logo-container" class="w-16 h-16 sm:w-24 sm:h-24 rounded-2xl bg-slate-50/90 border-2 border-dashed border-moe-gold/70 flex items-center justify-center p-1.5 sm:p-2 overflow-hidden shadow-2xs group-hover:border-moe-primary transition">
+              <div id="hdr-logo-container" class="w-20 h-20 sm:w-28 sm:h-28 rounded-2xl bg-slate-50/90 border-2 border-dashed border-moe-gold/70 flex items-center justify-center p-1.5 sm:p-2 overflow-hidden shadow-2xs group-hover:border-moe-primary transition">
                 <!-- Default MOE Vector Emblem -->
                 <svg id="default-moe-svg" viewBox="0 0 120 120" class="w-full h-full">
                   <defs>
@@ -2545,8 +2545,8 @@
     function buildCompactPageHeaderHTML(pageSubtitle = '') {
       const p = appState.profile;
       const logoMarkup = p.customLogo
-        ? `<img src="${p.customLogo}" style="width:52px; height:52px; object-fit:contain; display:block;" />`
-        : `<img src="${getDefaultLogoPngDataUrl()}" style="width:52px; height:52px; object-fit:contain; display:block;" />`;
+        ? `<img src="${p.customLogo}" style="width:90px; height:90px; max-width:100%; object-fit:contain; display:block; margin:0 auto;" />`
+        : `<img src="${getDefaultLogoPngDataUrl()}" style="width:86px; height:86px; max-width:100%; object-fit:contain; display:block; margin:0 auto;" />`;
 
       let todayHijri = '';
       try {
@@ -2561,7 +2561,7 @@
           <div style="height: 3.5px; width: 100%; background: #0B4F3E; border-bottom: 2px solid #C59B27; margin-bottom: 8px;"></div>
           <table style="width: 100%; table-layout: fixed; border-collapse: collapse; border-bottom: 1.5px solid #0B4F3E; margin-bottom: 6px;">
             <tr>
-              <td style="width: 42%; text-align: right; vertical-align: middle; padding-bottom: 6px;">
+              <td style="width: 39%; text-align: right; vertical-align: middle; padding-bottom: 6px;">
                 <div style="display: inline-block; text-align: center; font-size: 12px; line-height: 1.5; font-weight: 800; color: #0F172A;">
                   <div>${p.hdrLine1}</div>
                   <div>${p.hdrLine2}</div>
@@ -2569,10 +2569,10 @@
                   <div>${p.hdrLine4}</div>
                 </div>
               </td>
-              <td style="width: 16%; text-align: center; vertical-align: middle; padding-bottom: 6px;">
-                <div style="display: inline-block;">${logoMarkup}</div>
+              <td style="width: 22%; text-align: center; vertical-align: middle; padding-bottom: 6px;">
+                <div style="display: inline-block; text-align: center;">${logoMarkup}</div>
               </td>
-              <td style="width: 42%; text-align: left; vertical-align: middle; padding-bottom: 6px; font-size: 10.5px; color: #475569; font-weight: 700; line-height: 1.6;">
+              <td style="width: 39%; text-align: left; vertical-align: middle; padding-bottom: 6px; font-size: 10.5px; color: #475569; font-weight: 700; line-height: 1.6;">
                 <div>العام الدراسي / <strong style="color: #0B4F3E;">${p.academicYear}</strong></div>
                 <div>التاريخ / <strong style="color: #0F172A;">${todayHijri}</strong></div>
               </td>
