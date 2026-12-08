@@ -438,7 +438,7 @@
       </section>
 
       <!-- =================================================================
-           2. ANALYTICS DASHBOARD & BACKUP/EXPORT TOOLBAR
+           2. ANALYTICS DASHBOARD & BACKUP TOOLBAR
            ================================================================= -->
       <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
         <!-- Stat 1: Total Evidence -->
@@ -508,84 +508,6 @@
               <i class="fa-solid fa-upload"></i> استعادة
               <input type="file" id="restore-file-input" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
             </label>
-          </div>
-        </div>
-      </section>
-
-      <!-- =================================================================
-           2. ANALYTICS DASHBOARD & BACKUP/EXPORT TOOLBAR
-           ================================================================= -->
-      <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4">
-        <!-- Stat 1: Total Evidence -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-soft flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-emerald-50 text-moe-primary flex items-center justify-center text-lg shrink-0">
-            <i class="fa-solid fa-images"></i>
-          </div>
-          <div>
-            <p class="text-[11px] text-slate-500 font-bold">إجمالي الشواهد</p>
-            <p id="stat-total-evidence" class="text-2xl font-black text-slate-900">0</p>
-          </div>
-        </div>
-
-        <!-- Stat 2: Hours -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-soft flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-lg shrink-0">
-            <i class="fa-solid fa-clock"></i>
-          </div>
-          <div>
-            <p class="text-[11px] text-slate-500 font-bold">الساعات / الجهد</p>
-            <p id="stat-total-hours" class="text-2xl font-black text-slate-900">0</p>
-          </div>
-        </div>
-
-        <!-- Stat 3: Initiatives -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-soft flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-moe-goldLight text-moe-goldDark flex items-center justify-center text-lg shrink-0">
-            <i class="fa-solid fa-lightbulb"></i>
-          </div>
-          <div>
-            <p class="text-[11px] text-slate-500 font-bold">المبادرات النوعية</p>
-            <p id="stat-total-initiatives" class="text-2xl font-black text-slate-900">0</p>
-          </div>
-        </div>
-
-        <!-- Stat 4: Appreciation Letters -->
-        <div class="bg-white rounded-2xl p-4 border border-slate-200/90 shadow-soft flex items-center gap-3">
-          <div class="w-11 h-11 rounded-2xl bg-purple-50 text-purple-700 flex items-center justify-center text-lg shrink-0">
-            <i class="fa-solid fa-certificate"></i>
-          </div>
-          <div>
-            <p class="text-[11px] text-slate-500 font-bold">خطابات الشكر</p>
-            <p id="stat-total-thanks" class="text-2xl font-black text-slate-900">0</p>
-          </div>
-        </div>
-
-        <!-- Stat 5: Backup, Restore & Word Export -->
-        <div class="col-span-2 lg:col-span-1 bg-white rounded-2xl p-3.5 border border-slate-200/90 shadow-soft flex flex-col justify-between">
-          <div class="flex items-center justify-between mb-1.5 gap-1">
-            <span class="text-xs font-extrabold text-slate-700 flex items-center gap-1">
-              <i class="fa-solid fa-database text-moe-primary"></i> النسخ والتصدير
-            </span>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="loadDemoData()" class="text-[10px] text-moe-primary hover:underline font-extrabold cursor-pointer" title="إعادة تعبئة البيانات النموذجية">
-                إعادة تعبئة
-              </button>
-              <button type="button" onclick="confirmClearDemoData()" class="text-[10px] text-rose-600 hover:underline font-bold cursor-pointer" title="مسح البيانات للبدء من جديد">
-                مسح الكل
-              </button>
-            </div>
-          </div>
-          <div class="grid grid-cols-3 gap-1.5">
-            <button type="button" onclick="exportBackupJSON()" class="py-1.5 px-1.5 rounded-xl bg-slate-100 hover:bg-moe-soft text-slate-700 hover:text-moe-primary text-[10px] font-extrabold flex items-center justify-center gap-1 transition border border-slate-200/80 cursor-pointer" title="تصدير نسخة احتياطية JSON">
-              <i class="fa-solid fa-download"></i> JSON
-            </button>
-            <label class="py-1.5 px-1.5 rounded-xl bg-slate-100 hover:bg-moe-goldLight text-slate-700 hover:text-moe-goldDark text-[10px] font-extrabold flex items-center justify-center gap-1 transition border border-slate-200/80 cursor-pointer" title="استعادة نسخة احتياطية JSON">
-              <i class="fa-solid fa-upload"></i> استعادة
-              <input type="file" id="restore-file-input" accept=".json" class="hidden" onchange="importBackupJSON(event)" />
-            </label>
-            <button type="button" onclick="exportToWordDoc()" class="py-1.5 px-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 text-[10px] font-extrabold flex items-center justify-center gap-1 transition border border-sky-200/90 cursor-pointer" title="تصدير ملف Word منسق">
-              <i class="fa-solid fa-file-word text-sky-600"></i> Word
-            </button>
           </div>
         </div>
       </section>
@@ -1914,111 +1836,6 @@
       renderCategoryIconAndColorPickers();
     }
 
-    function renderCategoriesManageList() {
-      const box = document.getElementById('categories-manage-list');
-      const badge = document.getElementById('cat-total-badge');
-      const cats = Array.isArray(appState.categories) ? appState.categories : [];
-      if (badge) badge.textContent = cats.length;
-      if (!box) return;
-
-      if (cats.length === 0) {
-        box.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">لا توجد مجالات مضافة حالياً</div>`;
-        return;
-      }
-
-      box.innerHTML = cats.map(cat => {
-        const meta = CATEGORY_COLORS[cat.color] || CATEGORY_COLORS.emerald;
-        const count = appState.achievements.filter(a => a.category === cat.name).length;
-        const safeId = String(cat.id).replace(/\\/g, '\\\\').replace(/'/g, "\\'");
-        return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl border border-slate-200 bg-white shadow-2xs">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="w-8 h-8 rounded-xl flex items-center justify-center text-xs shrink-0 border"
-                style="background:${meta.bg}; color:${meta.text}; border-color:${meta.border};">
-                <i class="fa-solid ${cat.icon || 'fa-folder'}"></i>
-              </span>
-              <div class="min-w-0">
-                <p class="text-xs sm:text-sm font-extrabold text-slate-800 truncate">${cat.name}</p>
-                <p class="text-[10px] text-slate-400 font-bold">${count} إنجازات مرتبطة</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button type="button" onclick="editCategoryItem('${safeId}')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-moe-goldLight text-slate-600 hover:text-moe-goldDark flex items-center justify-center transition cursor-pointer" title="تعديل المجال">
-                <i class="fa-solid fa-pen text-xs"></i>
-              </button>
-              <button type="button" onclick="deleteCategoryItem('${safeId}')" class="w-8 h-8 rounded-xl bg-slate-100 hover:bg-rose-50 text-slate-600 hover:text-rose-600 flex items-center justify-center transition cursor-pointer" title="حذف المجال">
-                <i class="fa-solid fa-trash-can text-xs"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function deleteCategoryItem(catId) {
-      const idx = appState.categories.findIndex(c => String(c.id) === String(catId));
-      if (idx === -1) return;
-      const removed = appState.categories[idx];
-      const fallbackName = 'مجال عام / غير مصنف';
-
-      const hasLinked = appState.achievements.some(a => a.category === removed.name);
-      if (hasLinked) {
-        appState.achievements.forEach(a => {
-          if (a.category === removed.name) a.category = fallbackName;
-        });
-        if (!appState.categories.some(c => c.name === fallbackName)) {
-          appState.categories.push({
-            id: 'cat_general_' + Date.now(),
-            name: fallbackName,
-            icon: 'fa-folder-open',
-            color: 'gold'
-          });
-        }
-        await HybridStorage.set('achievements', appState.achievements);
-      }
-
-      appState.categories = appState.categories.filter(c => String(c.id) !== String(catId));
-      if (appState.selectedCategory === removed.name) {
-        appState.selectedCategory = 'ALL';
-      }
-
-      try {
-        localStorage.setItem('MOE_PORTFOLIO_categories', JSON.stringify(appState.categories));
-      } catch (e) {}
-
-      await HybridStorage.set('categories', appState.categories);
-      renderCategoriesManageList();
-      populateAchievementCategoryDropdown();
-      renderCategoryFilters();
-      renderAchievements();
-      showToast('تم حذف المجال بنجاح', 'info');
-    }
-
-    function populateAchievementCategoryDropdown(selectedVal = '') {
-      const select = document.getElementById('ach-category');
-      if (!select) return;
-      const cats = Array.isArray(appState.categories) ? appState.categories : [];
-
-      let optionsHtml = cats.map(c =>
-        `<option value="${c.name.replace(/"/g, '&quot;')}">${c.name}</option>`
-      ).join('');
-
-      optionsHtml += `<option value="__ADD_NEW_CAT__">+ إضافة مجال جديد...</option>`;
-      select.innerHTML = optionsHtml;
-
-      if (selectedVal && cats.some(c => c.name === selectedVal)) {
-        select.value = selectedVal;
-      } else if (cats.length > 0) {
-        select.value = cats[0].name;
-      }
-    }
-
-    function handleAchCategorySelectChange(selectEl) {
-      if (selectEl && selectEl.value === '__ADD_NEW_CAT__') {
-        openCategoriesModal(true);
-      }
-    }
-
     function editCategoryItem(catId) {
       const cat = appState.categories.find(c => String(c.id) === String(catId));
       if (!cat) return;
@@ -2443,7 +2260,7 @@
     }
 
     /*************************************************************************
-     * 9. BACKUP (JSON), RESTORE, DEMO DATA & WORD (.DOC) EXPORT
+     * 9. BACKUP (JSON), RESTORE & DEMO DATA
      *************************************************************************/
     function exportBackupJSON() {
       const payload = {
@@ -2514,77 +2331,6 @@
           showToast('تم مسح السجلات، يمكنك الآن إضافة إنجازاتك', 'info');
         }
       );
-    }
-
-    function exportToWordDoc() {
-      const innerHtml = buildOfficialPrintDocumentHTML(appState.currentPrintMode || 'combined');
-      const p = appState.profile;
-      const wordDoc = `
-        <html xmlns:o='urn:schemas-microsoft-com:office:office'
-              xmlns:w='urn:schemas-microsoft-com:office:word'
-              xmlns='http://www.w3.org/TR/REC-html40'
-              lang="ar" dir="rtl">
-        <head>
-          <meta charset="utf-8">
-          <title>ملف الإنجاز الوظيفي - ${p.name}</title>
-          <!--[if gte mso 9]>
-          <xml>
-            <w:WordDocument>
-              <w:View>Print</w:View>
-              <w:Zoom>100</w:Zoom>
-              <w:DoNotOptimizeForBrowser/>
-            </w:WordDocument>
-          </xml>
-          <![endif]-->
-          <style>
-            @page WordSection1 {
-              size: 21.0cm 29.7cm;
-              margin: 1.2cm 1.2cm 1.2cm 1.2cm;
-              mso-header-margin: 0.5cm;
-              mso-footer-margin: 0.5cm;
-            }
-            div.WordSection1 {
-              page: WordSection1;
-              direction: rtl;
-              unicode-bidi: embed;
-            }
-            body {
-              font-family: 'Tajawal', 'Cairo', 'Traditional Arabic', sans-serif;
-              direction: rtl;
-              text-align: right;
-              color: #0F172A;
-            }
-            table {
-              direction: rtl;
-              border-collapse: collapse;
-              width: 100%;
-            }
-            td, th {
-              font-family: 'Tajawal', 'Cairo', 'Traditional Arabic', sans-serif;
-            }
-            .print-page-break {
-              page-break-before: always;
-              mso-break-type: section-break;
-            }
-          </style>
-        </head>
-        <body dir="rtl">
-          <div class="WordSection1" dir="rtl">
-            ${innerHtml}
-          </div>
-        </body>
-        </html>
-      `;
-      const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword;charset=utf-8' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `ملف_الإنجاز_الوظيفي_${(p.name || 'الموظف').replace(/\s+/g, '_')}.doc`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      showToast('تم تصدير ملف Word (.doc) المنسق بكافة البيانات والشواهد بنجاح', 'success');
     }
 
     /*************************************************************************
