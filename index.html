@@ -644,8 +644,6 @@
 
         <!-- 4 Official Header Lines Section -->
         <div class="bg-moe-soft/60 p-4 rounded-2xl border border-moe-primary/20 space-y-3">
-        <!-- 3 Official Header Lines Section -->
-        <div class="bg-moe-soft/60 p-4 rounded-2xl border border-moe-primary/20 space-y-3">
           <h4 class="text-xs font-extrabold text-moe-dark flex items-center gap-1.5">
             <i class="fa-solid fa-align-right text-moe-primary"></i> أسطر الترويسة الرسمية الثلاثة (أقصى اليمين)
           </h4>
@@ -942,7 +940,7 @@
   </div>
 
   <!-- 6. INDEPENDENT TOP-LAYER CONFIRMATION DIALOG -->
-  <div id="confirm-overlay" style="display: none; position: fixed; inset: 0; z-index: 2147483647; background: rgba(15, 23, 42, 0.78); align-items: center; justify-content: center; padding: 16px;">
+  <div id="confirm-overlay" hidden style="display: none; position: fixed; inset: 0; z-index: 2147483647; background: rgba(15, 23, 42, 0.78); align-items: center; justify-content: center; padding: 16px;">
     <div id="confirm-modal" style="background: #FFFFFF; width: 100%; max-width: 420px; border-radius: 24px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.4); border: 1px solid #E2E8F0; padding: 24px; text-align: center;">
       <div class="w-14 h-14 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center text-2xl mx-auto mb-3">
         <i class="fa-solid fa-triangle-exclamation"></i>
@@ -2625,15 +2623,68 @@
 
     function executeStandardPrintDialog() {
       renderPrintPreviewContent();
+      const previewSheet = document.getElementById('a4-preview-sheet');
+      const sheetHtml = previewSheet ? previewSheet.innerHTML : '';
+
+      // Try opening a dedicated clean print window first (works reliably even inside sandboxed iframes)
+      let printWin = null;
+      try {
+        printWin = window.open('', '_blank', 'width=900,height=1100');
+      } catch (e) {
+        printWin = null;
+      }
+
+      if (printWin && printWin.document) {
+        printWin.document.open();
+        printWin.document.write(`<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>طباعة ملف الإنجاز الوظيفي - A4</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@500;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    @page { size: A4 portrait; margin: 10mm; }
+    * { font-family: 'Cairo', 'Tajawal', sans-serif; box-sizing: border-box; }
+    body { margin: 0; padding: 10mm; background: #FFFFFF; color: #000000; -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    .print-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    .print-page-break { break-before: page; page-break-before: always; border-top: none !important; margin-top: 0 !important; padding-top: 0 !important; }
+    .print-evidence-card { break-inside: avoid; page-break-inside: avoid; }
+    .print-evidence-img { max-height: 210px; width: 100%; object-fit: contain; }
+    table.print-table { width: 100%; table-layout: fixed; border-collapse: collapse; border: 1.5px solid #0B4F3E; font-size: 9.5pt; }
+    table.print-table th, table.print-table td { border: 1px solid #94A3B8; padding: 6px 5px; vertical-align: middle; word-wrap: break-word; }
+    table.print-table th { background-color: #0B4F3E !important; color: #FFFFFF !important; font-weight: 800; }
+    table.print-table tbody tr:nth-child(even) td { background-color: #F8FAFC !important; }
+    table.print-table tfoot td { background-color: #EBF5F2 !important; color: #06382B !important; font-weight: 800; }
+    @media print { body { padding: 0; } }
+  </style>
+</head>
+<body>
+  ${sheetHtml}
+  <script>
+    window.onload = function() {
+      setTimeout(function() {
+        window.focus();
+        window.print();
+      }, 350);
+    };
+  <\/script>
+</body>
+</html>`);
+        printWin.document.close();
+        return;
+      }
+
+      // Fallback to in-page native print if popup was blocked
       const printArea = document.getElementById('print-area');
       if (printArea) {
-        printArea.style.display = 'block';
+        printArea.style.setProperty('display', 'block', 'important');
       }
       setTimeout(() => {
+        window.focus();
         window.print();
         setTimeout(() => {
           if (printArea) printArea.style.display = '';
-        }, 500);
+        }, 600);
       }, 150);
     }
 
@@ -2686,6 +2737,7 @@
     function closeConfirmOverlay() {
       const overlay = document.getElementById('confirm-overlay');
       if (overlay) {
+        overlay.hidden = true;
         overlay.style.setProperty('display', 'none', 'important');
       }
     }
@@ -2708,24 +2760,22 @@
       cancelBtn.type = 'button';
       cancelBtn.className = 'px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer';
       cancelBtn.textContent = 'إلغاء';
-      cancelBtn.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
+      cancelBtn.onclick = function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
         closeConfirmOverlay();
-      });
+      };
 
       const yesBtn = document.createElement('button');
       yesBtn.type = 'button';
       yesBtn.className = 'px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-extrabold shadow-soft transition cursor-pointer';
       yesBtn.textContent = confirmBtnText;
-      yesBtn.addEventListener('click', async function (e) {
-        e.preventDefault();
-        e.stopPropagation();
+      yesBtn.onclick = async function (e) {
+        if (e) { e.preventDefault(); e.stopPropagation(); }
         closeConfirmOverlay();
         if (typeof onConfirmCallback === 'function') {
           await onConfirmCallback();
         }
-      });
+      };
 
       actionsBox.appendChild(cancelBtn);
       actionsBox.appendChild(yesBtn);
@@ -2734,6 +2784,7 @@
         if (e.target === overlay) closeConfirmOverlay();
       };
 
+      overlay.hidden = false;
       overlay.style.setProperty('display', 'flex', 'important');
     }
 
