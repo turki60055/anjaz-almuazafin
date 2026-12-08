@@ -2582,11 +2582,11 @@
           const endRange = chunkIdx * 4 + imgChunk.length;
 
           const imgsHtml = imgChunk.length > 0
-            ? `<div style="display:grid; grid-template-columns:${imgChunk.length === 1 ? '1fr' : '1fr 1fr'}; gap:8px; margin-top:8px;">
+            ? `<div style="display:grid; grid-template-columns:${imgChunk.length === 1 ? 'minmax(0, 1fr)' : 'repeat(2, minmax(0, 1fr))'}; gap:8px; margin-top:8px; width:100%;">
                 ${imgChunk.map(img => `
-                  <div class="print-evidence-card" style="border:1px solid #CBD5E1; border-radius:10px; padding:5px; background:#F8FAFC; text-align:center;">
-                    <img src="${img.dataUrl}" alt="${img.name}" class="print-evidence-img" style="width:100%; height:142px; object-fit:contain; border-radius:6px; background:#FFFFFF;" />
-                    <div style="font-size:8pt; color:#475569; font-weight:700; margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${img.name}</div>
+                  <div class="print-evidence-card" style="min-width:0; width:100%; border:1px solid #CBD5E1; border-radius:10px; padding:5px; background:#F8FAFC; text-align:center; overflow:hidden;">
+                    <img src="${img.dataUrl}" alt="${img.name}" class="print-evidence-img" style="width:100%; height:142px; object-fit:contain; border-radius:6px; background:#FFFFFF; display:block;" />
+                    <div style="font-size:8pt; color:#475569; font-weight:700; margin-top:3px; max-width:100%; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${img.name}</div>
                   </div>
                 `).join('')}
               </div>`
