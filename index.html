@@ -56,6 +56,110 @@
       color: #1E293B;
       overflow-x: hidden;
       -webkit-tap-highlight-color: transparent;
+      position: relative;
+    }
+
+    /* =================================================================
+       ELEGANT ANIMATED WAVE BACKGROUND (SCREEN ONLY - HIDDEN IN PRINT)
+       ================================================================= */
+    .elegant-wave-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      overflow: hidden;
+      background: linear-gradient(160deg, #F3F8F6 0%, #E9F2EE 48%, #F7F5EE 100%);
+    }
+
+    .elegant-wave-bg::before {
+      content: '';
+      position: absolute;
+      top: -15%;
+      right: -10%;
+      width: 55vw;
+      height: 55vw;
+      max-width: 680px;
+      max-height: 680px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(11, 79, 62, 0.08) 0%, rgba(19, 111, 88, 0.03) 45%, transparent 70%);
+      animation: floatGlow 14s ease-in-out infinite alternate;
+    }
+
+    .elegant-wave-bg::after {
+      content: '';
+      position: absolute;
+      bottom: 8%;
+      left: -8%;
+      width: 48vw;
+      height: 48vw;
+      max-width: 580px;
+      max-height: 580px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197, 155, 39, 0.09) 0%, rgba(197, 155, 39, 0.02) 50%, transparent 72%);
+      animation: floatGlow 18s ease-in-out infinite alternate-reverse;
+    }
+
+    .wave-layer {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 200%;
+      height: 230px;
+      background-repeat: repeat-x;
+      background-position: 0 bottom;
+      transform-origin: center bottom;
+    }
+
+    .wave-layer-1 {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cpath fill='%230B4F3E' fill-opacity='0.06' d='M0,128 C240,192 480,64 720,128 C960,192 1200,64 1440,128 L1440,220 L0,220 Z'/%3E%3C/svg%3E");
+      background-size: 50% 220px;
+      animation: waveDrift 22s linear infinite;
+    }
+
+    .wave-layer-2 {
+      height: 195px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 200' preserveAspectRatio='none'%3E%3Cpath fill='%23C59B27' fill-opacity='0.08' d='M0,96 C320,176 440,24 720,104 C1000,184 1160,32 1440,96 L1440,200 L0,200 Z'/%3E%3C/svg%3E");
+      background-size: 50% 195px;
+      animation: waveDriftReverse 17s linear infinite;
+    }
+
+    .wave-layer-3 {
+      height: 155px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cpath fill='%23136F58' fill-opacity='0.075' d='M0,80 C280,20 460,145 720,80 C980,15 1180,140 1440,80 L1440,160 L0,160 Z'/%3E%3C/svg%3E");
+      background-size: 50% 155px;
+      animation: waveDrift 13s linear infinite;
+    }
+
+    .wave-top-ribbon {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 200%;
+      height: 190px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 180' preserveAspectRatio='none'%3E%3Cpath fill='%230B4F3E' fill-opacity='0.045' d='M0,0 L1440,0 L1440,95 C1180,155 960,35 720,95 C480,155 240,35 0,95 Z'/%3E%3C/svg%3E");
+      background-size: 50% 190px;
+      animation: waveDriftReverse 26s linear infinite;
+    }
+
+    @keyframes waveDrift {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    @keyframes waveDriftReverse {
+      0% { transform: translateX(-50%); }
+      100% { transform: translateX(0); }
+    }
+
+    @keyframes floatGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-25px, 20px) scale(1.07); }
+    }
+
+    @media print {
+      .elegant-wave-bg {
+        display: none !important;
+      }
     }
 
     .official-hdr-font {
@@ -136,17 +240,48 @@
     }
 
     .official-header-box {
-      border: 2px solid #0B4F3E;
+      border: 2px solid #C59B27;
       position: relative;
-      background: #FFFFFF;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F9FCFB 100%);
+      box-shadow: 0 14px 36px -10px rgba(6, 56, 43, 0.14), 0 4px 12px -2px rgba(197, 155, 39, 0.12);
+      color: #0F172A;
+    }
+    .official-header-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 6px;
+      background: linear-gradient(90deg, #0B4F3E 0%, #136F58 30%, #C59B27 50%, #136F58 70%, #0B4F3E 100%);
+      z-index: 3;
     }
     .official-header-box::after {
       content: '';
       position: absolute;
-      inset: 3px;
-      border: 1px solid #C59B27;
+      inset: 6px;
+      border: 1px solid rgba(11, 79, 62, 0.14);
       pointer-events: none;
-      border-radius: 13px;
+      border-radius: 16px;
+      z-index: 1;
+    }
+    .hero-pattern-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(197, 155, 39, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 88% 82%, rgba(11, 79, 62, 0.06) 0%, transparent 50%);
+    }
+    .royal-glass-card {
+      background: #FFFFFF;
+      border: 1.5px solid #D9E5E1;
+      box-shadow: 0 4px 12px -3px rgba(11, 79, 62, 0.07);
+    }
+    .royal-glass-card:hover {
+      background: #F4FAF8;
+      border-color: #0B4F3E;
+      transform: translateY(-1px);
+    }
+    .logo-halo {
+      background: radial-gradient(circle, rgba(197, 155, 39, 0.22) 0%, rgba(11, 79, 62, 0.06) 60%, rgba(255, 255, 255, 0) 78%);
     }
 
     /* =================================================================
@@ -276,53 +411,62 @@
 </head>
 <body class="antialiased selection:bg-moe-primary selection:text-white pb-24 md:pb-10">
 
+  <!-- Elegant Multi-Layered Animated Wave Background -->
+  <div class="elegant-wave-bg no-print" aria-hidden="true">
+    <div class="wave-top-ribbon"></div>
+    <div class="wave-layer wave-layer-1"></div>
+    <div class="wave-layer wave-layer-2"></div>
+    <div class="wave-layer wave-layer-3"></div>
+  </div>
+
   <!-- =================================================================
        INTERACTIVE APPLICATION SHELL
        ================================================================= -->
   <div id="app-shell">
 
     <!-- Top Sticky Navigation Bar -->
-    <header class="glass-nav sticky top-0 z-40 border-b border-slate-200/90 shadow-2xs no-print">
+    <header class="bg-moe-dark/95 backdrop-blur-md sticky top-0 z-40 border-b border-moe-gold/30 shadow-md no-print">
       <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
         <div class="flex items-center justify-between h-14 sm:h-16 gap-2">
 
           <!-- Brand & Portal Name -->
-          <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
-            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl emerald-gradient flex items-center justify-center text-white shadow-soft shrink-0 border border-moe-gold/50">
-              <i class="fa-solid fa-folder-open text-sm sm:text-base text-moe-goldLight"></i>
+          <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl gold-gradient flex items-center justify-center text-moe-dark shadow-soft shrink-0 border border-white/40">
+              <i class="fa-solid fa-folder-open text-sm sm:text-base"></i>
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-2">
-                <h1 class="text-sm sm:text-base font-extrabold text-moe-dark truncate">بوابة الإنجاز الإداري</h1>
+                <h1 class="text-sm sm:text-base font-black text-white truncate tracking-wide">بوابة الإنجاز الإداري</h1>
+                <span class="hidden sm:inline-block px-2 py-0.5 rounded-md bg-moe-gold/20 border border-moe-gold/40 text-moe-goldLight text-[10px] font-extrabold">الإصدار المعتمد</span>
               </div>
-              <p class="text-[10px] sm:text-[11px] text-slate-500 truncate font-medium">ملف الإنجاز الوظيفي للكادر الإداري</p>
+              <p class="text-[10px] sm:text-[11px] text-emerald-200/90 truncate font-medium">منظومة توثيق ملف الإنجاز الوظيفي للكادر الإداري</p>
             </div>
           </div>
 
           <!-- Action Toolbar -->
           <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <!-- Storage Status Indicator -->
-            <div id="save-status" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[11px] font-bold transition-all" title="حالة الحفظ التلقائي">
-              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <div id="save-status" class="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 text-emerald-100 text-[11px] font-bold transition-all" title="حالة الحفظ التلقائي">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               <span id="save-status-text">محفوظ محلياً</span>
             </div>
 
             <!-- Edit Header & Profile -->
-            <button type="button" onclick="openProfileModal()" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-xs font-bold transition shadow-2xs cursor-pointer">
-              <i class="fa-solid fa-id-card-clip text-moe-primary"></i>
+            <button type="button" onclick="openProfileModal()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-bold transition cursor-pointer">
+              <i class="fa-solid fa-id-card-clip text-moe-goldLight"></i>
               <span>البيانات والترويسة</span>
             </button>
 
             <!-- Print / Preview A4 Button -->
-            <button type="button" onclick="triggerDirectWindowsPrint()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-moe-goldLight hover:bg-moe-gold/25 text-moe-goldDark border border-moe-gold/50 text-[11px] sm:text-xs font-extrabold transition shadow-2xs cursor-pointer">
+            <button type="button" onclick="triggerDirectWindowsPrint()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 text-moe-goldLight border border-moe-gold/50 text-[11px] sm:text-xs font-extrabold transition cursor-pointer">
               <i class="fa-solid fa-print"></i>
               <span>طباعة / A4</span>
             </button>
 
             <!-- Add New Achievement -->
-            <button type="button" onclick="openAchievementModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-xl emerald-gradient hover:opacity-95 text-white text-xs font-extrabold transition shadow-soft cursor-pointer">
+            <button type="button" onclick="openAchievementModal()" class="inline-flex items-center gap-1.5 px-3 sm:px-4 py-1.5 rounded-xl gold-gradient hover:opacity-95 text-moe-dark text-xs font-black transition shadow-soft cursor-pointer">
               <i class="fa-solid fa-plus"></i>
-              <span>إضافة</span>
+              <span>إضافة إنجاز</span>
             </button>
           </div>
         </div>
@@ -330,31 +474,53 @@
     </header>
 
     <!-- Main Container -->
-    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-3.5 sm:pt-4 space-y-3.5">
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4 sm:pt-5 space-y-4">
 
       <!-- =================================================================
-           1. OFFICIAL 3-COLUMN HEADER (COMPACT & SLEEK)
+           1. OFFICIAL 3-COLUMN HEADER (HIGH-CONTRAST ROYAL EXECUTIVE DESIGN)
            ================================================================= -->
-      <section class="official-header-box rounded-2xl p-3 sm:p-4 shadow-card overflow-hidden">
-        <!-- Decorative Top Gold Strip -->
-        <div class="h-1 w-full gold-gradient rounded-full mb-2.5"></div>
+      <section class="official-header-box hero-pattern-bg rounded-2xl p-4 sm:p-6 lg:p-7 overflow-hidden">
+        <!-- Top Executive Bar: Title Badge, Academic Year & Customize Button -->
+        <div class="relative z-10 flex flex-wrap items-center justify-between gap-2.5 pb-3.5 mb-4 border-b-2 border-slate-200/80">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-black emerald-gradient text-white shadow-xs">
+              <i class="fa-solid fa-crown text-moe-goldLight"></i>
+              <span>ملف الإنجاز الإداري والمؤسسي</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-extrabold bg-moe-goldLight text-moe-dark border border-moe-gold/60">
+              <i class="fa-regular fa-calendar-check text-moe-goldDark"></i>
+              <span>العام الدراسي: <strong id="hdr-academic-year" class="text-moe-primary font-black">1447 - 1448 هـ</strong></span>
+            </span>
+          </div>
 
-        <!-- 3-Column Balanced Header: [1fr Right Text] [auto Center Logo] [1fr Empty Left] -->
-        <div class="moe-tri-header">
+          <div class="flex items-center gap-2">
+            <span class="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-bold bg-slate-100 text-slate-800 border border-slate-300">
+              <i class="fa-regular fa-clock text-moe-primary"></i>
+              <span>تاريخ اليوم: <strong id="hdr-today-date" class="text-slate-950 font-black"></strong></span>
+            </span>
+            <button type="button" onclick="openProfileModal()" class="inline-flex items-center gap-1.5 text-xs font-black text-moe-dark gold-gradient hover:opacity-95 px-3.5 py-1.5 rounded-xl border border-moe-goldDark/30 shadow-xs transition cursor-pointer">
+              <i class="fa-solid fa-pen-nib text-moe-dark"></i>
+              <span>تخصيص الترويسة</span>
+            </button>
+          </div>
+        </div>
 
+        <!-- 3-Column Balanced Royal Header: [Right Official Text] [Center Logo Emblem] [Left Quick Summary Pill] -->
+        <div class="relative z-10 moe-tri-header py-1.5">
           <!-- RIGHT COLUMN: 3-Line Official Text Block -->
           <div class="flex justify-start">
-            <div class="text-center official-hdr-font text-slate-900 space-y-0.5 leading-tight select-none">
-              <p id="hdr-line-1" class="text-xs sm:text-sm md:text-base text-slate-950">المملكة العربية السعودية</p>
-              <p id="hdr-line-2" class="text-xs sm:text-sm md:text-base text-slate-950">وزارة التعليم</p>
-              <p id="hdr-line-3" class="text-xs sm:text-sm md:text-base text-slate-950">الإدارة العامة للتعليم بمنطقة نجران</p>
+            <div class="bg-moe-soft/75 border-2 border-moe-primary/25 px-4 sm:px-5 py-3 rounded-2xl text-center official-hdr-font space-y-1 leading-snug select-none shadow-2xs">
+              <p id="hdr-line-1" class="text-xs sm:text-sm md:text-base text-moe-dark font-black tracking-wide">المملكة العربية السعودية</p>
+              <p id="hdr-line-2" class="text-sm sm:text-base md:text-lg text-moe-primary font-black">وزارة التعليم</p>
+              <div class="h-0.5 w-24 mx-auto bg-gradient-to-r from-transparent via-moe-gold to-transparent rounded-full my-1"></div>
+              <p id="hdr-line-3" class="text-xs sm:text-sm md:text-base text-slate-900 font-extrabold">الإدارة العامة للتعليم بمنطقة نجران</p>
             </div>
           </div>
 
-          <!-- CENTER COLUMN: Official Emblem / Custom Logo -->
+          <!-- CENTER COLUMN: Official Emblem / Custom Logo with Royal Gold Halo -->
           <div class="flex justify-center items-center">
-            <div class="relative group cursor-pointer" onclick="openProfileModal()" title="انقر لتغيير الشعار أو تعديل نصوص الترويسة">
-              <div id="hdr-logo-container" class="w-16 h-16 sm:w-20 sm:h-20 rounded-xl bg-slate-50/90 border border-dashed border-moe-gold/70 flex items-center justify-center p-1 sm:p-1.5 overflow-hidden shadow-2xs group-hover:border-moe-primary transition">
+            <div class="relative group cursor-pointer p-2 rounded-3xl logo-halo" onclick="openProfileModal()" title="انقر لتغيير الشعار أو تعديل نصوص الترويسة">
+              <div id="hdr-logo-container" class="w-22 h-22 sm:w-28 sm:h-28 rounded-2xl bg-white border-2 border-moe-gold flex items-center justify-center p-2.5 overflow-hidden shadow-lg group-hover:scale-[1.04] transition-all duration-300">
                 <!-- Default MOE Vector Emblem -->
                 <svg id="default-moe-svg" viewBox="0 0 120 120" class="w-full h-full">
                   <defs>
@@ -376,64 +542,79 @@
                 </svg>
                 <img id="hdr-custom-logo" src="" alt="شعار الجهة" class="hidden w-full h-full object-contain" />
               </div>
+              <span class="absolute -bottom-1.5 left-1/2 -translate-x-1/2 px-2.5 py-0.5 rounded-full emerald-gradient text-white text-[10px] font-black opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow">
+                تغيير الشعار
+              </span>
             </div>
           </div>
 
-          <!-- LEFT COLUMN: Quick Edit Button -->
-          <div class="hidden sm:flex justify-end items-start">
-            <button type="button" onclick="openProfileModal()" class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-moe-goldDark bg-moe-goldLight hover:bg-moe-gold/25 px-2.5 py-1 rounded-xl border border-moe-gold/40 transition cursor-pointer">
-              <i class="fa-solid fa-pen-to-square"></i>
-              <span>تخصيص الترويسة</span>
-            </button>
+          <!-- LEFT COLUMN: Distinguished Achievement Counter Card -->
+          <div class="hidden sm:flex justify-end items-center">
+            <div class="bg-moe-soft/75 px-4 py-3.5 rounded-2xl border-2 border-moe-gold/60 flex items-center gap-3.5 shadow-2xs transition">
+              <div class="w-11 h-11 rounded-xl emerald-gradient flex items-center justify-center text-moe-goldLight text-lg shadow-xs shrink-0">
+                <i class="fa-solid fa-trophy"></i>
+              </div>
+              <div class="text-right">
+                <span class="block text-xs text-moe-dark font-extrabold">الإنجازات الموثقة</span>
+                <div class="flex items-baseline gap-1">
+                  <strong id="stat-total-achievements" class="text-2xl font-black text-moe-primary leading-none">0</strong>
+                  <span class="text-xs text-slate-700 font-bold">إنجاز</span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
 
-        <!-- Document Sub-header Strip -->
-        <div class="mt-2.5 pt-2 border-t border-slate-200/80 flex flex-wrap items-center justify-between gap-1.5 text-[11px]">
-          <div class="flex flex-wrap items-center gap-1.5">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-extrabold bg-moe-soft text-moe-dark border border-moe-primary/25">
-              <i class="fa-solid fa-folder-open text-moe-primary"></i>
-              ملف الإنجاز الإداري والمؤسسي
-            </span>
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold bg-slate-100 text-slate-700 border border-slate-200">
-              العام الدراسي: <strong id="hdr-academic-year" class="text-moe-primary">1447 - 1448 هـ</strong>
-            </span>
+        <!-- Employee Official Info Cards Grid (Crisp High-Contrast Cards) -->
+        <div class="relative z-10 mt-4 pt-4 border-t-2 border-slate-200/80 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5 text-xs">
+          <div class="royal-glass-card px-3 py-2.5 rounded-xl flex items-center gap-2.5 transition">
+            <div class="w-8 h-8 rounded-lg bg-moe-soft border border-moe-primary/25 text-moe-primary flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-user-tie text-xs"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="text-slate-600 block text-[11px] font-bold">اسم الموظف/ـة</span>
+              <strong id="emp-display-name" class="text-slate-950 font-black text-xs block truncate">أدخل اسمك من الترويسة</strong>
+            </div>
           </div>
-          <div class="flex items-center gap-1.5">
-            <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full font-bold bg-slate-100 text-slate-600 border border-slate-200">
-              التحديث: <strong id="hdr-today-date" class="text-slate-800"></strong>
-            </span>
-            <button type="button" onclick="openProfileModal()" class="sm:hidden inline-flex items-center gap-1 text-[10px] font-extrabold text-moe-goldDark bg-moe-goldLight px-2 py-0.5 rounded-full border border-moe-gold/40">
-              <i class="fa-solid fa-pen"></i> تعديل
-            </button>
-          </div>
-        </div>
 
-        <!-- Employee Official Info Grid (Compact) -->
-        <div class="mt-2.5 pt-2.5 border-t border-slate-200/90 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-xs">
-          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200/70">
-            <span class="text-slate-400 block text-[10px]">اسم الموظف/ـة</span>
-            <strong id="emp-display-name" class="text-slate-900 font-extrabold text-xs block truncate">أدخل اسمك من الترويسة</strong>
+          <div class="royal-glass-card px-3 py-2.5 rounded-xl flex items-center gap-2.5 transition">
+            <div class="w-8 h-8 rounded-lg bg-moe-soft border border-moe-primary/25 text-moe-primary flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-briefcase text-xs"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="text-slate-600 block text-[11px] font-bold">المسمى الوظيفي</span>
+              <strong id="emp-display-role" class="text-slate-950 font-black text-xs block truncate">مساعد إداري</strong>
+            </div>
           </div>
-          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200/70">
-            <span class="text-slate-400 block text-[10px]">المسمى الوظيفي</span>
-            <strong id="emp-display-role" class="text-slate-900 font-extrabold text-xs block truncate">مساعد إداري</strong>
+
+          <div class="royal-glass-card px-3 py-2.5 rounded-xl flex items-center gap-2.5 transition">
+            <div class="w-8 h-8 rounded-lg bg-moe-soft border border-moe-primary/25 text-moe-primary flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-school text-xs"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="text-slate-600 block text-[11px] font-bold">جهة العمل</span>
+              <strong id="emp-display-workplace" class="text-slate-950 font-black text-xs block truncate">اسم مدرستك أو إدارتك</strong>
+            </div>
           </div>
-          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200/70">
-            <span class="text-slate-400 block text-[10px]">جهة العمل</span>
-            <strong id="emp-display-workplace" class="text-slate-900 font-extrabold text-xs block truncate">اسم مدرستك أو إدارتك</strong>
+
+          <div class="royal-glass-card px-3 py-2.5 rounded-xl flex items-center gap-2.5 transition">
+            <div class="w-8 h-8 rounded-lg bg-moe-soft border border-moe-primary/25 text-moe-primary flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-building-columns text-xs"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="text-slate-600 block text-[11px] font-bold">الإدارة التعليمية</span>
+              <strong id="emp-display-dept" class="text-slate-950 font-black text-xs block truncate">الإدارة العامة للتعليم بمنطقتك</strong>
+            </div>
           </div>
-          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200/70">
-            <span class="text-slate-400 block text-[10px]">الإدارة التعليمية</span>
-            <strong id="emp-display-dept" class="text-slate-900 font-extrabold text-xs block truncate">الإدارة العامة للتعليم بمنطقتك</strong>
-          </div>
-          <div class="bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200/70">
-            <span class="text-slate-400 block text-[10px]">مدير المدرسة</span>
-            <strong id="emp-display-manager" class="text-slate-900 font-extrabold text-xs block truncate">اسم مديرك أو اسم مديرتك</strong>
-          </div>
-          <div class="bg-moe-soft/70 px-2.5 py-1.5 rounded-xl border border-moe-primary/20 flex items-center justify-between">
-            <span class="text-moe-primary text-[10px] font-bold">الإنجازات الموثقة</span>
-            <strong id="stat-total-achievements" class="text-moe-dark font-black text-sm">0</strong>
+
+          <div class="royal-glass-card px-3 py-2.5 rounded-xl flex items-center gap-2.5 transition">
+            <div class="w-8 h-8 rounded-lg bg-moe-soft border border-moe-primary/25 text-moe-primary flex items-center justify-center shrink-0">
+              <i class="fa-solid fa-user-shield text-xs"></i>
+            </div>
+            <div class="min-w-0">
+              <span class="text-slate-600 block text-[11px] font-bold">مدير المدرسة</span>
+              <strong id="emp-display-manager" class="text-slate-950 font-black text-xs block truncate">اسم مديرك أو اسم مديرتك</strong>
+            </div>
           </div>
         </div>
       </section>
